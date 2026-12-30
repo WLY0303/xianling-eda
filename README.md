@@ -1,0 +1,103 @@
+# 线灵 XianLing
+
+> **嘉立创EDA 的「布线决策层」**：把网表 + 布局 + 电流/工艺约束，变成**可审查的布线规则表**、**可执行的布线计划**与**逐段落笔指令**，并自带回读校验、账本对账与失败回退。
+
+`#嘉立创EDA AI生态热身赛` · 参赛赛道：**工具生态赛道** · 状态：**立项阶段（2026-12-30）**
+
+---
+
+## 为什么做线灵
+
+自动布线在 EDA 里是黑盒：一次调用改动整块板、没有 undo、单次最长跑到 900 秒、报错时无法逐段归因——布坏了只能推倒重来，也说不清"为什么这根线走这里"。
+
+线灵反过来做：**不替你做决定，而是把决定摊开给你看**。
+
+- 每根线的线宽/间距/过孔/层，都带**规则编号与依据**，不是拍脑袋；
+- 布线顺序、层分配、换层点，先产出**可读的计划文件**，再逐段落笔；
+- 每一步落笔都有**回读与账本**，对不上账就停下来，不叠画、不硬跑；
+- 校验结果分四态（PASS / WARN / FAIL / UNKNOWN），**没查成的事不假装通过**。
+
+## 三条子命令
+
+| 子命令 | 职责 | 输入 → 输出 |
+|---|---|---|
+| `xianling rule` | **规则生成**：按载流、铜厚、工艺档位推导每个网络的线宽/间距/过孔/层/差分/等长约束，逐条附规则编号与出处 | 网表 + 电流表 + 工艺档位 → `rules.json` |
+| `xianling plan` | **智能规划**：布线顺序、层分配、通道估算、过孔预算、换层点 | `rules.json` + 板快照 → `plan.json` + `playbook.json` |
+| `xianling route` | **辅助布线**：按计划逐段 `pcb.line.create` 落笔，每步回读并记账，跑 DRC 与自有规则，失败回退重规划 | `plan.json` → 真实画布 + `journal.json` + 校验报告 |
+
+配套：`xianling check`（对快照做规则校验，四态输出）。
+
+## 目标验收表
+
+> 状态列初始为「☐ 待实现」，每完成一项改为「☑ 已实现」并补上证据链接；未完成或降级的项如实写进「已知限制」。
+
+| 编号 | 验收项 | 验收标准（可验证） | 状态 | 证据 |
+|---|---|---|---|---|
+| A1 | 规则生成 | `xianling rule` 对示例网表输出每个网络的线宽/间距/过孔/层约束，每条带 `rule_id` 与 `source`，无来源的数字不得进表 | ☐ 待实现 | |
+| A2 | 规则可验证 | 电流 0.5A → 1A → 3A 时线宽单调变化；输入低于工艺下限（如 0.1mm）时必须报错而非静默通过 | ☐ 待实现 | |
+| A3 | 布线规划 | `xianling plan` 输出布线顺序、层分配、过孔预算与可 `--dry-run` 的 playbook；同一输入两次运行结果完全一致 | ☐ 待实现 | |
+| A4 | 辅助布线 | `xianling route` 逐段落笔真实画布，每步回读；账本按 `primitiveId` 集合对账（不按段数） | ☐ 待实现 | |
+| A5 | 校验与回退 | 跑 `drc-check` + 自有规则；四态输出且 UNKNOWN 不计为通过；单段失败可回退重试，中断后能续跑 | ☐ 待实现 | |
+| A6 | 可运行案例 | ≥3 个案例：正例（全流程）、反例（故意违规必须报 FAIL）、改线（先删后画 + 账本对账）；README 写明运行命令与预期结果 | ☐ 待实现 | |
+| A7 | 多模型兼容（加分项） | 同一作品版本 + 同一组样例，≥1 家模型厂商实测通过，记录模型名与版本、运行命令、实测输出 | ☐ 待实现 | |
+| A8 | 文档与复现 | 中文 README、规则依据、已知限制、安装与复现步骤齐全；陌生人照 README 可从零跑通 3 个案例 | ☐ 待实现 | |
+
+## 不做什么（边界）
+
+- **不做一键自动布线**：不调用 `autoRouting()`、不用 EDA 菜单的自动布线、不导出 DSN/SES 交给外部路由器——这正是线灵要替代的东西。
+- **不替代 EDA 原生 DRC**：线灵做的是规划与执行层的校验，最终以 `drc-check` 与板厂工艺为准。
+- **不做器件选型与采购**：不编 LCSC 料号，选型是人的工作。
+
+## 环境要求
+
+| 项 | 要求 |
+|---|---|
+| 嘉立创EDA专业版 | ≥ 4.1.70（CLI 可用）；推荐 ≥ 4.1.118（Source API / 落盘等待 / 画布一致性等待）；本机实测 **4.1.148.7025a4ca** |
+| Python | 3.13 |
+| 操作系统 | Windows / macOS / Linux |
+| 依赖 | 优先标准库；不引入重依赖（以 `pyproject.toml` 为准） |
+
+## 安装与运行
+
+> 阶段 1（W1，12/30–1/5）补充。当前仓库为立项骨架，代码尚未提交。
+
+```bash
+# 规划中的用法（实现后替换为真实命令）
+python -m xianling rule  examples/netlist.json --process jlc-2layer --out out/rules.json
+python -m xianling plan  out/rules.json --board examples/board.json --out out/plan.json
+python -m xianling route out/plan.json --project <工程.eprj3> --dry-run
+python -m xianling check out/snapshot.json --min-severity WARN
+```
+
+## 可运行案例
+
+> 阶段 5（W5）补齐，预期 3 个：`case01_basic` 正例 / `case02_violation` 反例 / `case03_rework` 改线对账。
+
+| 案例 | 验证什么 | 运行命令 | 预期结果 |
+|---|---|---|---|
+| case01_basic | 全流程 rule → plan → route → check | 待补 | DRC 无 FAIL |
+| case02_violation | 3A 电源线压到 0.2mm | 待补 | 必须报 FAIL 并给出修正线宽 |
+| case03_rework | 改一个网络走向 | 待补 | 先删后画、账本对账通过；不删即叠画会被抓出 |
+
+## 仓库结构（规划）
+
+```
+xianling-eda/
+├─ README.md                 # 本文件
+├─ docs/                     # 立项书 / 规则依据 / CLI 实测笔记 / 多模型兼容矩阵
+├─ schemas/                  # netlist / board / rules / plan / journal 的 JSON Schema
+├─ rules/constraints.json    # 规则表（唯一真源，每条带出处）
+├─ xianling/                 # 源码包：cli / rule / plan / route / check
+├─ examples/                 # 输入样本与 expected/
+├─ tests/                    # 正例 + 反例
+└─ scripts/                  # 最小链路冒烟脚本
+```
+
+## 开发记录
+
+- 2026-12-30：立项。仓库创建、许可证 Apache-2.0、README 与目标验收表。
+- 后续进度见 `docs/devlog.md`（每日追加）。
+
+## 许可证
+
+[Apache-2.0](LICENSE)
