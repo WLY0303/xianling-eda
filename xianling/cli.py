@@ -40,6 +40,8 @@ def _build_parser() -> argparse.ArgumentParser:
     r.add_argument("--write-back", action="store_true", help="把 rules 写回工程（网络类/设计规则/差分对）")
     r.add_argument("--project", help=".eprj3 工程路径（配合 --write-back）")
     r.add_argument("--dry-run", action="store_true", help="只预览写回内容，不改工程")
+    r.add_argument("--report", metavar="PATH", help="把写回计划/报告写到该 JSON 文件")
+    r.add_argument("--cli", help="lceda-pro 可执行文件路径（默认自动探测）")
     r.add_argument("-o", "--out", default="rules.json", help="输出 rules.json 路径")
     r.set_defaults(phase="阶段 2 / W2")
 
@@ -127,8 +129,9 @@ def _cmd_rule(args: argparse.Namespace) -> int:
         print(f"xianling rule: 错误：{e}", file=sys.stderr)
         return 1
 
-    if args.write_back:
-        print("xianling rule: --write-back 尚未接入工程写回（W2 后半段实现），本次仅生成规则表。", file=sys.stderr)
+    if args.write_back and not args.project:
+        print("xianling rule: --write-back 需要同时指定 --project <.eprj3>", file=sys.stderr)
+        return 2
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -139,6 +142,70 @@ def _cmd_rule(args: argparse.Namespace) -> int:
     print("classes: " + ", ".join(f"{k}={v}" for k, v in sorted(info["classes"].items())))
     if info["diffPairs"]:
         print("diff pairs: " + ", ".join(info["diffPairs"]))
+
+    if not args.write_back:
+        if args.dry_run:
+            print("xianling rule: --dry-run 只对 --write-back 生效，本次未写工程", file=sys.stderr)
+        return 0
+
+    from .writeback import (
+        WritebackError,
+        apply_writeback,
+        build_report,
+        build_writeback_plan,
+        plan_lines,
+    )
+
+    try:
+        plan = build_writeback_plan(rules)
+    except WritebackError as e:
+        print(f"xianling rule: 写回计划生成失败：{e}", file=sys.stderr)
+        return 1
+
+    if args.dry_run:
+        print(f"[write-back] dry-run（不修改工程）：{args.project}")
+        for line in plan_lines(plan):
+            print("  " + line)
+        if args.report:
+            rp = Path(args.report)
+            rp.parent.mkdir(parents=True, exist_ok=True)
+            rp.write_text(
+                json.dumps(build_report(plan, args.project, None, dry_run=True), ensure_ascii=False, indent=1) + "\n",
+                encoding="utf-8",
+            )
+            print(f"report: {rp}")
+        return 0
+
+    print(f"[write-back] 工程：{args.project}")
+    for line in plan_lines(plan):
+        print("  " + line)
+    try:
+        result = apply_writeback(plan, args.project, cli=args.cli)
+    except WritebackError as e:
+        print(f"xianling rule: 写回失败：{e}", file=sys.stderr)
+        return 1
+
+    report = build_report(plan, args.project, result, dry_run=False)
+    if args.report:
+        rp = Path(args.report)
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"report: {rp}")
+
+    if not report["ok"]:
+        if result.get("rolledBack"):
+            steps = "、".join(result.get("rollback", {}).get("steps") or [])
+            print(f"xianling rule: 写回失败，已回滚（{steps}）：{report.get('error')}", file=sys.stderr)
+        else:
+            print(f"xianling rule: 写回失败，回滚未确认：{report.get('error')}", file=sys.stderr)
+        return 1
+
+    checks = report["verification"]["checks"]
+    print(f"[write-back] 回读校验：{sum(1 for c in checks if c['ok'])}/{len(checks)} 项通过")
+    drc = report.get("drc") or {}
+    if drc.get("checked"):
+        print(f"[write-back] 飞线 {drc.get('ratlines')}，原生 DRC 违规 {drc.get('violations')}")
+    print("[write-back] 完成：网络类/设计规则/差分对已写入并保存")
     return 0
 
 

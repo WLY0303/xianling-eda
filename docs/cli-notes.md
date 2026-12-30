@@ -307,3 +307,49 @@ format   (validate)
 
 - `python -m xianling --help` → 列出 `rule / plan / route / check` 四个子命令；未实现子命令返回退出码 **2**（实测 `rule`、`check` 均 exit=2）。
 - `python scripts/smoke_minlink.py --src "examples/555/project/线灵555练习板.eprj3"` 一条命令跑通：**PASS**（38→39→38，回读命中、落盘命中、删除后消失），报告见 `docs/evidence/smoke-555-2026-12-30.json`。
+
+## 15. 规则写回 API 实测（`pcb_Drc` 网络类 / 规则配置 / 差分对，2026-12-30）
+
+环境：`lceda-pro` 4.1.148.7025a4ca，临时副本 headless 会话实测；探针脚本产物在 `docs/evidence/writeback-*`。
+
+### 15.1 可用方法（均 `beta`，返回 Promise）
+
+| 方法 | 签名 / 返回 | 实测结论 |
+|---|---|---|
+| `pcb_Drc.getCurrentRuleConfiguration()` | `{name, config}` | 当前配置（555 板为 `JLCPCB Capability(Two Layers Board)`）；`config` 分 `Spacing / Physics / Plane / Expansion / Copper Analysis / Drill Hole Analysis / Silkscreen Analysis / Solder Mask Analysis` 段，长度单位 mm |
+| `pcb_Drc.overwriteCurrentRuleConfiguration(config)` | `bool` | 传入 `config` 整体覆写，返回 `true`；新增规则条目写进 `config.Physics.Track[规则名]` 等位置即可，重读/重开均存在 |
+| `pcb_Drc.getNetRules()` | 数组：`{type:'netClass'|'net'|'equalLengthGroup', name, ...规则字段, sub?}` | 规则字段是**规则名字符串**（`'default'` = 用默认规则，`null` = 未设置）；网络类成员不出现在顶层，只在 `sub` 里 |
+| `pcb_Drc.overwriteNetRules(netRules)` | `bool` | 整体覆写；数组须保留等长组条目 |
+| `pcb_Drc.createNetClass(name, nets, color)` | `bool`，`color={r,g,b,alpha}` 0-255 整数或 `null` | 实测 `createNetClass('XL_POWER', ['VCC'], {r:255,g:100,b:0,alpha:255})` → `true`；同名重复创建失败/冲突，需先 `deleteNetClass` |
+| `pcb_Drc.deleteNetClass(name)` / `getAllNetClasses()` | `bool` / `[{name,nets,color}]` | 可用；删除后 `getNetRules` 中该类条目消失 |
+| `pcb_Drc.createDifferentialPair(name, posNet, negNet)` / `deleteDifferentialPair(name)` / `getAllDifferentialPairs()` | `bool` / `[{name,positiveNet,negativeNet}]` | 用**不存在的网络**调用返回 `false`（不抛异常）→ 可作失败注入点验证回滚 |
+| `pcb_Drc.getNetByNetRules()` / `overwriteNetByNetRules()` / `getRegionRules()` / `overwriteRegionRules()` | — | 本次未用 |
+
+### 15.2 规则名怎么来（关键）
+
+- `getNetRules()` 字段值 = 规则配置里的**条目键名**：`Track` → `config.Physics.Track[名]`（默认 `copperThickness1oz` / `copperThickness2oz`）；`Via Size` → `config.Physics['Via Size'][名]`（默认 `viaSize`）；`Safe Spacing` → `config.Spacing['Safe Spacing'][名]`（默认 `copperThickness1oz`）；`Differential Pair` 不是 netRules 字段，只有全局 `config.Physics['Differential Pair'].differentialPair` 一套。
+- 自定义线宽/过孔/间距的做法：克隆默认条目 → 改 `editName`、`isSetDefault=false`、改 `form` 数值 → 挂到对应分类下 → `overwriteCurrentRuleConfiguration(config)`。
+  - Track 条目形如 `{editName, unit:'mm', isSetDefault, form:{status:1, data:{'1':{minValue, defaultValue, maxValue}}}}`；
+  - Via Size 形如 `form:{viaOuterdiameterMin/Default/Max, viaInnerdiameterMin/Default/Max}`；
+  - Safe Spacing 是 13 行三角矩阵 `tables['1'].content[row][col]`，`content[0][0]` 即 Track↔Track。
+- 写 `netRules` 时**类条目和每个 `sub` 条目都要写同一套字段**（只改一处会在增删成员时被同步覆盖）；字段名是 `Track` / `Via Size` / `Safe Spacing`。
+- 不存在的规则名写入不报错，只会变成悬空引用 → 写回后必须回读校验。
+
+### 15.3 落盘形态（`.epcb2` 源文件里能看到）
+
+- 新规则：`{"type":"RULE","id":"[\"RULE\",\"TRACK\",\"XL_W_12mil\"]"}||{"ruleState":"NORMAL","ruleContext":{...}}`（文件内 Track 数值按 mil 存：`stroMin/stroDef/stroMax`）。
+- 选择器：`{"type":"RULE_SELECTOR","id":"[\"RULE_SELECTOR\",[\"NET_CLASS\",\"XL_POWER\"]]"}||{"ruleKeyValue":{"TRACK":"XL_W_12mil","RADIUS":"XL_VIA_12_26"}}`（`RADIUS` 对应 Via Size；`NET` 级同结构）。
+- 网络：`{"type":"NET","id":"[\"NET\",\"VCC\"]"}||{"netType":"XL_POWER","specialColor":"#ff6400",...,"differentialName":null}`；差分对写入 `differentialName` 与 `isPositiveNet`。
+- 默认差分规则改写体现为 `RULE/DIFFER_ENTAIL/differentialPair` 的 `stroWidth/spacing` 数值变化（如 10.3/6）。
+
+### 15.4 命令组回滚**不覆盖** `pcb_Drc` 写操作（重要）
+
+- 实测：`beginCommandGroup('xianling_wb_test')` → `createNetClass('XL_ROLLBACK', ...)` → `rollbackCommandGroup(gid)` 返回 `true`，但 `getAllNetClasses()` 里 **`XL_ROLLBACK` 仍在**（命令组只回退画布图元，不回退规则/网络类/差分对）。
+- 因此写回的回滚必须是**快照恢复**：写前 `getCurrentRuleConfiguration + getNetRules + getAllNetClasses + getAllDifferentialPairs` 存内存 → 失败时删除本次新建的网络类/差分对（被替换的同名项按快照重建）→ `overwriteNetRules(原快照)` → `overwriteCurrentRuleConfiguration(原配置)` → `save()`。
+- 实测回滚结果：新建 3 个网络类 + 2 条 Track + 2 条 Via 规则后注入非法差分对触发失败 → 回滚步骤「删除 XL_POWER / XL_GROUND / XL_SIGNAL → 恢复规则配置 → 恢复网络规则 → 保存」，重开工程：网络类 0、Track 规则仅 `copperThickness1oz/2oz`、Via 仅 `viaSize`、差分对 0、DRC 0。
+
+### 15.5 写回后校验
+
+- 写回并 `save()` 后重开工程回读：网络类 / 规则条目 / netRules / 差分对全部保留；555 板写入 12mil/10mil Track 规则与 12/24、16/28 过孔规则后，飞线 0、原生 DRC 0 违规（现有走线 10/12mil 与新规则一致）。
+- `save()` 后立即回读可能读到内存态，验证持久化必须**关会话重开**（本次已做，见 `docs/evidence/writeback-555-reopen-2026-12-30.json`）。
+- 注意：`open --path` 是直接打开目标工程；若嘉立创EDA 桌面端同时打开了该工程，两边内存态可能互相覆盖，写回前建议先关闭桌面端里的该工程（本次证据均在副本上执行）。

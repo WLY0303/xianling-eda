@@ -96,3 +96,22 @@
 - `xianling rule` 子命令可用（`--stackup/--currents/--targets/--override/--widths`）；`--write-back` 仅留参数，写回待接入。
 - 实跑：555 板（`jlc-2l-1.6`，VCC 1A→12mil）与蓝桥杯板（`jlc-4l-7628`：USB_DP/DN 10.3/6.0mil 90Ω、OSC_IN/OUT 6/12mil、+5V0 2A→31mil）；反例 0.1mm exit 1。证据 `docs/evidence/rule-*`。
 - 单测 `tests/test_rule.py` 16 项全过；README A1/A2/A9 标 ☑、A10 标 ◐（板厂计算器对照待补）。
+
+## 2026-12-30 W2 收尾：`--write-back` 写回工程 + A10 板厂对照
+
+**规则写回（`xianling/writeback.py` + `xianling/cli.py`）**
+- `xianling rule ... --write-back --project <.eprj3> [--dry-run] [--report PATH] [--cli PATH]`：先出写回计划（纯函数、确定性），`--dry-run` 只打印不改工程；真写回走 lceda-pro 临时 headless 会话。
+- 写回内容：Track 规则条目 `XL_W_<W>mil`（min=default=W）、Via Size 规则 `XL_VIA_<孔>_<径>`、Safe Spacing 规则 `XL_SP_<S>mil`（仅 Track↔Track 列，3W/差分线距时建）、网络类 `XL_<CLASS>`（类内线宽/过孔/间距不同则按 `XL_<CLASS>_<W>mil` 拆分）、差分对 `createDifferentialPair`（正负端取 `differential.role`）+ 全局差分规则改写；`netRules` 的类条目与全部 `sub` 条目写同一套字段。
+- 安全：写前快照（规则配置 + netRules + 网络类 + 差分对）→ 应用 → 保存 → 回读校验（13 项逐项核对）→ 连通/DRC 信息项；失败按快照恢复并保存（**实测命令组回滚不覆盖 `pcb_Drc` 写操作**，所以不用 `rollbackCommandGroup`）。
+- 实跑（555 工程副本，VCC 1A）：写回 3 网络类 + 4 规则条目，回读校验 **13/13 通过**，飞线 0 / DRC 0；重开工程再回读仍 **13/13**（落盘持久化）；重复写回幂等（同名类 replaced）；注入非法差分对触发失败 → 回滚后重开确认回到基线（类 0、规则仅原始 3 条、DRC 0）。证据 `docs/evidence/writeback-555-*.json`、`writeback-rollback-2026-12-30.json`。
+- `rules.json` 的 `differential` 增加 `role`（p/n）与 `peer`，写回时用于定差分对正负端；schema 同步。
+
+**A10 板厂计算器对照**
+- 新增 `rules/impedance_refs.json`（3 组可溯源抽样：7628 90Ω@5mil=8.31mil、3313 90Ω@5mil=5.10mil、3313 100Ω@5mil=3.82mil，均为嘉立创阻抗计算神器(新)公开结果）与 `scripts/compare_impedance.py`。
+- 结果：本公式线宽偏差 **+5.8% ~ +14.7%（平均 11.6%）**，方向一致偏宽；原因是公式未计阻焊层（JLC 参数 C1=1.2/C2=0.6/C3=1.2mil、CEr=3.8）与蚀刻梯形（W2=W1-0.5mil）。同一线宽下本公式回算阻抗偏高 2.7~6.0Ω。已写入 `docs/规则依据.md` §5.1，并保留“投板前板厂复核”口径；单测 `TestBoardHouseCompare` 约束偏差 <20% 且方向偏宽。证据 `docs/evidence/a10-impedance-compare-2026-12-30.json`。
+
+**测试与文档**
+- 新增 `tests/test_writeback.py`（计划/命名/差分极性/多对告警/回读校验 9 种失败注入/CLI dry-run 与错误码）+ `TestBoardHouseCompare`，合计 **36 项单测全过**。
+- 文档：`docs/规则依据.md` §5.1/§7/§8、`docs/cli-notes.md` §15（写回 API、规则名来源、落盘形态、命令组回滚不覆盖、重开校验）、README A10 ☑ 与用法/结构/记录。
+
+**下一步**：W3 `xianling plan`（phases / keepouts / tips，确定性输出与 playbook）。

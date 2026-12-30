@@ -1438,6 +1438,8 @@
    "reason": "分类 diff：成对命名 USB_DP/USB_DN（NC-DIFF-01）；差分对 USB（USB_DN / USB_DP）：接口 USB：USB 2.0 规范：差分阻抗 90Ω ±15%；按 jlc-4l-7628 外层微带（H=0.2104mm, Er=4.4）解得 W=10.3mil / S=6.0mil，回算 90.0Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
    "differential": {
     "pair": "USB",
+    "role": "n",
+    "peer": "USB_DP",
     "width_mil": 10.3,
     "gap_mil": 6.0,
     "target_ohm": 90.0,
@@ -1476,6 +1478,8 @@
    "reason": "分类 diff：成对命名 USB_DP/USB_DN（NC-DIFF-01）；差分对 USB（USB_DP / USB_DN）：接口 USB：USB 2.0 规范：差分阻抗 90Ω ±15%；按 jlc-4l-7628 外层微带（H=0.2104mm, Er=4.4）解得 W=10.3mil / S=6.0mil，回算 90.0Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
    "differential": {
     "pair": "USB",
+    "role": "p",
+    "peer": "USB_DN",
     "width_mil": 10.3,
     "gap_mil": 6.0,
     "target_ohm": 90.0,

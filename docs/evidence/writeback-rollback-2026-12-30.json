@@ -1,0 +1,35 @@
+{
+ "tool": "xianling write-back rollback test",
+ "date": "2026-12-30",
+ "note": "新副本注入非法差分对（网络不存在）触发 createDifferentialPair 返回 false；验证失败后按快照回滚，重开工程确认回到基线",
+ "apply_ok": false,
+ "error": "createDifferentialPair(XL_BADPAIR) 返回 false",
+ "rolledBack": true,
+ "rollback": {
+  "ok": true,
+  "steps": [
+   "删除新建网络类 XL_POWER",
+   "删除新建网络类 XL_GROUND",
+   "删除新建网络类 XL_SIGNAL",
+   "恢复规则配置",
+   "恢复网络规则",
+   "保存"
+  ]
+ },
+ "before_classes": [],
+ "after_classes": [],
+ "after_track_rules": [
+  "copperThickness1oz",
+  "copperThickness2oz"
+ ],
+ "after_via_rules": [
+  "viaSize"
+ ],
+ "after_pairs": [],
+ "after_drc": {
+  "ratlines": 0,
+  "violations": 0,
+  "names": []
+ },
+ "ok": true
+}

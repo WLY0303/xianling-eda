@@ -133,6 +133,32 @@ class TestRulesOutput(unittest.TestCase):
             jsonschema.validate(build_rules(nl, st), schema)
 
 
+class TestBoardHouseCompare(unittest.TestCase):
+    """A10：与嘉立创阻抗计算器公开抽样对照（rules/impedance_refs.json）。"""
+
+    def test_refs_vs_formula(self):
+        from xianling.rulegen import MIL_PER_MM, _bisect_width, microstrip_z0, zdiff_from_z0
+
+        data = json.loads((ROOT / "rules/impedance_refs.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(data["refs"]), 3)
+        for ref in data["refs"]:
+            st = get_stackup(ref["stackup"])
+            outer = st["impedance"]["outer"]
+            h = outer["h_mm"] * MIL_PER_MM
+            t = st["outer_copper_oz"] * 1.378
+            w_cap = min(st["max_width_mil"], 0.9 * (5.98 * h - t) / 0.8)
+            w = _bisect_width(ref["target_ohm"], ref["gap_mil"], h, t, outer["er"],
+                              st["min_width_mil"], w_cap)
+            self.assertIsNotNone(w)
+            err = (w - ref["jlc_width_mil"]) / ref["jlc_width_mil"]
+            # 公式初值系统性偏宽（未计阻焊/蚀刻），偏差记录在 5.8%~14.7%；超出 20% 视为模型漂移
+            self.assertGreater(err, 0, f"{ref['stackup']} {ref['target_ohm']}Ω 应比板厂值偏宽")
+            self.assertLess(abs(err), 0.20, f"{ref['stackup']} {ref['target_ohm']}Ω 偏差过大 {err:.1%}")
+            z = zdiff_from_z0(microstrip_z0(ref["jlc_width_mil"], h, t, outer["er"]), ref["gap_mil"], h)
+            # 同一线宽下本公式算出的阻抗应高于板厂目标（阻焊会拉低阻抗）
+            self.assertGreater(z, ref["target_ohm"])
+
+
 class TestCli(unittest.TestCase):
     def test_cli_ok(self):
         with tempfile.TemporaryDirectory() as td:

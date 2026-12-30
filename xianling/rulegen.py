@@ -245,6 +245,8 @@ def build_rules(
             )
             extra["differential"] = {
                 "pair": info.get("pair", ""),
+                "role": info.get("pair_role"),
+                "peer": info.get("pair_peer"),
                 "width_mil": d["width_mil"],
                 "gap_mil": d["gap_mil"],
                 "target_ohm": target,

@@ -1,0 +1,59 @@
+{
+ "tool": "xianling write-back reopen verification",
+ "date": "2026-12-30",
+ "note": "写回保存后关闭会话，重新打开同一工程副本回读（证明落盘持久化，而非仅内存生效）",
+ "project": "C:/Users/WLY/AppData/Local/Temp/xl_wb_555/线灵555练习板/线灵555练习板.eprj3",
+ "plan_source": "rules: examples/555/netlist.json + jlc-2l-1.6 + currents VCC=1.0A",
+ "verification": {
+  "ok": true,
+  "checks": 13,
+  "failed": []
+ },
+ "classes": [
+  [
+   "XL_GROUND",
+   [
+    "GND"
+   ],
+   {
+    "r": 40,
+    "g": 140,
+    "b": 90,
+    "alpha": 255
+   }
+  ],
+  [
+   "XL_SIGNAL",
+   [
+    "THRES",
+    "CONT",
+    "LEDA",
+    "DIS",
+    "OUT"
+   ],
+   {
+    "r": 110,
+    "g": 110,
+    "b": 110,
+    "alpha": 255
+   }
+  ],
+  [
+   "XL_POWER",
+   [
+    "VCC"
+   ],
+   {
+    "r": 230,
+    "g": 90,
+    "b": 30,
+    "alpha": 255
+   }
+  ]
+ ],
+ "drc": {
+  "ratlines": 0,
+  "violations": 0,
+  "names": []
+ }
+}

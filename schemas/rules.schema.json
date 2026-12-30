@@ -119,6 +119,17 @@
        "pair": {
         "type": "string"
        },
+       "role": {
+        "enum": [
+         "p",
+         "n"
+        ],
+        "description": "差分对中的极性：p=正端 / n=负端（写回工程创建差分对时用于定 +/-）"
+       },
+       "peer": {
+        "type": "string",
+        "description": "差分对的另一侧网络名"
+       },
        "width_mil": {
         "type": "number"
        },

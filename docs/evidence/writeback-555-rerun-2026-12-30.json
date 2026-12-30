@@ -1,0 +1,457 @@
+{
+ "tool": "xianling rule --write-back",
+ "schemaVersion": "writeback/0.1",
+ "date": "2026-12-30 14:31:54",
+ "project": "C:/Users/WLY/AppData/Local/Temp/xl_wb_555/线灵555练习板/线灵555练习板.eprj3",
+ "dryRun": false,
+ "plan": {
+  "schemaVersion": "writeback/0.1",
+  "prefix": "XL",
+  "process": {
+   "name": "jlc-2l-1.6",
+   "min_spacing_mil": 6.0
+  },
+  "rule_config": {
+   "track_rules": [
+    {
+     "name": "XL_W_10mil",
+     "width_mil": 10.0
+    },
+    {
+     "name": "XL_W_12mil",
+     "width_mil": 12.0
+    }
+   ],
+   "via_rules": [
+    {
+     "name": "XL_VIA_12_24",
+     "hole_mil": 12.0,
+     "dia_mil": 24.0
+    },
+    {
+     "name": "XL_VIA_16_28",
+     "hole_mil": 16.0,
+     "dia_mil": 28.0
+    }
+   ],
+   "spacing_rules": [],
+   "diff_pair_rule": null
+  },
+  "net_classes": [
+   {
+    "name": "XL_POWER",
+    "class": "power",
+    "nets": [
+     "VCC"
+    ],
+    "color": {
+     "r": 230,
+     "g": 90,
+     "b": 30,
+     "alpha": 255
+    },
+    "track": "XL_W_12mil",
+    "via": "XL_VIA_16_28",
+    "spacing": null
+   },
+   {
+    "name": "XL_GROUND",
+    "class": "ground",
+    "nets": [
+     "GND"
+    ],
+    "color": {
+     "r": 40,
+     "g": 140,
+     "b": 90,
+     "alpha": 255
+    },
+    "track": "XL_W_12mil",
+    "via": "XL_VIA_12_24",
+    "spacing": null
+   },
+   {
+    "name": "XL_SIGNAL",
+    "class": "signal",
+    "nets": [
+     "CONT",
+     "DIS",
+     "LEDA",
+     "OUT",
+     "THRES"
+    ],
+    "color": {
+     "r": 110,
+     "g": 110,
+     "b": 110,
+     "alpha": 255
+    },
+    "track": "XL_W_10mil",
+    "via": "XL_VIA_12_24",
+    "spacing": null
+   }
+  ],
+  "differential_pairs": [],
+  "warnings": [],
+  "changes": [
+   "网络类 XL_POWER（power）：VCC；Track=XL_W_12mil（12mil）；Via=XL_VIA_16_28（16/28mil）；Spacing=default",
+   "网络类 XL_GROUND（ground）：GND；Track=XL_W_12mil（12mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=default",
+   "网络类 XL_SIGNAL（signal）：CONT, DIS, LEDA, OUT, THRES；Track=XL_W_10mil（10mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=default",
+   "Track 规则 XL_W_10mil：min=default=10mil",
+   "Track 规则 XL_W_12mil：min=default=12mil",
+   "Via Size 规则 XL_VIA_12_24：孔径 12mil / 外径 24mil",
+   "Via Size 规则 XL_VIA_16_28：孔径 16mil / 外径 28mil"
+  ]
+ },
+ "ok": true,
+ "error": null,
+ "before": {
+  "configName": "自定义配置1",
+  "trackRules": [
+   "copperThickness1oz",
+   "copperThickness2oz",
+   "XL_W_10mil",
+   "XL_W_12mil"
+  ],
+  "viaRules": [
+   "viaSize",
+   "XL_VIA_12_24",
+   "XL_VIA_16_28"
+  ],
+  "spacingRules": [
+   "copperThickness1oz",
+   "copperThickness2oz"
+  ],
+  "diffRule": {
+   "width_mm": 0.254,
+   "gap_mm": 0.15239999999999998
+  },
+  "classes": [
+   {
+    "name": "XL_GROUND",
+    "nets": [
+     "GND"
+    ]
+   },
+   {
+    "name": "XL_SIGNAL",
+    "nets": [
+     "THRES",
+     "CONT",
+     "LEDA",
+     "DIS",
+     "OUT"
+    ]
+   },
+   {
+    "name": "XL_POWER",
+    "nets": [
+     "VCC"
+    ]
+   }
+  ],
+  "diffPairs": []
+ },
+ "applied": {
+  "rules": [
+   {
+    "kind": "Track",
+    "name": "XL_W_10mil",
+    "width_mil": 10
+   },
+   {
+    "kind": "Track",
+    "name": "XL_W_12mil",
+    "width_mil": 12
+   },
+   {
+    "kind": "Via Size",
+    "name": "XL_VIA_12_24",
+    "hole_mil": 12,
+    "dia_mil": 24
+   },
+   {
+    "kind": "Via Size",
+    "name": "XL_VIA_16_28",
+    "hole_mil": 16,
+    "dia_mil": 28
+   }
+  ],
+  "classes": [
+   {
+    "name": "XL_POWER",
+    "nets": [
+     "VCC"
+    ],
+    "action": "replaced"
+   },
+   {
+    "name": "XL_GROUND",
+    "nets": [
+     "GND"
+    ],
+    "action": "replaced"
+   },
+   {
+    "name": "XL_SIGNAL",
+    "nets": [
+     "CONT",
+     "DIS",
+     "LEDA",
+     "OUT",
+     "THRES"
+    ],
+    "action": "replaced"
+   }
+  ],
+  "pairs": [],
+  "replacedClasses": [
+   "XL_POWER",
+   "XL_GROUND",
+   "XL_SIGNAL"
+  ],
+  "replacedPairs": []
+ },
+ "rolledBack": false,
+ "rollback": null,
+ "readback": {
+  "configName": "自定义配置1",
+  "trackRules": {
+   "copperThickness1oz": {
+    "min_mm": 0.127,
+    "default_mm": 0.254,
+    "max_mm": 2.54
+   },
+   "copperThickness2oz": {
+    "min_mm": 0.20299933999999997,
+    "default_mm": 0.254,
+    "max_mm": 2.54
+   },
+   "XL_W_10mil": {
+    "min_mm": 0.254,
+    "default_mm": 0.254,
+    "max_mm": 2.54
+   },
+   "XL_W_12mil": {
+    "min_mm": 0.30479999999999996,
+    "default_mm": 0.30479999999999996,
+    "max_mm": 2.54
+   }
+  },
+  "viaRules": {
+   "viaSize": {
+    "od_min": 0.49999899999999997,
+    "od_def": 0.61000132,
+    "od_max": 10.00000032,
+    "id_min": 0.29999939999999997,
+    "id_def": 0.30499812,
+    "id_max": 6.2999975599999996
+   },
+   "XL_VIA_12_24": {
+    "od_min": 0.6095999999999999,
+    "od_def": 0.6095999999999999,
+    "od_max": 10.00000032,
+    "id_min": 0.30479999999999996,
+    "id_def": 0.30479999999999996,
+    "id_max": 6.2999975599999996
+   },
+   "XL_VIA_16_28": {
+    "od_min": 0.7111999999999999,
+    "od_def": 0.7111999999999999,
+    "od_max": 10.00000032,
+    "id_min": 0.4064,
+    "id_def": 0.4064,
+    "id_max": 6.2999975599999996
+   }
+  },
+  "spacingRules": {
+   "copperThickness1oz": {
+    "track_track_mm": 0.10199878
+   },
+   "copperThickness2oz": {
+    "track_track_mm": 0.20299933999999997
+   }
+  },
+  "diffRule": {
+   "width_mm": 0.254,
+   "gap_mm": 0.15239999999999998
+  },
+  "classes": [
+   {
+    "name": "XL_POWER",
+    "nets": [
+     "VCC"
+    ],
+    "color": {
+     "r": 230,
+     "g": 90,
+     "b": 30,
+     "alpha": 255
+    }
+   },
+   {
+    "name": "XL_GROUND",
+    "nets": [
+     "GND"
+    ],
+    "color": {
+     "r": 40,
+     "g": 140,
+     "b": 90,
+     "alpha": 255
+    }
+   },
+   {
+    "name": "XL_SIGNAL",
+    "nets": [
+     "CONT",
+     "DIS",
+     "LEDA",
+     "OUT",
+     "THRES"
+    ],
+    "color": {
+     "r": 110,
+     "g": 110,
+     "b": 110,
+     "alpha": 255
+    }
+   }
+  ],
+  "netRules": {
+   "XL_POWER": {
+    "Track": "XL_W_12mil",
+    "Via": "XL_VIA_16_28",
+    "Spacing": "default",
+    "sub": {
+     "VCC": {
+      "Track": "XL_W_12mil",
+      "Via": "XL_VIA_16_28",
+      "Spacing": "default"
+     }
+    }
+   },
+   "XL_GROUND": {
+    "Track": "XL_W_12mil",
+    "Via": "XL_VIA_12_24",
+    "Spacing": "default",
+    "sub": {
+     "GND": {
+      "Track": "XL_W_12mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     }
+    }
+   },
+   "XL_SIGNAL": {
+    "Track": "XL_W_10mil",
+    "Via": "XL_VIA_12_24",
+    "Spacing": "default",
+    "sub": {
+     "CONT": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     },
+     "DIS": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     },
+     "LEDA": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     },
+     "OUT": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     },
+     "THRES": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     }
+    }
+   }
+  },
+  "diffPairs": []
+ },
+ "verification": {
+  "ok": true,
+  "checks": [
+   {
+    "item": "Track 规则 XL_W_10mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Track 规则 XL_W_12mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Via Size 规则 XL_VIA_12_24",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Via Size 规则 XL_VIA_16_28",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_GROUND 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_GROUND 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_GROUND sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_SIGNAL 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_SIGNAL 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_SIGNAL sub 条目",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ },
+ "drc": {
+  "checked": true,
+  "ratlines": 0,
+  "violations": 0,
+  "names": []
+ }
+}

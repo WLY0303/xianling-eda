@@ -49,7 +49,7 @@
 | A7 | 多模型兼容（加分项） | 同一作品版本 + 同一组样例，≥1 家模型厂商实测通过，记录模型名与版本、运行命令、实测输出 | ☐ 待实现 | |
 | A8 | 文档与复现 | 中文 README、规则依据、已知限制、安装与复现步骤齐全；陌生人照 README 可从零跑通 3 个案例 | ☐ 待实现 | |
 | A9 | 网络类自动识别 | `xianling rule` 自动识别电源/地/时钟/差分/模拟/普通网络，每条带 `class_reason` 与置信度；`--override` 可人工覆盖 | ☑ 已实现 | 555 板：VCC→power/GND→ground/5 信号；蓝桥杯板：USB_DP/DN→diff（成对）、OSC_IN/OUT→clock、+5V0/VDD/VBUS/VBAT/4G_PWR/GPS_PWR→power；`tests/test_rule.py::TestNetClass` |
-| A10 | 叠层 / 线宽 / 阻抗计算 | 内置 2 层与 4 层 3313/7628 叠层表（带出处）；0.5/1/3A 线宽单调；USB 90Ω / 以太网 100Ω 输出线宽线距并与板厂计算器对照记录误差 | ◐ 部分实现：叠层/线宽/阻抗公式已落地；板厂计算器对照误差待补 | `rules/stackups.json`（3 档 verified）、`docs/规则依据.md` §2/§5、`tests/test_rule.py::TestDiffImpedance`；限制见 §5 |
+| A10 | 叠层 / 线宽 / 阻抗计算 | 内置 2 层与 4 层 3313/7628 叠层表（带出处）；0.5/1/3A 线宽单调；USB 90Ω / 以太网 100Ω 输出线宽线距并与板厂计算器对照记录误差 | ☑ 已实现 | `rules/stackups.json`（3 档 verified）、`docs/规则依据.md` §2/§5/§5.1（板厂对照：3 组抽样，线宽偏差 +5.8%~+14.7%，系统性偏宽）、`rules/impedance_refs.json`、`scripts/compare_impedance.py`、`docs/evidence/a10-impedance-compare-2026-12-30.json`、`tests/test_rule.py::TestBoardHouseCompare` |
 | A11 | 施工规划图 | `xianling plan` 输出 `phases / keepouts / tips`（优先级、禁布区、避坑提示）；同输入两次运行逐字节一致 | ☐ 待实现 | |
 | A12 | MCP 服务（对话改板） | `xianling-mcp` 暴露 ≥7 个 tools；在 Claude Code / Cursor 中用一句自然语言完成“配规则 → 设 90Ω → 查供电细线”并留实测证据 | ☐ 待实现 | |
 
@@ -70,7 +70,7 @@
 
 ## 安装与运行
 
-当前进度：**阶段 1（骨架）**——CLI 入口与数据契约已就位，四个子命令尚未实现（返回退出码 2 并提示计划阶段）。
+当前进度：**阶段 2（W2）完成**——`xianling rule` 已实现（网络类识别 / 叠层载流 / 差分阻抗 / `--write-back` 写回工程）；`plan / route / check / mcp` 尚未实现（返回退出码 2）。
 
 ```bash
 # 1) 看 CLI 骨架（Python ≥3.11，无第三方依赖）
@@ -89,7 +89,16 @@ python scripts/validate_samples.py
 # 4) rule 已可用（示例）
 python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' -o out/rules.json
 python -m xianling rule examples/netlist.json --stackup jlc-4l-7628 --currents '{"VDD":1.0,"+5V0":2.0}' -o out/rules-lanqiao.json
-python -m unittest discover -s tests -v          # 16 项单测
+python -m unittest discover -s tests -v          # 36 项单测
+
+# 4b) 把规则写回工程（先 --dry-run 预览，再写回；写前快照、失败回滚、写后回读校验）
+python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' \
+  --write-back --project "<工程.eprj3>" --dry-run --report out/writeback-plan.json -o out/rules.json
+python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' \
+  --write-back --project "<工程.eprj3>" --report out/writeback-report.json -o out/rules.json
+
+# 4c) A10 板厂阻抗计算器抽样对照（复现 docs/规则依据.md §5.1）
+python scripts/compare_impedance.py --report out/a10-compare.json
 
 # 5) 规划中的用法（实现后替换为真实命令）
 python -m xianling plan  out/rules.json --board examples/board.json -o out/plan.json --emit-playbook out/playbook.json
@@ -122,17 +131,18 @@ xianling-eda/
 │  ├─ practice-555.md        # 官方 555 练习板：电路 / 网表 / BOM / 建板步骤 / 阶段 1 验收
 │  ├─ devlog.md              # 开发日志（每日追加）
 │  └─ evidence/              # 实跑证据（smoke 报告等）
-├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）
+├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）
 ├─ schemas/                  # 数据契约：board / netlist / rules / plan / journal
-├─ tests/                    # 单测（W2：tests/test_rule.py）
+├─ tests/                    # 单测（W2：test_rule.py 规则生成 / test_writeback.py 写回计划与回读校验）
 ├─ examples/                 # 真实板样本
 │  ├─ *.json                 # 蓝桥杯板：board / netlist / drc
 │  └─ 555/                   # 官方 555 练习板（自建）：样本 + project/ 工程本体
-├─ xianling/                 # 源码包：cli / rulegen（已实现）/ netclass（已实现）/ plan·route·check（后续）
+├─ xianling/                 # 源码包：cli / rulegen / netclass / writeback（已实现）/ plan·route·check（后续）
 └─ scripts/
    ├─ smoke_minlink.py       # 最小链路冒烟（open→读→写→回读→save→删）
    ├─ collect_sample.py      # 只读回读真实工程为 JSON 样本
-   └─ validate_samples.py    # 用 schemas/ 校验 examples/ 样本
+   ├─ validate_samples.py    # 用 schemas/ 校验 examples/ 样本
+   └─ compare_impedance.py   # A10 板厂阻抗计算器抽样对照
 ```
 
 ## 开发记录
@@ -140,7 +150,8 @@ xianling-eda/
 - 2026-12-30：立项。仓库创建、许可证 Apache-2.0、README 与目标验收表。
 - 2026-12-30：阶段 1 地基。立项书 / CLI 实测笔记 / 开发日志；最小链路冒烟脚本实跑 PASS；采到真实板样本（94 器件 / 713 走线 / 270 过孔 / 67 网络，含 7 条原生 DRC 违规）；5 份 JSON Schema 与 `xianling` CLI 骨架。
 - 2026-12-30：**官方 555 练习板**（CLI 从零新建：7 器件 / 7 网络 / 38 走线 / 4 过孔，DRC 0 违规），并用它验收阶段 1：冒烟 PASS、样本采集 PASS、schema 校验 4/4（修复 `altLibs` 类型缺陷）。详见 `docs/practice-555.md`。
-- 2026-12-30：**W2 `xianling rule`**：叠层库（2 层、4 层 7628、4 层 3313，均带出处）、网络类自动识别、IPC-2221 载流线宽、差分阻抗初值（USB 90Ω / 100Ω）、`rules.json` 输出与 16 项单测；反例（0.1mm）必报。详见 `docs/规则依据.md`。
+- 2026-12-30：**W2 `xianling rule` 核心**：叠层库（2 层、4 层 7628、4 层 3313，均带出处）、网络类自动识别、IPC-2221 载流线宽、差分阻抗初值（USB 90Ω / 100Ω）、`rules.json` 输出；反例（0.1mm）必报。详见 `docs/规则依据.md`。
+- 2026-12-30：**W2 收尾**：①`--write-back` 写回工程（网络类 / Track·Via·Spacing 规则条目 / 差分对与全局差分规则；`--dry-run` 预览、写前快照、失败快照回滚、写后回读校验；555 副本实跑 13/13 通过、重开持久化、幂等重跑、失败回滚四份证据）；②A10 板厂计算器抽样对照 3 组（线宽偏差 +5.8%~+14.7%，系统性偏宽，原因与使用口径写入 `docs/规则依据.md` §5.1）；单测 36 项全过。详见 `docs/cli-notes.md` §15。
 - 后续进度见 `docs/devlog.md`（每日追加）。
 
 ## 许可证
