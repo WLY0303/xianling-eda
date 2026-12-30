@@ -249,3 +249,61 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
 - **缝合孔**：就是普通 GND 过孔，`eda.pcb_PrimitiveVia.create('GND', x, y, 12, 26)`（孔径 12 / 外径 26mil），铺铜重建后自动并入地铜。
 - **顺序**：建铺铜 → 建缝合孔 → `rebuildAllCopperRegions()` → `startCalculatingRatline()` → `save()` → `pcb_Drc.check(true,false,true)`。实测 DRC 0、飞线 0。
 - **GND 可以不走线**：铺铜重建后 GND 焊盘与过孔由铜皮直接连通；实测删除全部 GND 走线后 `getRatlines().total` 仍为 0、DRC 0 违规，说明飞线/DRC 把铺铜算作连通。
+
+## 14. 阶段 1 清单补录：CLI 命令实测 + 撤销能力复核（2026-12-30）
+
+以本机 `lceda-pro`（4.1.148.7025a4ca）实际输出为准，逐条记录：
+
+### 14.1 `lceda-pro --help`
+
+顶层命令组（实际输出）：
+
+```
+activate / open / stop / doctor
+session  (list | close | abort)
+mode     (switch | query)
+auth     (status)
+invoke / functions
+extension (install | uninstall | set-status)
+doc      (api | external | format)
+format   (validate)
+```
+
+→ **没有 `pcb`、`line`、`via`、`components` 之类子命令**；PCB 读写只能 `invoke` 跑 JS（`eda.*`）。
+
+### 14.2 `lceda-pro pcb --help`
+
+不报错，直接回落到顶层 help（同上），进一步确认没有 `pcb` 命令组。
+
+### 14.3 `lceda-pro --search line`
+
+匹配 10 条，全部是描述里含 "line / online" 字样的无关命令（`auth.status`、`extension.set-status`、`mode.query`、`mode.switch`、`doc.api`、`doc.format`、`doc.external`、`session.*`、`format.validate`），**没有 line 子命令** → 画线只能走 `invoke`（`eda.pcb_PrimitiveLine.create`）。
+
+### 14.4 "无 undo" 复核：CLI 无 undo 命令，但画布 API 有命令组撤销（beta）
+
+- CLI 层：`--help` 命令列表无 undo/redo；`lceda-pro --search undo` 只匹配到无关命令 → **命令行没有 undo**。
+- API 层（`doc api --search undo` / `redo`）：`PCB_Document.undoLastCommandGroup()`、`redoLastCommandGroup()`、`beginCommandGroup(name)`、`commitCommandGroup(groupId)`、`rollbackCommandGroup(groupId)`，均 `beta`，备注 `ADD since EDA v4.1.93`。
+- 实测（临时副本 headless，基线 38 段线，证据 `docs/evidence/undo-2026-12-30.json`）：
+
+| 实验 | 操作 | 结果 |
+|---|---|---|
+| A 直接 create 后撤销 | create 一条线（38→39）→ `undoLastCommandGroup()` | 返回 `true`，**回到 38，新线 id 消失** |
+| B 命令组撤销/重做 | `beginCommandGroup` → create（39）→ `commitCommandGroup`(true) → `undoLastCommandGroup`(true) → 38，id 消失 → `redoLastCommandGroup`(true) → 39，id 回来 |
+| C 未提交组回滚 | `beginCommandGroup` → create（39）→ `rollbackCommandGroup`(true) → 38，id 消失 |
+
+结论（修正立项时的说法）：**"EDA 没有 undo"只对 CLI / 菜单层成立；4.1.93+ 的画布 API 提供命令组粒度的撤销/重做（beta），单次 create 与已提交命令组都能撤销，未提交组可回滚**。
+
+对线灵的影响：
+
+- `route` 的失败回退可用 `beginCommandGroup → 逐段落笔 → 失败 rollbackCommandGroup / 成功 commitCommandGroup`，比"先删后画"更干净；但仍是**组粒度**，不能回退到组内某一步，且 beta 行为随版本可能变。
+- 账本对账仍按 `primitiveId` 集合（切段会改 id，见 §7），不能依赖 undo。
+
+### 14.5 交点切段 / 落盘延迟
+
+- 交点切段：见 §7 实测表（画 C 与 A 相交后总数 713→720，A/B/C 三个 id 全部消失）。
+- 落盘：见 §5（create 后等 5 秒磁盘未变，`save()` 后才写入磁盘）。
+
+### 14.6 CLI 骨架与冒烟复核
+
+- `python -m xianling --help` → 列出 `rule / plan / route / check` 四个子命令；未实现子命令返回退出码 **2**（实测 `rule`、`check` 均 exit=2）。
+- `python scripts/smoke_minlink.py --src "examples/555/project/线灵555练习板.eprj3"` 一条命令跑通：**PASS**（38→39→38，回读命中、落盘命中、删除后消失），报告见 `docs/evidence/smoke-555-2026-12-30.json`。

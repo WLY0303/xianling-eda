@@ -1,0 +1,46 @@
+{
+ "open": true,
+ "session": "ecbe867a-22f4-4163-af90-529a12cf7fb7",
+ "open_pcb": {
+  "activated": true,
+  "ready": true,
+  "lineCount": 38
+ },
+ "A_direct_create_then_undo": {
+  "before": 38,
+  "id": "91011afed23396dc",
+  "afterCreate": 39,
+  "undoRet": true,
+  "undoErr": null,
+  "afterUndo": 38,
+  "stillThere": false
+ },
+ "B_group_commit_undo_redo": {
+  "before": 38,
+  "gid": "apigroup-3b794b26567e7ed8-1798603024979-1",
+  "gErr": null,
+  "id": "b3ad588d98a040d8",
+  "afterCreate": 39,
+  "commitRet": true,
+  "undoRet": true,
+  "afterUndo": 38,
+  "presentAfterUndo": false,
+  "redoRet": true,
+  "afterRedo": 39,
+  "presentAfterRedo": true
+ },
+ "C_group_rollback": {
+  "before": 38,
+  "gid": "apigroup-3b794b26567e7ed8-1798603025694-2",
+  "id": "b7fe9ffb7186c412",
+  "afterCreate": 39,
+  "rbRet": true,
+  "afterRollback": 38,
+  "presentAfterRollback": false
+ },
+ "save": {
+  "saved": true,
+  "lineCount": 38
+ },
+ "close": true
+}

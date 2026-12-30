@@ -1,6 +1,6 @@
 {
   "tool": "xianling smoke_minlink",
-  "date": "2026-12-30 10:44:34",
+  "date": "2026-12-30 11:57:15",
   "steps": {
     "doctor": {
       "ok": true,
@@ -10,15 +10,15 @@
     },
     "open": {
       "ok": true,
-      "sessionId": "0300f729-647a-44fc-bbb3-4081e4d866dd",
+      "sessionId": "a0c5f430-fd0c-486f-be8c-bd2ad72e03ae",
       "mode": "HALF_OFFLINE",
-      "durationMs": 425
+      "durationMs": 414
     },
     "info": {
       "ok": true,
       "project": {
         "name": "/线灵555练习板",
-        "uuid": "d7f2c0fddc49fa8f3953640f1cf2ec4d3cf83c79397b612c763e647f825ba594"
+        "uuid": "5002b86dd1b76de5d8faf5d74a8465283c114d707f1634b69efa987fcdcf18a1"
       },
       "pcbs": [
         {
@@ -35,7 +35,7 @@
     },
     "create": {
       "ok": true,
-      "id": "ff3aee56967c89ba",
+      "id": "d4cd452e81702ccc",
       "lineCountBefore": 38,
       "lineCountAfter": 39,
       "foundById": true
@@ -59,7 +59,7 @@
   "pass": true,
   "cli": "D:/PCB/嘉立创v4/lceda-pro/lceda-pro.EXE",
   "project": {
-    "src": "D:/电气应用软件/PCB/线灵555练习板/线灵555练习板.eprj3",
-    "copy": "C:/Users/WLY/AppData/Local/Temp/xianling_smoke_bu3j20ph/线灵555练习板/线灵555练习板.eprj3"
+    "src": "examples/555/project/线灵555练习板.eprj3",
+    "copy": "C:/Users/WLY/AppData/Local/Temp/xianling_smoke_oap69f8n/project/线灵555练习板.eprj3"
   }
 }
