@@ -1,0 +1,65 @@
+{
+  "tool": "xianling smoke_minlink",
+  "date": "2026-12-30 10:44:34",
+  "steps": {
+    "doctor": {
+      "ok": true,
+      "bridgeVersion": "4.1.148.7025a4ca",
+      "connected": true,
+      "versionMatch": true
+    },
+    "open": {
+      "ok": true,
+      "sessionId": "0300f729-647a-44fc-bbb3-4081e4d866dd",
+      "mode": "HALF_OFFLINE",
+      "durationMs": 425
+    },
+    "info": {
+      "ok": true,
+      "project": {
+        "name": "/线灵555练习板",
+        "uuid": "d7f2c0fddc49fa8f3953640f1cf2ec4d3cf83c79397b612c763e647f825ba594"
+      },
+      "pcbs": [
+        {
+          "name": "PCB1",
+          "uuid": "3b794b26567e7ed8"
+        }
+      ]
+    },
+    "open_pcb": {
+      "ok": true,
+      "activated": true,
+      "ready": true,
+      "lineCount": 38
+    },
+    "create": {
+      "ok": true,
+      "id": "ff3aee56967c89ba",
+      "lineCountBefore": 38,
+      "lineCountAfter": 39,
+      "foundById": true
+    },
+    "save": {
+      "ok": true,
+      "idOnDisk": true
+    },
+    "delete": {
+      "ok": true,
+      "deleted": true,
+      "saved": true,
+      "lineCount": 38,
+      "stillPresent": false
+    },
+    "close": {
+      "ok": true,
+      "status": "closed"
+    }
+  },
+  "pass": true,
+  "cli": "D:/PCB/嘉立创v4/lceda-pro/lceda-pro.EXE",
+  "project": {
+    "src": "D:/电气应用软件/PCB/线灵555练习板/线灵555练习板.eprj3",
+    "copy": "C:/Users/WLY/AppData/Local/Temp/xianling_smoke_bu3j20ph/线灵555练习板/线灵555练习板.eprj3"
+  }
+}

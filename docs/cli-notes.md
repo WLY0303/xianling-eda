@@ -186,10 +186,32 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
 - 样本里真实存在 `Clearance Error: Board Outline to TH Pad`（`minDistance 0mil, shouldBe >= 11.8mil`）——**这块样本板本身带违规**，后面做案例时可以直接拿它当反例素材，也说明 DRC 不能被当"永远通过"。
 - 其它可用：`pcb_Drc.getDrcResult / checkDetailed / getNetRules / getAllNetClasses / getAllDifferentialPairs / getAllEqualLengthNetGroups`。
 
-## 10. 待验证（下一阶段）
+## 10. 从零建工程：原理图 → PCB → 布线（555 练习板实测）
+
+完整过程见 `docs/practice-555.md`，这里只记 API 行为与坑：
+
+- **新建工程**：`dmt_Project.createProject(友好名, 工程名, undefined, undefined, 描述)` → 返回 `uuid`；半离线模式立即落盘到 `APP_PROJECT_DIR/<友好名>/<友好名>.eprj3`，默认自带 `Schematic1/P1` 与 `PCB1`。之后要 `dmt_Project.openProject(uuid)` 才成为当前工程。
+- **打开原理图**：必须 `openDocument(Page 的 uuid)`（不是 Schematic uuid），否则 `sch_PrimitiveComponent.create` 报「放置未完成（可能处于只读模式、缺少编辑权限…）」。
+- **放器件**：`lib_Device.search('料号或关键字')` → 取命中项（含 `symbol`/`footprint`/`supplierId`）直接传给 `sch_PrimitiveComponent.create(dev, x, y, undefined, rot)`；**坐标单位 10mil**。
+- **改位号 / 挪位置**：`setState_Designator` 不落盘（重读仍是 `U?`）；必须 `sch_PrimitiveComponent.modify(id, { designator, x, y })`。
+- **读引脚坐标**：`sch_PrimitiveComponent.getAllPinsByPrimitiveId(id)` → `{pinNumber, pinName, x, y}`（引脚外端连接点）。
+- **画导线**：`sch_PrimitiveWire.create(line, net)`，`line` 为 `[[x1,y1,x2,y2], …]`，每段必须水平/垂直且首尾相连；同 net 且端点相接的导线会被合并成一条。
+  - **坑**：同一器件同侧多个引脚的竖直段若共线（同一个 x）会重叠合并 → 全部网络短路；按引脚顺序错开 40（10mil 单位）即可。
+  - 交叉（X 型、非端点）不连通；T 型（端点落在另一段中间）连通。
+- **网表校验**：`sch_Netlist.getNetlist('Protel2')` 返回 Protel2 文本（器件段 `[...]` + 网络段 `( net pin… )`）。
+- **同步到 PCB**：打开并激活 PCB 文档后 `pcb_Document.importChanges()`（无参默认同 Board 的原理图）；返回 `true` 后 `pcb_PrimitiveComponent.getAll()` 可见器件与焊盘 net。
+- **PCB 器件/焊盘**：`getState_Pads()` 只有 `{padNumber, net, primitiveId}`；**焊盘坐标**用 `pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id)`（`{padNumber, net, x, y, layer, pad, hole…}`）。
+- **板框**：`pcb_PrimitivePolyline.create('', 11, pcb_MathPolygon.createPolygon(['R', x, y, w, h, 0, 0]), 10, false)`，layer 11 = 板框层；单位 mil。
+- **过孔**：`pcb_PrimitiveVia.create(net, x, y, holeDiameter, diameter)`，如 `('GND', x, y, 12, 24)`；通孔连接顶层与底层。
+- **走线**：`pcb_PrimitiveLine.create(net, layer, x1, y1, x2, y2, width, false)`，layer 1 顶层 / 2 底层；与已有线相交处会被原生切段。
+- **DRC 复测**：改完走线后 `pcb_Drc.check(true, false, true)`；本轮两次踩坑：
+  - `Clearance Error: Device to Device (0mil)`：C0805 距 DIP-8 本体过近，左移 60mil 后消失；
+  - `Connection Error: TH Pad / Via`：底层总线只画了 `550→1240`，`480` 处过孔的竖线终点悬空在 (480,80) 未落在总线上；补 `480→550` 一段后归零。
+
+## 11. 待验证（下一阶段）
 
 - [ ] 区域/间距查询 API（`pcb_*` 里找），用于 plan 的通道估算
-- [ ] 过孔创建 `pcb_PrimitiveVia.create(net, x, y, hole, diameter)` 的实参顺序与换层语义
+- [x] 过孔创建 `pcb_PrimitiveVia.create(net, x, y, hole, diameter)`（555 板 4 个 GND 过孔实测可用，通孔换层连通，DRC 0 违规）
 - [ ] 铺铜 / 文字 / 丝印相关 API（收尾用）
 - [ ] `pcb_Drc.check` 的 `strict` / `userInterface` 参数差异与返回差异
-- [ ] 保存耗时与"写后立即读"的一致性（`save()` 返回后磁盘是否一定已更新）
+- [x] 保存后立即读的一致性（`save()` 返回后 `getAll()` 回读与磁盘文件均已更新；冒烟脚本 38→39→38 可复现）

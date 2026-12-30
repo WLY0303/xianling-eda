@@ -39,3 +39,24 @@
 
 **明天**
 - 设计规则表 `rules/constraints.json`（每条带 rule_id + source）与 `xianling rule` 的判定链（W2 开始）。
+
+## 2026-12-30（官方 555 练习板 + 阶段 1 验收）
+
+**已完成**
+- 用 CLI 从零新建 `线灵555练习板`（`createProject` → 原理图放 7 个器件并画 7 个网络 → `importChanges` 导入 PCB → 布局 → 板框 1120×1080mil → 顶层走线 + 底层 GND 汇流 + 4 过孔 → `save`），原生 DRC **0 违规**。
+  - 器件：NE555PE4(DIP-8, C2859604) + R1 1k(C21190) + R2 47k(C25819) + R3 470R(C227500) + C1 10uF(C396737) + C2 100nF(C342974) + LED1(C9900008041)。
+  - 网表 7 网络：VCC / DIS / THRES / CONT / OUT / LEDA / GND，与设计一致（Protel2 回读核对）。
+- 用这块新板验收阶段 1：
+  - `smoke_minlink.py` **PASS**：38→39→38 段，save 落盘、删除回读消失；报告 `docs/evidence/smoke-555-2026-12-30.json`。
+  - `collect_sample.py` **PASS** → `examples/555/`：7 器件 / 38 线 / 4 过孔 / 1 板框 / 7 网络 / DRC 0 违规；工程本体复制到 `examples/555/project/`。
+  - `scripts/validate_samples.py`：4/4 通过。
+- **发现并修复数据契约缺陷**：`netlist.schema.json` 的 `altLibs` 写成 `array`，实测 4.1.148 两块板都返回 `{}` → 放宽为 `["array","object"]`。
+- 新增 `docs/practice-555.md`（电路/网表/BOM/建板步骤/踩坑/验收结果）与 `scripts/validate_samples.py`。
+- `cli-notes.md` 新增 §10「从零建工程」，补全 5 个待验证项（过孔创建、save 后一致性等已打勾）。
+
+**卡在哪 / 风险**
+- `setState_Designator` 不落盘、原理图页 uuid 与 Schematic uuid 混用导致放置失败、同侧引脚共线短路 —— 三个坑都已在笔记里写明，写 `route` 时要固化成代码约束。
+- 网表 `designRule` 结构仍未细看（W2 规则引擎要用）。
+
+**明天**
+- 进入阶段 2：`rules/constraints.json` 规则表（每条 rule_id + 来源）与 `xianling rule` 判定链；先看 555 板与蓝桥杯板的 `designRule`。

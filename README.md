@@ -69,8 +69,11 @@ python -m xianling rule --help
 # 2) 回读真实工程为 JSON 样本（需要本机嘉立创EDA专业版 4.1.70+ 且客户端已启动）
 python scripts/collect_sample.py --src "<工程.eprj3 或所在目录>" --out examples
 
-# 3) 最小链路冒烟：open → 读 → 写一段线 → 回读 → save → 删除
-python scripts/smoke_minlink.py --src "<工程.eprj3 或所在目录>"
+# 3) 最小链路冒烟：open → 读 → 写一段线 → 回读 → save → 删除（可用仓库自带 555 板复现）
+python scripts/smoke_minlink.py --src "examples/555/project/线灵555练习板.eprj3"
+
+# 3b) 校验样本符合数据契约（需 pip install jsonschema）
+python scripts/validate_samples.py
 
 # 4) 规划中的用法（实现后替换为真实命令）
 python -m xianling rule  examples/netlist.json --board examples/board.json --process jlc-2layer -o out/rules.json
@@ -98,20 +101,25 @@ xianling-eda/
 ├─ docs/
 │  ├─ 立项书.md               # 定位 / 痛点 / 方案 / 边界 / 风险
 │  ├─ cli-notes.md           # 本机 CLI 实测笔记（版本绑定，含踩坑记录）
+│  ├─ practice-555.md        # 官方 555 练习板：电路 / 网表 / BOM / 建板步骤 / 阶段 1 验收
 │  ├─ devlog.md              # 开发日志（每日追加）
 │  └─ evidence/              # 实跑证据（smoke 报告等）
 ├─ schemas/                  # 数据契约：board / netlist / rules / plan / journal
-├─ examples/                 # 真实板样本（board.json / netlist.json / drc.json）
+├─ examples/                 # 真实板样本
+│  ├─ *.json                 # 蓝桥杯板：board / netlist / drc
+│  └─ 555/                   # 官方 555 练习板（自建）：样本 + project/ 工程本体
 ├─ xianling/                 # 源码包：cli（骨架，后续 rule/plan/route/check）
 └─ scripts/
    ├─ smoke_minlink.py       # 最小链路冒烟（open→读→写→回读→save→删）
-   └─ collect_sample.py      # 只读回读真实工程为 JSON 样本
+   ├─ collect_sample.py      # 只读回读真实工程为 JSON 样本
+   └─ validate_samples.py    # 用 schemas/ 校验 examples/ 样本
 ```
 
 ## 开发记录
 
 - 2026-12-30：立项。仓库创建、许可证 Apache-2.0、README 与目标验收表。
 - 2026-12-30：阶段 1 地基。立项书 / CLI 实测笔记 / 开发日志；最小链路冒烟脚本实跑 PASS；采到真实板样本（94 器件 / 713 走线 / 270 过孔 / 67 网络，含 7 条原生 DRC 违规）；5 份 JSON Schema 与 `xianling` CLI 骨架。
+- 2026-12-30：**官方 555 练习板**（CLI 从零新建：7 器件 / 7 网络 / 38 走线 / 4 过孔，DRC 0 违规），并用它验收阶段 1：冒烟 PASS、样本采集 PASS、schema 校验 4/4（修复 `altLibs` 类型缺陷）。详见 `docs/practice-555.md`。
 - 后续进度见 `docs/devlog.md`（每日追加）。
 
 ## 许可证

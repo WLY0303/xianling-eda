@@ -1,0 +1,105 @@
+# 官方练习 · 555 呼吸灯练习板（阶段 1 验收用真实样本）
+
+> 目的：按赛事官方练习要求，用嘉立创EDA专业版 CLI **从零新建工程** 做一块 555 无稳态 LED 闪烁板，
+> 再用它来验收线灵阶段 1（地基）的脚本与数据契约。
+> 实测环境：`lceda-pro 4.1.148.7025a4ca`（HALF_OFFLINE，已登录），2026-12-30。
+
+## 1. 电路（NE555 无稳态多谐振荡器）
+
+```
+        VCC ──┬───────────┐
+              │           │
+             R1 1k       U1.8 VCC / U1.4 RESET
+              │
+   DIS(7) ────┤
+              │
+             R2 47k
+              │
+   THRES(6) ──┼──── U1.2 TRIG ── C1 10uF ── GND
+              │
+   CONT(5) ───┴── C2 100nF ── GND
+   OUT(3) ──── R3 470R ──── LED1(A) ── LED1(K) ── GND
+```
+
+理论振荡频率约 `1.44 / ((R1 + 2·R2) · C1) ≈ 1.5 Hz`，LED 约 0.7 秒亮灭一次。
+
+### 网表（`sch_Netlist.getNetlist('Protel2')` 实测导出）
+
+| 网络 | 引脚 |
+|---|---|
+| VCC | U1-4(RESET)、U1-8(VCC)、R1-1 |
+| DIS | U1-7(DISCH)、R1-2、R2-1 |
+| THRES | U1-2(TRIG)、U1-6(THRES)、R2-2、C1-1 |
+| CONT | U1-5(CONT)、C2-1 |
+| OUT | U1-3(OUT)、R3-1 |
+| LEDA | R3-2、LED1-2(A) |
+| GND | U1-1(GND)、C1-2、C2-2、LED1-1(K) |
+
+### BOM（全部取立创商城器件，料号为实测返回值）
+
+| 位号 | 值 / 型号 | 封装 | 立创料号 |
+|---|---|---|---|
+| U1 | NE555PE4（TI） | PDIP-8 | C2859604 |
+| R1 | 1kΩ ±1% 0603 | R0603 | C21190 |
+| R2 | 47kΩ ±1% 0603 | R0603 | C25819 |
+| R3 | 470Ω ±1% 0603（AC0603DR-07470RL） | R0603 | C227500 |
+| C1 | 10uF 0805 | C0805 | C396737 |
+| C2 | 100nF 50V 0603 | C0603 | C342974 |
+| LED1 | 贴片LED 红色 0603 | LED0603-RD_RED | C9900008041 |
+
+## 2. 怎么建出来的（全部走 CLI，无手工 GUI 操作）
+
+1. **新建工程**：`eda.dmt_Project.createProject('线灵555练习板', 'xianling-555-practice', …, 'eprj3')`。
+   - 半离线模式下工程直接落盘到 `APP_PROJECT_DIR/<友好名>/<友好名>.eprj3`（本机为 `D:\电气应用软件\PCB\线灵555练习板`），并自带 `Schematic1/P1` 与 `PCB1`。
+   - 返回 `uuid` 后需 `openProject(uuid)` 才成为当前工程。
+2. **原理图**：`openDocument(页面 uuid)` + `activateDocument` + `waitForDocumentReady` 后：
+   - `lib_Device.search()` 找器件 → `sch_PrimitiveComponent.create(dev, x, y)`；
+   - `sch_PrimitiveComponent.modify(id, { designator, x, y })` 改位号/坐标（`setState_*` 不落盘，实测无效）；
+   - `sch_PrimitiveWire.create([[x1,y1,x2,y2], …], net)` 按网络画线；`sch_Document.save()` 后
+     `sch_Netlist.getNetlist('Protel2')` 回读校验，7 个网络与上表完全一致。
+3. **导入 PCB**：打开并激活 `PCB1` → `pcb_Document.importChanges()`，7 个器件带焊盘网络落到 PCB。
+4. **布局**：`pcb_PrimitiveComponent.modify(id, { x, y, rotation })` 摆放 7 个器件（坐标单位 mil）。
+5. **板框**：`pcb_PrimitivePolyline.create('', 11, createPolygon(['R', 280, 20, 1120, 1080, 0, 0]), 10, false)`
+   → 1120 × 1080 mil（约 28.4 × 27.4 mm）。
+6. **布线**：`pcb_PrimitiveLine.create(net, layer, x1, y1, x2, y2, width, false)`，顶层走全部信号（10 mil；VCC/GND 12 mil），
+   GND 用 4 个过孔（`pcb_PrimitiveVia.create('GND', x, y, 12, 24)`）下底层汇流；
+   共 36 段指令 → 原生交点切段后 38 段；`pcb_Document.save()`。
+7. **DRC**：`pcb_Drc.check(true, false, true)` → **0 违规**。
+
+### 过程中踩到的坑（都已写进 `docs/cli-notes.md`）
+
+| 现象 | 原因 / 处理 |
+|---|---|
+| `sch_PrimitiveComponent.create` 报「放置未完成（可能处于只读模式…）」 | 传了 Schematic 的 uuid 而不是 **Page 的 uuid**；`openDocument(页面uuid)` 后正常 |
+| `setState_Designator` 改了但重读又变回 `U?` | 状态设置不持久，必须用 `modify(id, { designator })` |
+| 画完导线只剩 1 条、所有网络并成一个 | 同一侧引脚用了相同的竖直通道 x，共线重叠被合并短路；**每根引脚错开 40（10mil 单位）** 后正常，交叉不连通 |
+| 删除后重建导线 | 必须先 `sch_PrimitiveWire.delete(ids)` 清干净再画，否则叠线 |
+| `pcb_PrimitiveComponent.getState_Pads()` 没有坐标 | 焊盘几何要 `pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id)` |
+| DRC 报 `Clearance Error U1 to C1 (0mil)` | C1 离 DIP-8 本体太近，左移 60 mil 后消失 |
+| DRC 报 `Connection Error (GND)` ×2 | 底层 GND 总线只画了 550→1240，480 处过孔的竖线终点悬空；补 `480→550` 一段后消失 |
+
+## 3. 阶段 1 验收结果
+
+| 验收点 | 命令 | 结果 |
+|---|---|---|
+| 最小链路闭环 | `python scripts/smoke_minlink.py --src "D:/电气应用软件/PCB/线灵555练习板/线灵555练习板.eprj3" --report docs/evidence/smoke-555-2026-12-30.json` | **PASS**：38 → 39 → 38 段，save 落盘、删除后回读消失 |
+| 真实样本采集 | `python scripts/collect_sample.py --src "…/线灵555练习板.eprj3" --out examples/555` | **PASS**：7 器件 / 38 走线 / 4 过孔 / 1 板框 / 7 网络 / DRC 0 违规 |
+| 数据契约校验 | `python scripts/validate_samples.py` | `board.json` ✅；`netlist.json` 初次 **FAIL** → 修复 schema 后 ✅ |
+| CLI 骨架 | `python -m xianling --help` | 正常（四子命令仍为存根，退出码 2） |
+
+### 本次测试发现并修复的问题
+
+- **`schemas/netlist.schema.json` 的 `altLibs` 类型写错**：schema 要求 `array`，但 4.1.148 对两块真实板（蓝桥杯板 + 555 练习板）返回的都是对象 `{}`。
+  已把 `altLibs` 放宽为 `["array","object"]` 并注明实测值；修复后两份 `netlist.json` 均通过校验。
+- 结论：**schema 必须拿新板子反复撞**，只对一块板子验证会漏掉类型偏差。
+
+## 4. 仓库里的产物
+
+```
+examples/555/
+├─ board.json             # 7 器件 / 38 线 / 4 过孔 / 1 板框 / 7 网络
+├─ netlist.json           # pcb_Net.getNetlist() 解析（7 器件，无 nets 字段）
+├─ drc.json               # 0 组 0 条
+└─ project/               # 555 练习板工程本体（.eprj3 + sch + pcb + panel），可直接用专业版打开
+docs/evidence/smoke-555-2026-12-30.json   # 最小链路冒烟报告
+```
