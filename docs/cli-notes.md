@@ -235,3 +235,16 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
 - **线被自动合并**：两条首尾相接且共线的线会被原生合并成一条（43 条 create → 回读 42 条）。分段数对账时要把合并算进去；对 `check.py` 来说合并后反而是好事（同一直线无折点）。
 - **`check.py` 的直角判据**：它配对同 net 同层共享端点的两段，算「回退方向 vs 前进方向」夹角，≤95° 即报 `TY-6.5.6-12`。所以：**拐弯必须 45°（内角 135°）**，90° 拐角和 135° 急转（V 字）都会被抓；T 型搭接只要主干是整段（端点不在交点）就不会误报。
 - **视图**：`dmt_EditorControl.zoomToRegion(left, right, top, bottom, tabId)` 可缩放到板框区域（PCB 单位 mil），方便截图/给人看。
+
+## 13. 铺铜与缝合孔（2026-12-30 实测）
+
+- **铺铜创建**：`await eda.pcb_PrimitivePour.create(net, layer, complexPolygon, pourFillMethod, preserveSilos, pourName, pourPriority, lineWidth, primitiveLock)`（beta，9 个参数）。
+  - 示例：`eda.pcb_PrimitivePour.create('GND', 1, poly, 'solid', false, 'GND_TOP', 0, 10, false)`；`layer` 1=顶层、2=底层；`pourFillMethod` 取 `'solid' | 'GRID' | 'GRID45'`。
+  - `complexPolygon` 用 `eda.pcb_MathPolygon.createPolygon(['R', x, y, w, h, 0, 0])` 构造，`(x,y)` 同样是上边沿、向 −y 延伸。
+  - 同一 `region` 数组要分别 `createPolygon` 两次给两层用，别复用同一个对象。
+- **重建铜区**：`await eda.pcb_PrimitivePour.rebuildAllCopperRegions()` → 返回 `IPCB_PrimitivePoured[]`（按铺铜边框分组，无结果的不出现）。创建铺铜/改过孔后必须调用它，否则铜皮不生成。
+- **读取填充**：`const poured = await pour.getCopperRegion()` → `poured.getState_PourFills()` 返回 `[{path:{complexPolygon:[[x,y,'L',x,y,...],...]}, lineWidth, fill, id}]`。
+  - 实心铺铜的主铜区是**一整块大多边形**，其余小块是焊盘/过孔连接条与避让切块；顶层 13 块 / 底层 5 块属正常（被走线切割）。
+  - `path.complexPolygon` 的坐标数值与 mil 板框坐标不是同一量纲（数值约 43.4..117.1，对应 425..1180mil 区域），只适合判「有没有整块铜」，别直接当 mil 用。
+- **缝合孔**：就是普通 GND 过孔，`eda.pcb_PrimitiveVia.create('GND', x, y, 12, 26)`（孔径 12 / 外径 26mil），铺铜重建后自动并入地铜。
+- **顺序**：建铺铜 → 建缝合孔 → `rebuildAllCopperRegions()` → `startCalculatingRatline()` → `save()` → `pcb_Drc.check(true,false,true)`。实测 DRC 0、飞线 0。

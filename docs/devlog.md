@@ -77,3 +77,10 @@
 
 **下一步**
 - 回到阶段 2（W2）：`xianling rule` 规则表与判定链。
+
+## 2026-12-30 铺铜与缝合孔（GND 顶层 + 底层）
+
+- 顶层 `GND_TOP` / 底层 `GND_BOTTOM` 两块实心铺铜（`x∈[425,1180], y∈[140,875]`，板框内缩 5mil，不保留孤岛，优先级 0，线宽 10mil），`rebuildAllCopperRegions()` 重建成功（顶层 13 块 / 底层 5 块填充）。
+- 新增 16 个 GND 缝合孔（12/26mil，板边 + 右侧空地，均经安全扫描避开异网走线与器件外框），GND 过孔合计 20 个。
+- 校验：原生 DRC **0 违规**、飞线 **0**；skill `check.py` **FAIL 0 / WARN 0**（UNKNOWN 2 / INFO 1 同前）。
+- 证据：`docs/evidence/pcb-555-pour-snapshot-2026-12-30.json`、`docs/evidence/pcb-555-pour-check-2026-12-30.json`；`docs/practice-555.md` §5.6、`docs/cli-notes.md` §13 已补。

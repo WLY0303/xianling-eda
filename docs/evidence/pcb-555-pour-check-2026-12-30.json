@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "FAIL": 0,
+    "WARN": 0,
+    "UNKNOWN": 2,
+    "INFO": 1
+  },
+  "items": [
+    {
+      "severity": "UNKNOWN",
+      "rule": "PL-FID",
+      "where": "fiducials",
+      "issue": "无 fiducials 数据 → 基准点检查跳过",
+      "fix": "从 EDA 导出基准点图元并并入 snapshot；拼板时基准点放在工艺边上"
+    },
+    {
+      "severity": "UNKNOWN",
+      "rule": "PL-HEIGHT",
+      "where": "height",
+      "issue": "器件缺 height_mm → 高度与三维干涉检查跳过",
+      "fix": "导出时补 height_mm（封装库或 BOM 高度），否则无法判定高器件遮挡"
+    },
+    {
+      "severity": "INFO",
+      "rule": "AEST-DATA",
+      "where": "silkscreen / dead-copper",
+      "issue": "丝印字高（≥25mil）、丝印压焊盘、死铜 未判定 —— 快照里没有丝印图元与铺铜对象",
+      "fix": "需要时从 EDA 导出丝印层/铺铜列表并入快照"
+    }
+  ]
+}
