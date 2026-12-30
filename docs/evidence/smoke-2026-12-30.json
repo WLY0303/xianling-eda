@@ -1,0 +1,69 @@
+{
+  "tool": "xianling smoke_minlink",
+  "date": "2026-12-30 10:18:13",
+  "steps": {
+    "doctor": {
+      "ok": true,
+      "bridgeVersion": "4.1.148.7025a4ca",
+      "connected": true,
+      "versionMatch": true
+    },
+    "open": {
+      "ok": true,
+      "sessionId": "bad13bc7-f6e9-4aba-b0c0-d247708b543b",
+      "mode": "HALF_OFFLINE",
+      "durationMs": 409
+    },
+    "info": {
+      "ok": true,
+      "project": {
+        "name": "/17V2_EDA",
+        "uuid": "7b65889ba5a4509230da0e5da6214c2b9bf95efeb7968da3f299275a34131229"
+      },
+      "pcbs": [
+        {
+          "name": "PCB",
+          "uuid": "a9434a0c2fc042f781fa44669a9612c4"
+        },
+        {
+          "name": "PCB_1",
+          "uuid": "03698441505e2d09"
+        }
+      ]
+    },
+    "open_pcb": {
+      "ok": true,
+      "activated": true,
+      "ready": true,
+      "lineCount": 713
+    },
+    "create": {
+      "ok": true,
+      "id": "7b01d217fbbb45fd",
+      "lineCountBefore": 713,
+      "lineCountAfter": 714,
+      "foundById": true
+    },
+    "save": {
+      "ok": true,
+      "idOnDisk": true
+    },
+    "delete": {
+      "ok": true,
+      "deleted": true,
+      "saved": true,
+      "lineCount": 713,
+      "stillPresent": false
+    },
+    "close": {
+      "ok": true,
+      "status": "closed"
+    }
+  },
+  "pass": true,
+  "cli": "D:/PCB/嘉立创v4/lceda-pro/lceda-pro.EXE",
+  "project": {
+    "src": "D:/PCB/蓝桥杯模拟题/蓝桥杯模拟题/17V2_EDA.eprj3",
+    "copy": "C:/Users/WLY/AppData/Local/Temp/xianling_smoke_petexjgj/蓝桥杯模拟题/17V2_EDA.eprj3"
+  }
+}
