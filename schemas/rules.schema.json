@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WLY0303/xianling-eda/schemas/rules.schema.json",
+  "title": "线灵 · 规则表 (rules.json)",
+  "description": "xianling rule 的输出：每个网络一条约束，必须带 rule_ids 与 reason（无来源的数字不得进表）。",
+  "type": "object",
+  "required": ["process", "rules"],
+  "properties": {
+    "schemaVersion": { "const": "rules/0.1" },
+    "process": {
+      "type": "object",
+      "required": ["name", "layers", "copper_oz"],
+      "properties": {
+        "name": { "type": "string" },
+        "layers": { "type": "integer", "minimum": 1 },
+        "copper_oz": { "type": "number", "exclusiveMinimum": 0 },
+        "min_width_mil": { "type": "number", "exclusiveMinimum": 0 },
+        "min_spacing_mil": { "type": "number", "exclusiveMinimum": 0 },
+        "min_drill_mil": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["net", "width_mil", "spacing_mil", "via", "layer_pref", "rule_ids", "reason"],
+        "properties": {
+          "net": { "type": "string", "minLength": 1 },
+          "class": {
+            "enum": ["power", "ground", "clock", "diff", "highspeed", "analog", "signal", "other"]
+          },
+          "current_a": { "type": "number", "minimum": 0 },
+          "width_mil": { "type": "number", "exclusiveMinimum": 0 },
+          "spacing_mil": { "type": "number", "exclusiveMinimum": 0 },
+          "via": {
+            "type": "object",
+            "required": ["drill_mil", "diameter_mil"],
+            "properties": {
+              "drill_mil": { "type": "number", "exclusiveMinimum": 0 },
+              "diameter_mil": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          },
+          "layer_pref": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer" },
+            "description": "首选层顺序，1=顶层 2=底层 15-44=内层"
+          },
+          "differential": {
+            "type": "object",
+            "properties": {
+              "pair": { "type": "string" },
+              "width_mil": { "type": "number" },
+              "gap_mil": { "type": "number" }
+            }
+          },
+          "rule_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

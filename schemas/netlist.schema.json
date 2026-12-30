@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WLY0303/xianling-eda/schemas/netlist.schema.json",
+  "title": "线灵 · 网表样本 (netlist.json)",
+  "description": "pcb_Net.getNetlist() 返回的 JSON 字符串解析后的结构（v2.0.0）。注意：顶层没有 nets 字段，网络连接关系在 components[*].pinInfoMap 与各器件焊盘 net 上。",
+  "type": "object",
+  "required": ["netlist"],
+  "properties": {
+    "source": { "type": "object" },
+    "note": { "type": "string" },
+    "netlist": {
+      "type": "object",
+      "required": ["version", "projectId", "components"],
+      "properties": {
+        "version": { "type": "string" },
+        "projectId": { "type": "string" },
+        "components": {
+          "type": "object",
+          "description": "key 为器件 Unique ID；每个器件含 props / footprintAttrKeys / pinInfoMap / altLibs",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["props"],
+            "properties": {
+              "props": {
+                "type": "object",
+                "required": ["Designator"],
+                "properties": {
+                  "Designator": { "type": "string" },
+                  "Name": { "type": "string" },
+                  "Footprint": { "type": "string" },
+                  "FootprintName": { "type": "string" },
+                  "DeviceName": { "type": "string" },
+                  "PCB Layer": { "type": "string" }
+                },
+                "additionalProperties": true
+              },
+              "footprintAttrKeys": { "type": "array", "items": { "type": "string" } },
+              "pinInfoMap": { "type": "object" },
+              "altLibs": { "type": "array" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "designRule": { "type": "object" },
+        "netClass": { "type": "object" },
+        "equalLengthNetGroup": { "type": "object" },
+        "differentialPair": { "type": "object" },
+        "differentialPairGroups": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

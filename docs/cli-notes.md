@@ -118,11 +118,25 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
 - **不能用"文件里 grep 到 id"判断线是否还在**，必须用 API 回读 `getAll()`。
 - 账本对账要按"当前 `getAll()` 返回的 id 集合"比，而不是比磁盘文本或段数。
 
-## 7. 交点会被原生切段（API 文档明示）
+## 7. 交点会被原生切段（实测：会改写 primitiveId）
 
 `create` 的 remarks 原文：*"走线与已有图元相交处会被原生分割（如调用 200 次可能得到 202 段），几何校验不能只比段数"*。
 
-→ 这直接决定了线灵账本的规则：**按 `primitiveId` 集合对账**。
+**实测（2026-12-30，同一块板顶层空网络，10mil 线宽）：**
+
+| 操作 | 走线总数 | create 返回的 id 还在吗 |
+|---|---|---|
+| 基线 | 713 | — |
+| 画 A（60000,60000→60600,60000） | 714 | 在 |
+| 画 B（60000,60000→60400,60400，45°） | 715 | A、B 都在 |
+| 画 C（60300,59000→60300,61000，与 A 相交） | **720** | **A、B、C 三个 id 全部消失** |
+
+结论：
+
+- **45° 走线可以创建**（create 未报错），角度约束要靠线灵自己查。
+- 相交一次总数 +5：原图元被**重新切段并分配新 id**，不只是多出一段。
+- 所以账本对账不能假设"create 返回的 id 会一直在"。收尾核账必须能解释"消失的 id 是否被最终铜覆盖"，否则会误报。
+- **这直接决定了线灵账本的规则：按 `primitiveId` 集合对账 + 允许"切段豁免"。**
 
 ## 8. 其它有用的 API（已确认存在）
 
@@ -138,10 +152,44 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
 | `lceda-pro --mcp stdio` / `--mcp http --port 3030 --token <t>` | 内置 MCP 服务 |
 | `lceda-pro format validate --file <path>` | 校验 `.esch2/.epcb2/.epan2` 源文件 |
 
-## 9. 待验证（下一阶段）
+## 9. 板级数据回读（阶段 1 追加，已实测）
 
-- [ ] DRC 怎么跑：`eda.pcb_Drc.*` 的具体方法与返回结构
-- [ ] 网表读取：`eda.pcb_Netlist.*` 或 `dmt_*` 的网表接口
-- [ ] 区域/间距查询、过孔创建 `pcb_PrimitiveVia.create`
-- [ ] 交点切段在账本里的实际表现（同网络两条线相交会不会改变 id 集合）
-- [ ] `pcb.line.create` 是否支持非 0/45/90° 角度（走线角度规则需要）
+样本板 `17V2_EDA.eprj3` 第一块 PCB（名 `PCB`），实测计数：**器件 94 / 走线 713 / 过孔 270 / 板框折线 1 / 网络名 67**。
+
+### 9.1 器件 `eda.pcb_PrimitiveComponent.getAll()`
+
+- 取状态的方法：`getState_Designator / getState_Name / getState_Footprint`（返回 `{libraryUuid, uuid, name}`）/ `getState_X / getState_Y / getState_Rotation / getState_Layer / getState_SupplierId / getState_AddIntoBom / getState_Manufacturer / getState_UniqueId / getState_Pads / getState_OtherProperty`。
+- **`getState_Pads()` 返回 `[{primitiveId, net, padNumber}]`** —— 焊盘自带网络名，这就是"网络 → 引脚/焊盘"的权威来源。
+
+### 9.2 过孔 `eda.pcb_PrimitiveVia.getAll()`
+
+`getState_Net / getState_X / getState_Y / getState_HoleDiameter / getState_Diameter / getState_ViaType`（样本：hole 12、dia 24、type 0）。
+
+### 9.3 板框 `eda.pcb_PrimitivePolyline.getAll()`
+
+- 样本 1 条，`getState_Layer() === 11`（BOARD_OUTLINE）。
+- **`getState_Polygon()` 返回的是对象不是数组**：`{"polygon":["R", 0, 2559.0551, 3149.6063, 2559.0551, 0, 78.7402]}`（矩形编码）。别直接 `.slice()`。
+- 建板框不能用 `pcb_PrimitiveLine.create`，必须用 Polyline（API remarks 明示）。
+
+### 9.4 网表 `eda.pcb_Net.getNetlist()`
+
+- **返回的是 JSON 字符串**（样本 157214 字符），要 `JSON.parse`。
+- 顶层 keys：`version(2.0.0) / projectId / components / designRule / netClass / equalLengthNetGroup / differentialPair / differentialPairGroups`。
+- **没有 `nets` 字段**！连通关系在 `components[*].pinInfoMap` 与器件焊盘的 `net` 上（见 9.1）。
+- 另有 `eda.pcb_Net.getAllNetsName()` → 67 个网络名（`GND, VBAT, VDD, +5V0, VBUS, ...`）。
+- 器件项结构：`{props:{Footprint, Designator, Name, Description, DeviceName, FootprintName, Device, PCB Layer, ...}, footprintAttrKeys, pinInfoMap, altLibs}`。
+
+### 9.5 原生 DRC `eda.pcb_Drc.check(true, false, true)`
+
+- 返回**分组树**（`[{name, list:[{name, list:[叶子...]}]}]`），不是扁平数组；样本 2 组 / **7 条违规**，耗时约 **10 秒**。
+- 叶子字段：`visible / errorType / errorObjType / ruleName / ruleTypeName / obj1{typeName,suffix} / obj2{...} / layer / explanation{str, param, errData} / objs / globalIndex / pos / parentId`。
+- 样本里真实存在 `Clearance Error: Board Outline to TH Pad`（`minDistance 0mil, shouldBe >= 11.8mil`）——**这块样本板本身带违规**，后面做案例时可以直接拿它当反例素材，也说明 DRC 不能被当"永远通过"。
+- 其它可用：`pcb_Drc.getDrcResult / checkDetailed / getNetRules / getAllNetClasses / getAllDifferentialPairs / getAllEqualLengthNetGroups`。
+
+## 10. 待验证（下一阶段）
+
+- [ ] 区域/间距查询 API（`pcb_*` 里找），用于 plan 的通道估算
+- [ ] 过孔创建 `pcb_PrimitiveVia.create(net, x, y, hole, diameter)` 的实参顺序与换层语义
+- [ ] 铺铜 / 文字 / 丝印相关 API（收尾用）
+- [ ] `pcb_Drc.check` 的 `strict` / `userInterface` 参数差异与返回差异
+- [ ] 保存耗时与"写后立即读"的一致性（`save()` 返回后磁盘是否一定已更新）

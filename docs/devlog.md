@@ -24,3 +24,18 @@
 **明天**
 - 采集真实板样本到 `examples/`（components / lines / vias / outline / netlist 回读 JSON）
 - 定 `schemas/` 五份 JSON Schema 与 `pyproject.toml`，CLI 骨架 `xianling --help` 立起来
+
+## 2026-12-30（阶段 1 续）
+
+**已完成**
+- 采真实板样本（只读、临时副本）→ `examples/`：`board.json`（94 器件 / 713 走线 / 270 过孔 / 1 板框 / 67 网络）、`netlist.json`（157KB 网表解析）、`drc.json`（2 组 7 条原生 DRC 违规）。工具：`scripts/collect_sample.py`。
+- 5 份数据契约落地 `schemas/`：board / netlist / rules / plan / journal。
+- `pyproject.toml` + `xianling/` 包：`python -m xianling --help` 可跑，`rule/plan/route/check` 四子命令为骨架（退出码 2 提示计划阶段）。
+- 补测并记录：45° 走线可创建；**相交会重切段并改写 primitiveId**（713→714→715→720，A/B/C 三个 id 全消失）→ 账本必须支持"切段豁免"。
+- 探明并写入 `cli-notes.md` §9：器件（焊盘带 net）、过孔、板框（Polygon 返回对象）、网表（JSON 字符串、无 nets 字段）、DRC（分组树、7 条违规、~10s）。
+
+**卡在哪 / 风险**
+- 网表没有 `nets` 字段，网络→引脚要靠器件焊盘 `getState_Pads()` 汇总；`designRule` 结构还没细看（W2 要用）。
+
+**明天**
+- 设计规则表 `rules/constraints.json`（每条带 rule_id + source）与 `xianling rule` 的判定链（W2 开始）。

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WLY0303/xianling-eda/schemas/plan.schema.json",
+  "title": "线灵 · 布线计划 (plan.json)",
+  "description": "xianling plan 的输出：显式的、可审查的布线步骤序列。同输入两次运行必须逐字节一致（禁随机/时间戳）。",
+  "type": "object",
+  "required": ["planVersion", "steps"],
+  "properties": {
+    "planVersion": { "const": "plan/0.1" },
+    "project": { "type": "string" },
+    "rulesDigest": { "type": "string", "description": "输入 rules.json 的内容摘要，便于追溯" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["seq", "net", "kind", "layer", "from", "to", "width_mil", "reason"],
+        "properties": {
+          "seq": { "type": "integer", "minimum": 1 },
+          "net": { "type": "string" },
+          "kind": { "enum": ["route", "via", "pour", "finish"] },
+          "layer": { "type": "integer" },
+          "from": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": { "type": "number" }, "description": "[x, y] mil"
+          },
+          "to": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": { "type": "number" }, "description": "[x, y] mil"
+          },
+          "width_mil": { "type": "number", "exclusiveMinimum": 0 },
+          "via_count": { "type": "integer", "minimum": 0, "default": 0 },
+          "depends_on": { "type": "array", "items": { "type": "integer" }, "default": [] },
+          "rule_ids": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

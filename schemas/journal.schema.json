@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WLY0303/xianling-eda/schemas/journal.schema.json",
+  "title": "线灵 · 布线账本 (journal.json)",
+  "description": "记录布线前基线、每轮增删与收尾对账依据。对账按 primitiveId 集合，不按段数（交点会被原生切段）。",
+  "type": "object",
+  "required": ["baseline", "rounds"],
+  "properties": {
+    "journalVersion": { "const": "journal/0.1" },
+    "capturedAt": { "type": "string" },
+    "baseline": {
+      "type": "object",
+      "required": ["nets"],
+      "properties": {
+        "nets": {
+          "type": "object",
+          "description": "网络名 → 布线前该网络的走线 primitiveId 列表",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "lineCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["round", "net", "add", "delete"],
+        "properties": {
+          "round": { "type": "integer", "minimum": 1 },
+          "op": { "enum": ["create", "delete", "rework"] },
+          "net": { "type": "string" },
+          "add": { "type": "array", "items": { "type": "string" }, "description": "新增的 primitiveId" },
+          "delete": { "type": "array", "items": { "type": "string" }, "description": "声明删除的 primitiveId" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "final": {
+      "type": "object",
+      "properties": {
+        "nets": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string" } }
+        },
+        "lineCount": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

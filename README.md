@@ -59,14 +59,24 @@
 
 ## 安装与运行
 
-> 阶段 1（W1，12/30–1/5）补充。当前仓库为立项骨架，代码尚未提交。
+当前进度：**阶段 1（骨架）**——CLI 入口与数据契约已就位，四个子命令尚未实现（返回退出码 2 并提示计划阶段）。
 
 ```bash
-# 规划中的用法（实现后替换为真实命令）
-python -m xianling rule  examples/netlist.json --process jlc-2layer --out out/rules.json
-python -m xianling plan  out/rules.json --board examples/board.json --out out/plan.json
+# 1) 看 CLI 骨架（Python ≥3.11，无第三方依赖）
+python -m xianling --help
+python -m xianling rule --help
+
+# 2) 回读真实工程为 JSON 样本（需要本机嘉立创EDA专业版 4.1.70+ 且客户端已启动）
+python scripts/collect_sample.py --src "<工程.eprj3 或所在目录>" --out examples
+
+# 3) 最小链路冒烟：open → 读 → 写一段线 → 回读 → save → 删除
+python scripts/smoke_minlink.py --src "<工程.eprj3 或所在目录>"
+
+# 4) 规划中的用法（实现后替换为真实命令）
+python -m xianling rule  examples/netlist.json --board examples/board.json --process jlc-2layer -o out/rules.json
+python -m xianling plan  out/rules.json --board examples/board.json -o out/plan.json --emit-playbook out/playbook.json
 python -m xianling route out/plan.json --project <工程.eprj3> --dry-run
-python -m xianling check out/snapshot.json --min-severity WARN
+python -m xianling check examples/board.json --min-severity WARN
 ```
 
 ## 可运行案例
@@ -79,23 +89,29 @@ python -m xianling check out/snapshot.json --min-severity WARN
 | case02_violation | 3A 电源线压到 0.2mm | 待补 | 必须报 FAIL 并给出修正线宽 |
 | case03_rework | 改一个网络走向 | 待补 | 先删后画、账本对账通过；不删即叠画会被抓出 |
 
-## 仓库结构（规划）
+## 仓库结构
 
 ```
 xianling-eda/
 ├─ README.md                 # 本文件
-├─ docs/                     # 立项书 / 规则依据 / CLI 实测笔记 / 多模型兼容矩阵
-├─ schemas/                  # netlist / board / rules / plan / journal 的 JSON Schema
-├─ rules/constraints.json    # 规则表（唯一真源，每条带出处）
-├─ xianling/                 # 源码包：cli / rule / plan / route / check
-├─ examples/                 # 输入样本与 expected/
-├─ tests/                    # 正例 + 反例
-└─ scripts/                  # 最小链路冒烟脚本
+├─ pyproject.toml            # 包定义（无第三方依赖），入口 xianling = xianling.cli:main
+├─ docs/
+│  ├─ 立项书.md               # 定位 / 痛点 / 方案 / 边界 / 风险
+│  ├─ cli-notes.md           # 本机 CLI 实测笔记（版本绑定，含踩坑记录）
+│  ├─ devlog.md              # 开发日志（每日追加）
+│  └─ evidence/              # 实跑证据（smoke 报告等）
+├─ schemas/                  # 数据契约：board / netlist / rules / plan / journal
+├─ examples/                 # 真实板样本（board.json / netlist.json / drc.json）
+├─ xianling/                 # 源码包：cli（骨架，后续 rule/plan/route/check）
+└─ scripts/
+   ├─ smoke_minlink.py       # 最小链路冒烟（open→读→写→回读→save→删）
+   └─ collect_sample.py      # 只读回读真实工程为 JSON 样本
 ```
 
 ## 开发记录
 
 - 2026-12-30：立项。仓库创建、许可证 Apache-2.0、README 与目标验收表。
+- 2026-12-30：阶段 1 地基。立项书 / CLI 实测笔记 / 开发日志；最小链路冒烟脚本实跑 PASS；采到真实板样本（94 器件 / 713 走线 / 270 过孔 / 67 网络，含 7 条原生 DRC 违规）；5 份 JSON Schema 与 `xianling` CLI 骨架。
 - 后续进度见 `docs/devlog.md`（每日追加）。
 
 ## 许可证

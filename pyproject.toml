@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xianling"
+version = "0.1.0"
+description = "线灵 XianLing — 嘉立创EDA 的布线决策层：规则生成 / 布线规划 / 辅助布线"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "WLY0303" }]
+keywords = ["easyeda", "lceda", "pcb", "routing", "eda", "cli"]
+dependencies = []
+
+[project.scripts]
+xianling = "xianling.cli:main"
+
+[tool.setuptools]
+packages = ["xianling"]
