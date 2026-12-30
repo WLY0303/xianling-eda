@@ -1,0 +1,135 @@
+{
+ "schemaVersion": "constraints/0.1",
+ "note": "规则目录：所有进入 rules.json 的数字都必须引用这里的 rule_id，并带 source。改数字先改这里。",
+ "rules": {
+  "IPC-2221-W-EXT": {
+   "title": "外层载流线宽（IPC-2221）",
+   "formula": "A[mil²] = (I / (k·ΔT^b))^(1/c)；W[mil] = A / (t_mil·1.378)，t_mil = copper_oz × 1.378",
+   "params": {
+    "k": 0.048,
+    "b": 0.44,
+    "c": 0.725,
+    "delta_t_c": 10.0,
+    "t_mil_per_oz": 1.378
+   },
+   "source": "IPC-2221B §6.2 载流导体截面积公式（外层 k=0.048，b=0.44，c=0.725；温升 ΔT=10°C 为常用设计档）"
+  },
+  "IPC-2221-W-INT": {
+   "title": "内层载流线宽（IPC-2221）",
+   "formula": "同 IPC-2221-W-EXT，k=0.024",
+   "params": {
+    "k": 0.024,
+    "b": 0.44,
+    "c": 0.725,
+    "delta_t_c": 10.0,
+    "t_mil_per_oz": 1.378
+   },
+   "source": "IPC-2221B §6.2（内层 k=0.024）"
+  },
+  "PROC-MIN-W": {
+   "title": "工艺最小线宽",
+   "formula": "取叠层档位 min_width_mil",
+   "source": "JLCPCB 工艺能力：2 层 0.15mm(6mil)、4 层 0.09mm(3.5mil)；见 rules/stackups.json 各档 min_width_mil"
+  },
+  "PROC-MIN-S": {
+   "title": "工艺最小间距",
+   "formula": "取叠层档位 min_spacing_mil",
+   "source": "同 PROC-MIN-W"
+  },
+  "PROC-VIA": {
+   "title": "过孔尺寸",
+   "formula": "信号孔取 default_via，电源孔取 power_via",
+   "source": "JLCPCB 工艺能力：最小过孔 0.3mm/0.6mm（12/24mil）；电源孔放大到 0.4mm/0.7mm（16/28mil）"
+  },
+  "CLASS-PWR-MIN": {
+   "title": "电源网络最小线宽",
+   "formula": "max(叠层 default_power_width_mil, 按电流算出的 IPC-2221 线宽)",
+   "source": "叠层档位 default_power_width_mil（2 层 12mil / 4 层 10mil），与常见电源走线下限一致"
+  },
+  "CLASS-SIG-W": {
+   "title": "信号网络默认线宽",
+   "formula": "叠层档位 default_signal_width_mil",
+   "source": "叠层档位 default_signal_width_mil（2 层 10mil / 4 层 6mil）"
+  },
+  "SI-3W": {
+   "title": "3W 间距规则（时钟/模拟/高速）",
+   "formula": "边间距 spacing_mil = 2 × 线宽（中心距 = 3W）",
+   "source": "高速 PCB 通用 3W 原则：相邻线中心距 ≥ 3×线宽以抑制串扰（IPC-2221 布局布线经验条款；非强制规范）"
+  },
+  "DIFF-MICROSTRIP": {
+   "title": "差分微带线阻抗（外层）",
+   "formula": "Z0 = 87/√(Er+1.41)·ln(5.98H/(0.8W+T))；Zdiff = 2·Z0·(1 − 0.48·e^(−0.96·S/H))",
+   "source": "IPC-2141 / Hammerstad 类微带近似公式（工程初值；投板前用板厂阻抗计算器或场求解器复核）"
+  },
+  "DIFF-STRIPLINE": {
+   "title": "差分带状线阻抗（内层）",
+   "formula": "Z0 = 60/√Er·ln(1.9·(2H+T)/(0.8W+T))；Zdiff = 2·Z0·(1 − 0.48·e^(−0.96·S/H))",
+   "source": "IPC-2141 带状线近似公式（非对称叠层取 H = 2·H1·H2/(H1+H2)；工程初值，需板厂复核）"
+  },
+  "CLASS-GND-POUR": {
+   "title": "地网络优先铺铜",
+   "formula": "width_mil 仅作走线时下限，实际优先整层铺铜",
+   "source": "通用 PCB 设计实践（地平面完整性）；见 555 板实践 docs/practice-555.md §5.6"
+  },
+  "DIFF-TARGET-IF": {
+   "title": "接口差分目标阻抗",
+   "formula": "按接口规范表取值（USB 90Ω、以太网 100Ω、CAN/RS-485 120Ω、LVDS/HDMI/SATA 100Ω、PCIe 85Ω、MIPI 100Ω）",
+   "source": "见本文件 interface_impedance.map 各项出处（USB 2.0 / ISO 11898-2 / TIA-485 / TIA-644 / HDMI / PCIe / MIPI / SATA 规范）"
+  },
+  "DIFF-TARGET-DEFAULT": {
+   "title": "差分目标阻抗缺省值",
+   "formula": "未匹配接口规范且 --targets 未指定时取 100Ω",
+   "source": "通用差分走线 100Ω 工程默认值（可由 --targets 覆盖）"
+  }
+ },
+ "interface_impedance": {
+  "note": "差分接口目标差分阻抗（Ω）。未在 --targets 指定时按网络名前缀匹配。",
+  "map": {
+   "USB": {
+    "ohm": 90,
+    "source": "USB 2.0 规范：差分阻抗 90Ω ±15%"
+   },
+   "ETHERNET": {
+    "ohm": 100,
+    "source": "100BASE-TX / 千兆以太网：差分 100Ω"
+   },
+   "ETH": {
+    "ohm": 100,
+    "source": "同上"
+   },
+   "CAN": {
+    "ohm": 120,
+    "source": "ISO 11898-2：CAN 总线特征阻抗 120Ω"
+   },
+   "RS485": {
+    "ohm": 120,
+    "source": "TIA/EIA-485：双绞线特征阻抗 120Ω"
+   },
+   "LVDS": {
+    "ohm": 100,
+    "source": "TIA/EIA-644 LVDS：100Ω"
+   },
+   "HDMI": {
+    "ohm": 100,
+    "source": "HDMI 规范：差分 100Ω"
+   },
+   "PCIE": {
+    "ohm": 85,
+    "source": "PCI Express 规范：差分 85Ω"
+   },
+   "MIPI": {
+    "ohm": 100,
+    "source": "MIPI D-PHY：差分 90–100Ω，取 100Ω"
+   },
+   "SATA": {
+    "ohm": 100,
+    "source": "SATA 规范：差分 100Ω"
+   }
+  },
+  "fallback_ohm": 100
+ },
+ "currents": {
+  "note": "未在 --currents 指定电流时的默认值（保守下限）。",
+  "default_power_a": 0.5
+ }
+}

@@ -1,0 +1,1667 @@
+{
+ "schemaVersion": "rules/0.1",
+ "process": {
+  "name": "jlc-4l-7628",
+  "layers": 4,
+  "copper_oz": 1.0,
+  "min_width_mil": 3.5,
+  "min_spacing_mil": 3.5,
+  "min_drill_mil": 12.0
+ },
+ "stackup": {
+  "name": "jlc-4l-7628",
+  "layers": 4,
+  "thickness_mm": 1.6,
+  "copper_oz": 1.0,
+  "source": "jlc-impedance + jlc-tools",
+  "verified": true
+ },
+ "rules": [
+  {
+   "net": "$2N1017",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1017 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1017 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N1310",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1310 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1310 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N1635",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1635 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1635 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N1762",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1762 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1762 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N1963",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1963 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N1963 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N2085",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2085 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2085 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N2141",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2141 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2141 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N2347",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2347 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2347 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N2350",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2350 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N2350 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N4604",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N4604 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N4604 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N4608",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N4608 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N4608 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N4932",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N4932 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N4932 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N5169",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N5169 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N5169 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N5247",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N5247 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N5247 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$2N966",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N966 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$2N966 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3030",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3030 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3030 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3347",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3347 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3347 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3356",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3356 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3356 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3492",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3492 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3492 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3514",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3514 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3514 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3753",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3753 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3753 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3793",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3793 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3793 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N3846",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3846 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N3846 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N4980",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N4980 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N4980 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$3N4986",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N4986 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$3N4986 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N1687",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N1687 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N1687 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N1976",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N1976 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N1976 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N3396",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3396 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3396 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N3397",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3397 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3397 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N3426",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3426 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3426 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N3427",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3427 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3427 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N3881",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3881 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N3881 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N4060",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4060 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4060 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N4288",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4288 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4288 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N4290",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4290 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4290 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N4292",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4292 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4292 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "$4N4294",
+   "class": "other",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4294 为 EDA 自动编号）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 other：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（$4N4294 为 EDA 自动编号）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "+5V0",
+   "class": "power",
+   "class_reason": "NC-PWR-01：工程命名惯例：3V3 / 5V / +5V0 / 12V 等电压命名",
+   "class_confidence": "high",
+   "width_mil": 31.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-01：工程命名惯例：3V3 / 5V / +5V0 / 12V 等电压命名；电源网络（显式 --currents）：I=2.0A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 30.8mil，取 max(工艺下限 3.5mil, 计算值) = 31mil",
+   "current_a": 2.0
+  },
+  {
+   "net": "4G_PWR",
+   "class": "power",
+   "class_reason": "NC-PWR-03：工程命名惯例：4G_PWR / GPS_PWR 等模块供电命名",
+   "class_confidence": "medium",
+   "width_mil": 21.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-03：工程命名惯例：4G_PWR / GPS_PWR 等模块供电命名；电源网络（显式 --currents）：I=1.5A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 20.7mil，取 max(工艺下限 3.5mil, 计算值) = 21mil",
+   "current_a": 1.5
+  },
+  {
+   "net": "4G_RXD",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "4G_TXD",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "GND",
+   "class": "ground",
+   "class_reason": "NC-GND-01：工程命名惯例：GND/AGND/DGND/PGND/VSS/EARTH 等接地网络名",
+   "class_confidence": "high",
+   "width_mil": 10.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    2,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 ground：NC-GND-01：工程命名惯例：GND/AGND/DGND/PGND/VSS/EARTH 等接地网络名；地网络优先铺铜；width_mil 仅作走线时下限，间距取工艺最小间距"
+  },
+  {
+   "net": "GPS_PWR",
+   "class": "power",
+   "class_reason": "NC-PWR-03：工程命名惯例：4G_PWR / GPS_PWR 等模块供电命名",
+   "class_confidence": "medium",
+   "width_mil": 5.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-03：工程命名惯例：4G_PWR / GPS_PWR 等模块供电命名；电源网络（显式 --currents）：I=0.5A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 4.5mil，取 max(工艺下限 3.5mil, 计算值) = 5mil",
+   "current_a": 0.5
+  },
+  {
+   "net": "GPS_RST",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "GPS_RXD",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "GPS_TXD",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "MM_CS",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "OSC_IN",
+   "class": "clock",
+   "class_reason": "NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名",
+   "class_confidence": "high",
+   "width_mil": 6.0,
+   "spacing_mil": 12.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "SI-3W",
+    "PROC-VIA"
+   ],
+   "reason": "分类 clock：NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名；时钟网络：默认线宽 6mil，3W 原则取边距 max(3.5mil, 2×6mil) = 12mil"
+  },
+  {
+   "net": "OSC_OUT",
+   "class": "clock",
+   "class_reason": "NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名",
+   "class_confidence": "high",
+   "width_mil": 6.0,
+   "spacing_mil": 12.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "SI-3W",
+    "PROC-VIA"
+   ],
+   "reason": "分类 clock：NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名；时钟网络：默认线宽 6mil，3W 原则取边距 max(3.5mil, 2×6mil) = 12mil"
+  },
+  {
+   "net": "RF_CE",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "RF_CS",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "RF_IRQ",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "RF_MISO",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "RF_MOSI",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "RF_SCLK",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "S_ADJ",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "S_SCL",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "S_SDA",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "USB_DN",
+   "class": "diff",
+   "class_reason": "成对命名 USB_DP/USB_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 10.3,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB_DP/USB_DN（NC-DIFF-01）；差分对 USB（USB_DN / USB_DP）：接口 USB：USB 2.0 规范：差分阻抗 90Ω ±15%；按 jlc-4l-7628 外层微带（H=0.2104mm, Er=4.4）解得 W=10.3mil / S=6.0mil，回算 90.0Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB",
+    "width_mil": 10.3,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 90.0,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 90.0,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB_DP",
+   "class": "diff",
+   "class_reason": "成对命名 USB_DP/USB_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 10.3,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB_DP/USB_DN（NC-DIFF-01）；差分对 USB（USB_DP / USB_DN）：接口 USB：USB 2.0 规范：差分阻抗 90Ω ±15%；按 jlc-4l-7628 外层微带（H=0.2104mm, Er=4.4）解得 W=10.3mil / S=6.0mil，回算 90.0Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB",
+    "width_mil": 10.3,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 90.0,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 90.0,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USR_LED1",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "USR_LED2",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "USR_LED3",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "USR_LED4",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "VBAT",
+   "class": "power",
+   "class_reason": "NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名",
+   "class_confidence": "high",
+   "width_mil": 12.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名；电源网络（显式 --currents）：I=1.0A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 11.8mil，取 max(工艺下限 3.5mil, 计算值) = 12mil",
+   "current_a": 1.0
+  },
+  {
+   "net": "VBUS",
+   "class": "power",
+   "class_reason": "NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名",
+   "class_confidence": "high",
+   "width_mil": 21.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名；电源网络（显式 --currents）：I=1.5A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 20.7mil，取 max(工艺下限 3.5mil, 计算值) = 21mil",
+   "current_a": 1.5
+  },
+  {
+   "net": "VDD",
+   "class": "power",
+   "class_reason": "NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名",
+   "class_confidence": "high",
+   "width_mil": 12.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名；电源网络（显式 --currents）：I=1.0A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 11.8mil，取 max(工艺下限 3.5mil, 计算值) = 12mil",
+   "current_a": 1.0
+  }
+ ]
+}

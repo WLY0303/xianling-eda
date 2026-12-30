@@ -1,0 +1,177 @@
+{
+ "schemaVersion": "rules/0.1",
+ "process": {
+  "name": "jlc-2l-1.6",
+  "layers": 2,
+  "copper_oz": 1.0,
+  "min_width_mil": 6.0,
+  "min_spacing_mil": 6.0,
+  "min_drill_mil": 12.0
+ },
+ "stackup": {
+  "name": "jlc-2l-1.6",
+  "layers": 2,
+  "thickness_mm": 1.6,
+  "copper_oz": 1.0,
+  "source": "jlc-2l",
+  "verified": true
+ },
+ "rules": [
+  {
+   "net": "CONT",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 10.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 10mil，间距取工艺最小间距 6mil"
+  },
+  {
+   "net": "DIS",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 10.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 10mil，间距取工艺最小间距 6mil"
+  },
+  {
+   "net": "GND",
+   "class": "ground",
+   "class_reason": "NC-GND-01：工程命名惯例：GND/AGND/DGND/PGND/VSS/EARTH 等接地网络名",
+   "class_confidence": "high",
+   "width_mil": 12.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    2,
+    1
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 ground：NC-GND-01：工程命名惯例：GND/AGND/DGND/PGND/VSS/EARTH 等接地网络名；地网络优先铺铜；width_mil 仅作走线时下限，间距取工艺最小间距"
+  },
+  {
+   "net": "LEDA",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 10.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 10mil，间距取工艺最小间距 6mil"
+  },
+  {
+   "net": "OUT",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 10.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 10mil，间距取工艺最小间距 6mil"
+  },
+  {
+   "net": "THRES",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 10.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 10mil，间距取工艺最小间距 6mil"
+  },
+  {
+   "net": "VCC",
+   "class": "power",
+   "class_reason": "NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名",
+   "class_confidence": "high",
+   "width_mil": 12.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名；电源网络（显式 --currents）：I=1.0A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 11.8mil，取 max(工艺下限 6.0mil, 计算值) = 12mil",
+   "current_a": 1.0
+  }
+ ]
+}

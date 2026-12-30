@@ -86,3 +86,13 @@
 - 证据：`docs/evidence/pcb-555-pour-snapshot-2026-12-30.json`、`docs/evidence/pcb-555-pour-check-2026-12-30.json`；`docs/practice-555.md` §5.6、`docs/cli-notes.md` §13 已补。
 
 **补充（同日）**：按用户要求 GND 不走线——删除 12 段 GND 走线（顶层短线 4 + 底层汇流 8），仅保留 20 个 GND 过孔 + 两层铺铜连接；重建铺铜后 飞线 0 / DRC 0 / check.py FAIL 0，证据与文档已同步。
+
+## 2026-12-30 W2 `xianling rule` 核心落地
+
+- 新增 `rules/stackups.json`（3 档叠层，均 verified）：`jlc-2l-1.6`、`jlc-4l-7628`、`jlc-4l-3313`，参数来自 JLCPCB 官方阻抗页/层压页与官方回复（出处见 `docs/规则依据.md` §2）。
+- 新增 `rules/constraints.json`（rule_id 目录：IPC-2221 外层/内层、工艺下限、过孔、3W、微带/带状线差分公式、接口阻抗表）与 `rules/netclass.json`（命名/引脚/差分后缀识别规则）。
+- 新增 `xianling/netclass.py`（网络类识别：power/ground/diff/clock/analog/signal/other，带 `class_reason` 与置信度，支持 `--override`）。
+- 新增 `xianling/rulegen.py`：IPC-2221 载流线宽（显式电流时 0.5→6、1→12、3→54mil 严格单调；低于工艺下限/超上限报错）、差分阻抗初值（微带公式二分求 W，gap 优先 6mil，回算误差 ≤5%）、`build_rules()` 输出 schema 合规的 rules.json。
+- `xianling rule` 子命令可用（`--stackup/--currents/--targets/--override/--widths`）；`--write-back` 仅留参数，写回待接入。
+- 实跑：555 板（`jlc-2l-1.6`，VCC 1A→12mil）与蓝桥杯板（`jlc-4l-7628`：USB_DP/DN 10.3/6.0mil 90Ω、OSC_IN/OUT 6/12mil、+5V0 2A→31mil）；反例 0.1mm exit 1。证据 `docs/evidence/rule-*`。
+- 单测 `tests/test_rule.py` 16 项全过；README A1/A2/A9 标 ☑、A10 标 ◐（板厂计算器对照待补）。

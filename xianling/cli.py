@@ -1,15 +1,18 @@
-"""线灵 CLI 入口（阶段 1 骨架）。
+"""线灵 CLI 入口。
 
 子命令按里程碑逐步落地：
-    rule  —— 阶段 2 (W2) 规则生成
+    rule  —— 阶段 2 (W2) 规则生成（已实现：网络类识别 + 叠层/载流/差分阻抗 → rules.json）
     plan  —— 阶段 3 (W3) 布线规划
     route —— 阶段 4 (W4) 辅助布线
     check —— 阶段 4 (W4) 规则校验
+    mcp   —— 阶段 5 (W5) MCP 服务
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from pathlib import Path
 
 from . import __version__
 
@@ -29,10 +32,11 @@ def _build_parser() -> argparse.ArgumentParser:
     r.add_argument("netlist", help="网表 JSON（pcb_Net.getNetlist 解析结果）")
     r.add_argument("--board", help="板快照 board.json（可选，用于层/板框信息）")
     r.add_argument("--process", default="jlc-2layer", help="工艺档位名（兼容旧参数，默认 jlc-2layer）")
-    r.add_argument("--stackup", help="叠层档位：jlc-2l-1.6 / jlc-4l-3313-7628（见 rules/stackups.json）")
+    r.add_argument("--stackup", help="叠层档位：jlc-2l-1.6 / jlc-4l-7628 / jlc-4l-3313（见 rules/stackups.json）")
     r.add_argument("--currents", help="每网络电流表 JSON（A）")
     r.add_argument("--targets", help="差分目标阻抗 JSON，如 {\"USB_DP\":90}")
     r.add_argument("--override", help="网络类人工覆盖 JSON")
+    r.add_argument("--widths", help="显式线宽要求 JSON，如 {\"VCC\": 40}；低于工艺下限必须报错")
     r.add_argument("--write-back", action="store_true", help="把 rules 写回工程（网络类/设计规则/差分对）")
     r.add_argument("--project", help=".eprj3 工程路径（配合 --write-back）")
     r.add_argument("--dry-run", action="store_true", help="只预览写回内容，不改工程")
@@ -74,12 +78,78 @@ def _build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _load_json_arg(value: str | None, name: str) -> dict:
+    """参数既可以是 JSON 字符串，也可以是 JSON 文件路径。"""
+    if not value:
+        return {}
+    text = value.strip()
+    if text.startswith("{"):
+        data = json.loads(text)
+    else:
+        p = Path(text)
+        if not p.exists():
+            raise FileNotFoundError(f"{name} 文件不存在：{value}")
+        data = json.loads(p.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{name} 必须是 JSON 对象（键→值）")
+    return data
+
+
+def _cmd_rule(args: argparse.Namespace) -> int:
+    from .rulegen import RuleError, build_rules, summary
+
+    stackup = args.stackup
+    if not stackup:
+        # 兼容旧 --process：只认 jlc-2layer → jlc-2l-1.6
+        if args.process in ("jlc-2layer", "jlc-2l-1.6"):
+            stackup = "jlc-2l-1.6"
+        elif args.process in ("jlc-4layer", "jlc-4l-7628", "jlc-4l-3313"):
+            stackup = "jlc-4l-7628" if args.process == "jlc-4layer" else args.process
+        else:
+            print(f"xianling rule: 未知工艺档位 {args.process!r}；请用 --stackup", file=sys.stderr)
+            return 2
+
+    try:
+        netlist_data = json.loads(Path(args.netlist).read_text(encoding="utf-8"))
+        currents = _load_json_arg(args.currents, "--currents")
+        targets = _load_json_arg(args.targets, "--targets")
+        overrides = _load_json_arg(args.override, "--override")
+        widths = _load_json_arg(args.widths, "--widths")
+        rules = build_rules(
+            netlist_data,
+            stackup,
+            currents=currents,
+            targets=targets,
+            overrides=overrides,
+            width_overrides=widths,
+        )
+    except (RuleError, FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        print(f"xianling rule: 错误：{e}", file=sys.stderr)
+        return 1
+
+    if args.write_back:
+        print("xianling rule: --write-back 尚未接入工程写回（W2 后半段实现），本次仅生成规则表。", file=sys.stderr)
+
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(rules, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    info = summary(rules)
+    print(f"rules: {info['nets']} nets -> {out_path}")
+    print("classes: " + ", ".join(f"{k}={v}" for k, v in sorted(info["classes"].items())))
+    if info["diffPairs"]:
+        print("diff pairs: " + ", ".join(info["diffPairs"]))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
     if not args.command:
         parser.print_help()
         return 0
+    if args.command == "rule":
+        return _cmd_rule(args)
     print(f"xianling {args.command}: " + _STUB.format(phase=args.phase), file=sys.stderr)
     return 2
 

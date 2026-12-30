@@ -1,0 +1,6 @@
+{
+ "command": "python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --widths '{\"VCC\": 3.94}'",
+ "exitCode": 1,
+ "stderr": "xianling rule: 错误：网络 VCC 要求线宽 3.94mil 低于 jlc-2l-1.6 工艺下限 6.0mil，拒绝生成",
+ "outputFileCreated": false
+}

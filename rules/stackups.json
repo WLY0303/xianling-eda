@@ -1,0 +1,96 @@
+{
+ "schemaVersion": "stackups/0.1",
+ "note": "嘉立创叠层/工艺档位库。每条参数必须带 source（出处）与 verified；verified=false 的档位不得用于出规则。数值来源：JLCPCB 官方阻抗/层压页面与官方回复（2026-12-30 检索）。",
+ "sources": {
+  "jlc-impedance": "https://jlcpcb.com/hk/impedance （4 层阻抗控制叠层：JLC04161H-7628 / JLC04161H-3313；Er：7628=4.4、3313=4.1、芯板=4.6）",
+  "jlc-tools": "https://tools.jlc.com/jlcTools/#/impedanceDefaultTemplate （四层板 JLC04161H-7628 / JLC04161H-3313 层压结构、成品板厚与铜厚）",
+  "jlc-2l": "https://jlc3dp.com/help/answers/detail/15-various-stackups （JLCPCB 官方回复：2 层 1.6mm = 芯板 1.5mm + 1oz 铜 0.035mm×2）；https://www.jlc.com/portal/q6i57701.html （JLC0216 芯板 1.5mm 1/1OZ）"
+ },
+ "stackups": [
+  {
+   "name": "jlc-2l-1.6",
+   "label": "嘉立创 2 层 1.6mm（JLC0216）",
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1.0,
+   "outer_copper_oz": 1.0,
+   "inner_copper_oz": 0.0,
+   "min_width_mil": 6.0,
+   "min_spacing_mil": 6.0,
+   "min_drill_mil": 12.0,
+   "max_width_mil": 100.0,
+   "default_signal_width_mil": 10.0,
+   "default_power_width_mil": 12.0,
+   "default_via": { "drill_mil": 12.0, "diameter_mil": 24.0 },
+   "power_via": { "drill_mil": 16.0, "diameter_mil": 28.0 },
+   "dielectrics": [
+    { "role": "core", "material": "FR-4", "thickness_mm": 1.5, "er": 4.6 }
+   ],
+   "impedance": {
+    "outer": { "h_mm": 1.5, "er": 4.6, "note": "微带线：芯板 1.5mm 作介质，参考层为底层" },
+    "inner": null
+   },
+   "source": "jlc-2l",
+   "verified": true,
+   "verified_at": "2026-12-30"
+  },
+  {
+   "name": "jlc-4l-7628",
+   "label": "嘉立创 4 层 1.6mm · JLC04161H-7628（PP 7628×2）",
+   "layers": 4,
+   "thickness_mm": 1.6,
+   "copper_oz": 1.0,
+   "outer_copper_oz": 1.0,
+   "inner_copper_oz": 0.5,
+   "min_width_mil": 3.5,
+   "min_spacing_mil": 3.5,
+   "min_drill_mil": 12.0,
+   "max_width_mil": 100.0,
+   "default_signal_width_mil": 6.0,
+   "default_power_width_mil": 10.0,
+   "default_via": { "drill_mil": 12.0, "diameter_mil": 24.0 },
+   "power_via": { "drill_mil": 16.0, "diameter_mil": 28.0 },
+   "dielectrics": [
+    { "role": "prepreg", "material": "7628 RC49%", "thickness_mm": 0.2104, "er": 4.4 },
+    { "role": "core", "material": "FR-4", "thickness_mm": 1.0346, "er": 4.6, "note": "芯板 1.1mm 含铜 1.065mm，扣除上下 0.0152mm 铜后介质 1.0346mm" },
+    { "role": "prepreg", "material": "7628 RC49%", "thickness_mm": 0.2104, "er": 4.4 }
+   ],
+   "impedance": {
+    "outer": { "h_mm": 0.2104, "er": 4.4, "note": "L1 微带：介质为 7628 PP 0.2104mm，参考层 L2" },
+    "inner": { "h1_mm": 0.2104, "h2_mm": 1.0346, "er": 4.6, "note": "L2 非对称带状线：上参考 L1（PP 0.2104mm），下参考 L3（芯板介质 1.0346mm）" }
+   },
+   "source": "jlc-impedance + jlc-tools",
+   "verified": true,
+   "verified_at": "2026-12-30"
+  },
+  {
+   "name": "jlc-4l-3313",
+   "label": "嘉立创 4 层 1.6mm · JLC04161H-3313（PP 3313×2）",
+   "layers": 4,
+   "thickness_mm": 1.6,
+   "copper_oz": 1.0,
+   "outer_copper_oz": 1.0,
+   "inner_copper_oz": 0.5,
+   "min_width_mil": 3.5,
+   "min_spacing_mil": 3.5,
+   "min_drill_mil": 12.0,
+   "max_width_mil": 100.0,
+   "default_signal_width_mil": 6.0,
+   "default_power_width_mil": 10.0,
+   "default_via": { "drill_mil": 12.0, "diameter_mil": 24.0 },
+   "power_via": { "drill_mil": 16.0, "diameter_mil": 28.0 },
+   "dielectrics": [
+    { "role": "prepreg", "material": "3313 RC57%", "thickness_mm": 0.0994, "er": 4.1 },
+    { "role": "core", "material": "FR-4", "thickness_mm": 1.2346, "er": 4.6, "note": "芯板 1.3mm 含铜 1.265mm，扣除上下 0.0152mm 铜后介质 1.2346mm" },
+    { "role": "prepreg", "material": "3313 RC57%", "thickness_mm": 0.0994, "er": 4.1 }
+   ],
+   "impedance": {
+    "outer": { "h_mm": 0.0994, "er": 4.1, "note": "L1 微带：介质为 3313 PP 0.0994mm，参考层 L2" },
+    "inner": { "h1_mm": 0.0994, "h2_mm": 1.2346, "er": 4.6, "note": "L2 非对称带状线：上参考 L1（PP 0.0994mm），下参考 L3（芯板介质 1.2346mm）" }
+   },
+   "source": "jlc-impedance + jlc-tools",
+   "verified": true,
+   "verified_at": "2026-12-30"
+  }
+ ]
+}

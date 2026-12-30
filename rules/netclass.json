@@ -1,0 +1,80 @@
+{
+ "schemaVersion": "netclass/0.1",
+ "note": "网络类识别规则表。按 priority 从上到下匹配，先命中先定类；diff 由成对后缀/引脚差分属性判定，clock/power 等可用 --override 人工覆盖。命名规则属于工程惯例（启发式，置信度 medium），引脚/连接器定义与 pinDifferentialPairClass 属硬依据（high）。",
+ "priority": ["ground", "power", "clock", "analog"],
+ "rules": [
+  {
+   "id": "NC-GND-01",
+   "class": "ground",
+   "type": "name_regex",
+   "pattern": "^(?:[ADPS]?GND|(?:[ADPS])?VSS|EARTH|0V)[A-Z0-9_]*$",
+   "confidence": "high",
+   "source": "工程命名惯例：GND/AGND/DGND/PGND/VSS/EARTH 等接地网络名"
+  },
+  {
+   "id": "NC-PWR-01",
+   "class": "power",
+   "type": "name_regex",
+   "pattern": "^(?:\\+)?\\d+(?:\\.\\d+)?V\\d*$",
+   "confidence": "high",
+   "source": "工程命名惯例：3V3 / 5V / +5V0 / 12V 等电压命名"
+  },
+  {
+   "id": "NC-PWR-02",
+   "class": "power",
+   "type": "name_regex",
+   "pattern": "^(?:VCC|VDD|AVDD|DVDD|VBAT|VBUS|VIN|VOUT|VPP|VCCIO|VIO|VSYS)[A-Z0-9_]*$",
+   "confidence": "high",
+   "source": "工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名"
+  },
+  {
+   "id": "NC-PWR-03",
+   "class": "power",
+   "type": "name_regex",
+   "pattern": "^[A-Z0-9_]+_(?:PWR|VCC|VDD|VBAT|VBUS|VIN|VOUT)$",
+   "confidence": "medium",
+   "source": "工程命名惯例：4G_PWR / GPS_PWR 等模块供电命名"
+  },
+  {
+   "id": "NC-CLK-01",
+   "class": "clock",
+   "type": "name_regex",
+   "pattern": "^(?:OSC|XTAL|CLK|MCLK|HSE|LSE|CLKIN|CLKOUT|RTC_CLK)[A-Z0-9_]*$|^[A-Z0-9_]+_(?:CLK|XTAL|OSC)(?:_[A-Z0-9]+)*$",
+   "confidence": "high",
+   "source": "工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名"
+  },
+  {
+   "id": "NC-CLK-PIN-01",
+   "class": "clock",
+   "type": "pin_name_regex",
+   "pattern": "^(?:XTAL|OSC|CLKIN|CLKOUT|XI|XO)",
+   "confidence": "high",
+   "source": "芯片引脚定义：XTAL/OSC 类引脚连接的即时钟网络"
+  },
+  {
+   "id": "NC-ANA-01",
+   "class": "analog",
+   "type": "name_regex",
+   "pattern": "^(?:ADC|DAC|AIN|AOUT|VREF|SENSE|NTC|TEMP|MIC|INA|OPA|AUDIO)[A-Z0-9_]*$|^[A-Z0-9_]+_(?:ADC|DAC|AIN|AOUT|VREF|SENSE)[A-Z0-9_]*$",
+   "confidence": "medium",
+   "source": "工程命名惯例：ADC/DAC/AIN/VREF/SENSE 等模拟信号命名"
+  }
+ ],
+ "diff": {
+  "pair_suffixes": [
+   ["_P", "_N"],
+   ["_DP", "_DN"],
+   ["_DP", "_DM"],
+   ["_H", "_L"],
+   ["+", "-"]
+  ],
+  "min_confidence": "high",
+  "source": "差分对命名惯例（P/N、DP/DN、H/L、+/-）+ 网表 pinDifferentialPairClass 字段；两侧必须同时存在才算成对"
+ },
+ "fallback": {
+  "named_class": "signal",
+  "unnamed_class": "other",
+  "unnamed_pattern": "^\\$",
+  "reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other"
+ }
+}
