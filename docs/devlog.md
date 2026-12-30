@@ -60,3 +60,20 @@
 
 **明天**
 - 进入阶段 2：`rules/constraints.json` 规则表（每条 rule_id + 来源）与 `xianling rule` 判定链；先看 555 板与蓝桥杯板的 `designRule`。
+
+## 2026-12-30（返工：555 板按 jlc-pcb-layout 规范入框 + 45° 重布）
+
+**已完成**
+- 原理图：7 器件重排进 A4 图框（x∈[0,1170], y∈[0,825]），删旧线重画 11 条正交折线 + 6 个电源/地符号；Protel2 网表核对 7 网络一致。
+- PCB：重画板框 `['R',420,880,765,745,0,0]`（x∈[420,1185], y∈[135,880]）；7 器件重排全部入框（外框距板边 ≥45mil，courtyard ≥25mil，重心偏移 <5%）；删旧 38 段直角走线 + 4 过孔，重布 44 段 + 4 过孔（顶层信号 + 底层 VCC/GND 汇流，全部 45° 倒角，信号 10mil / 电源 12mil）。
+- 校验：原生 DRC **0 违规**、飞线 **0**；`jlc-pcb-layout/scripts/check.py --gate` **FAIL 0 / WARN 0**（UNKNOWN 2：无基准点/无高度；INFO 1：丝印未判定）。
+- 证据：`docs/evidence/pcb-555-rewrite-snapshot-2026-12-30.json`、`docs/evidence/pcb-555-rewrite-check-2026-12-30.json`；`docs/practice-555.md` §5、`docs/cli-notes.md` §12 已补。
+
+**新踩的坑（已写进 cli-notes §12）**
+- 板框 R 矩形的 (x,y) 是上边沿、向 −y 延伸 → 原板框覆盖 y∈[-1060,20]，整板出框。
+- API 写入后飞线缓存不刷新，DRC 会报假 `Connection Error (GND)`；`startCalculatingRatline()` 后 `getRatlines().total===0` 再 DRC 才准。
+- `Device to Device` 按器件外框算（DIP-8 半高约 232mil），比焊盘范围大得多。
+- 共线首尾相接的线会被原生合并；check.py 的直角判据会把 135° 急转（V 字）也当 ≤90° 抓，拐弯一律 45° 倒角。
+
+**下一步**
+- 回到阶段 2（W2）：`xianling rule` 规则表与判定链。

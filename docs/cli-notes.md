@@ -215,3 +215,23 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
 - [ ] 铺铜 / 文字 / 丝印相关 API（收尾用）
 - [ ] `pcb_Drc.check` 的 `strict` / `userInterface` 参数差异与返回差异
 - [x] 保存后立即读的一致性（`save()` 返回后 `getAll()` 回读与磁盘文件均已更新；冒烟脚本 38→39→38 可复现）
+
+## 12. 修改已有工程：原理图入框 + PCB 入框 + 45° 重布（2026-12-30 实测）
+
+对 `线灵555练习板` 做了一轮「按 jlc-pcb-layout 规范返工」，新踩到的 API 行为：
+
+- **原理图图框**：图框是 `sch_PrimitiveComponent.getAll()` 里一个 `ComponentType:"sheet"` 的器件（`Drawing-Symbol_A4`，无位号，位于 `(0,0)`，`OtherProperty.Width/Height = "1170"/"825"`）。图框不是报错对象；**器件要落在 `x∈[0,1170]、y∈[0,825]` 的图纸范围内**才算在画布内（原理图坐标单位 10mil）。
+- **原理图连线**：`createNetLabel`（beta）实测返回 `null` 不可用；网络名靠 `sch_PrimitiveWire.create(line, net)` 的 `net` 参数 + `createNetFlag('Power'|'Ground', net, x, y, 0, false)`。改完用 `sch_Netlist.getNetlist('Protel2')` 核对 7 个网络与设计一致。
+- **PCB 器件移动**：`pcb_PrimitiveComponent.modify(id, { x, y, rotation })` 可用（beta）；焊盘会跟着走，之后必须重新 `getAllPinsByPrimitiveId(id)` 取焊盘新坐标再布线。`rotation` 传 180 后 LED 焊盘顺序对调（读回为准）。
+- **板框 `['R', x, y, w, h, rot, 0]` 的方向**：`(x, y)` 是矩形**上边沿**，高度向 **−y** 延伸（skill 文档已写明，这次实测确认）。
+  - 想把板框放在 `x∈[420,1185]、y∈[135,880]`，要写 `['R', 420, 880, 765, 745, 0, 0]`；
+  - 之前写成 `['R', 280, 20, 1120, 1080, 0, 0]` 实际覆盖 `y∈[-1060, 20]` → 整块 PCB 在板框外（这正是「PCB 没在板框内」的根因）。
+  - 改板框：`pcb_PrimitivePolyline.delete([id])` 后重新 `create`。
+- **⚠ API 写入后飞线/连通性缓存是旧的**：用 API 批量建线、过孔、移器件后直接 `pcb_Drc.check(true,false,true)` 会报一堆假的 `Connection Error: (GND) xxx is disconnected`（重开文档、保存都消不掉）。
+  - 解法：`await eda.pcb_Document.startCalculatingRatline()` → 等约 1s → `const r = await eda.pcb_Document.getRatlines({limit:200}); r.total === 0` 确认全布通 → 再跑 DRC 即为 0 违规。
+  - `getRatlines()` 分页返回 `{items:[{net,startId,endId,start,end,length}], total, hasMore}`；`getAllPrimitivesByNet` / `pcb_Net.getNetlist('JLCEDA_PRO')` 实测会卡到 invoke 超时，别在排查里用。
+- **DRC `pos` 单位**：返回的 `pos` 数值约为画布 mil 坐标的 **1/10**（如走线中点 `(944.4, 802.5)` 报 `pos {x:94.44, y:80.25}`），换算时注意。
+- **`Device to Device` 间距用的是器件外框（比焊盘大）**：DIP-8 的器件框实测 `y∈[267.8, 732.2]`（中心 500，半高约 232mil）、`x∈[511, 889]`。R3/LED1 放 y=250 时压到 U1 外框报 `Clearance Error (0mil, shouldBe >= 3.9mil)`；外移到 y=215 后消失。排件时按「器件外框 ≥ 40mil」留距。
+- **线被自动合并**：两条首尾相接且共线的线会被原生合并成一条（43 条 create → 回读 42 条）。分段数对账时要把合并算进去；对 `check.py` 来说合并后反而是好事（同一直线无折点）。
+- **`check.py` 的直角判据**：它配对同 net 同层共享端点的两段，算「回退方向 vs 前进方向」夹角，≤95° 即报 `TY-6.5.6-12`。所以：**拐弯必须 45°（内角 135°）**，90° 拐角和 135° 急转（V 字）都会被抓；T 型搭接只要主干是整段（端点不在交点）就不会误报。
+- **视图**：`dmt_EditorControl.zoomToRegion(left, right, top, bottom, tabId)` 可缩放到板框区域（PCB 单位 mil），方便截图/给人看。

@@ -103,3 +103,56 @@ examples/555/
 └─ project/               # 555 练习板工程本体（.eprj3 + sch + pcb + panel），可直接用专业版打开
 docs/evidence/smoke-555-2026-12-30.json   # 最小链路冒烟报告
 ```
+
+## 5. 返工记录：原理图入框 + PCB 入框 + 45° 重布（2026-12-30）
+
+按 `jlc-pcb-layout` skill 的规范对 555 板做了一轮返工，全部在嘉立创客户端（用户会话）里落盘：
+
+### 5.1 原理图
+
+- 问题：器件原本在 `x=3000~10000、y=5000~6200`，远在 A4 图框（`x∈[0,1170], y∈[0,825]`）之外；连线杂乱。
+- 处理：器件重排到图框中部（`U1(400,430)`、`R1(600,600)`、`R2(600,500)`、`R3(470,330)`、`C1(240,310)`、`C2(480,500)`、`LED1(550,330)`，单位 10mil），删除旧线后重画 11 条水平/竖直折线 + 6 个 `VCC/GND` 电源地符号。
+- 验证：`sch_Netlist.getNetlist('Protel2')` 回读 7 网络与设计完全一致：
+  - GND: U1-1, C1-2, C2-2, LED1-1
+  - THRES: U1-2, U1-6, R2-2, C1-1
+  - OUT: U1-3, R3-1 ｜ CONT: U1-5, C2-1 ｜ DIS: U1-7, R1-2, R2-1 ｜ VCC: U1-4, U1-8, R1-1 ｜ LEDA: R3-2, LED1-2
+- 截图中 7 个器件与导线全部落在 A4 图框内，标题栏在右下角。
+
+### 5.2 PCB 布局（板框 x∈[420,1185]、y∈[135,880]，765×745mil，2 层）
+
+| 位号 | 位置 (mil) | 旋转 | 说明 |
+|---|---|---|---|
+| U1 | (700, 500) | 0 | DIP-8 居中；底排 1-4 脚 y=344.5，顶排 8-5 脚 y=655.5 |
+| R1 | (579.7, 780) | 0 | VCC–DIS，VCC 脚对 U1-8 竖直直连 |
+| R2 | (735, 780) | 0 | DIS–THRES，紧邻 U1-7 / U1-6 |
+| C1 | (905, 780) | 0 | 0805，THRES–GND（定时电容） |
+| C2 | (1075, 780) | 0 | CONT–GND（控制端旁路），紧邻 U1-5 |
+| R3 | (750, 215) | 0 | OUT–LEDA，在 U1-3 外侧 |
+| LED1 | (930, 215) | 180 | LEDA–GND，旋转 180° 使 LEDA 焊盘朝左对准 R3 |
+
+- 所有器件外框距板框 ≥ 45mil（≥ 1mm 建议值），同层 courtyard 间距 ≥ 25mil，器件重心偏移 < 5%。
+- U1 器件外框实测比焊盘大（`y∈[267.8, 732.2]`），R3/LED1 外移到 y=215 才满足 EDA `Device to Device` 间距。
+
+### 5.3 布线（44 段 + 4 过孔；信号 10mil，VCC/GND 12mil）
+
+- **顶层**：VCC（U1-8→R1）、DIS、THRES、CONT、OUT、LEDA 全部单层走通；THRES 从 U1-2 绕左侧（x=470）上行接 U1-6 → R2-2 → C1-1。
+- **底层**：VCC（U1-4→U1-8）、GND 汇流（V1→V4→V3→V2）。
+- **GND**：U1-1、C1-2、C2-2、LED1-1 各经顶层短线到过孔（孔径 12mil / 外径 26mil，4 个），底层只做过孔到过孔连线。
+- **全部拐弯 45° 倒角**（无 90° 直角、无 135° 急转、无锐角）；同网络等宽；无悬空线头；无异网短路。
+- 走线坐标见 `docs/evidence/pcb-555-rewrite-snapshot-2026-12-30.json`。
+
+### 5.4 校验结果
+
+| 检查 | 工具 | 结果 |
+|---|---|---|
+| 原生 DRC | `eda.pcb_Drc.check(true,false,true)` | **0 组 0 违规** |
+| 飞线 | `eda.pcb_Document.getRatlines()` | **total = 0**（全布通） |
+| skill 规范检查 | `jlc-pcb-layout/scripts/check.py --gate` | **FAIL 0 / WARN 0**；UNKNOWN 2（无基准点、无高度数据）；INFO 1（丝印/死铜未判定） |
+
+> 证据：`docs/evidence/pcb-555-rewrite-snapshot-2026-12-30.json`（快照，坐标已按板框原点归一化，courtyard 尺寸为估算值）、`docs/evidence/pcb-555-rewrite-check-2026-12-30.json`（check.py 输出）。
+
+### 5.5 本轮踩的坑
+
+- 板框 `['R',x,y,w,h,0,0]` 的 `(x,y)` 是上边沿、向 −y 延伸：原来写 `['R',280,20,1120,1080]` 实际覆盖 `y∈[-1060,20]`，整板出框。
+- API 写入后飞线缓存是旧的，直接 DRC 会报假的 `Connection Error (GND)`；先 `startCalculatingRatline()` 再 DRC。
+- 器件外框（Device）比焊盘大，`Device to Device` 间距按外框算。
