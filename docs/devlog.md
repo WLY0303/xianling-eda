@@ -84,3 +84,5 @@
 - 新增 16 个 GND 缝合孔（12/26mil，板边 + 右侧空地，均经安全扫描避开异网走线与器件外框），GND 过孔合计 20 个。
 - 校验：原生 DRC **0 违规**、飞线 **0**；skill `check.py` **FAIL 0 / WARN 0**（UNKNOWN 2 / INFO 1 同前）。
 - 证据：`docs/evidence/pcb-555-pour-snapshot-2026-12-30.json`、`docs/evidence/pcb-555-pour-check-2026-12-30.json`；`docs/practice-555.md` §5.6、`docs/cli-notes.md` §13 已补。
+
+**补充（同日）**：按用户要求 GND 不走线——删除 12 段 GND 走线（顶层短线 4 + 底层汇流 8），仅保留 20 个 GND 过孔 + 两层铺铜连接；重建铺铜后 飞线 0 / DRC 0 / check.py FAIL 0，证据与文档已同步。

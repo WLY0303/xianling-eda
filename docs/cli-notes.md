@@ -248,3 +248,4 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
   - `path.complexPolygon` 的坐标数值与 mil 板框坐标不是同一量纲（数值约 43.4..117.1，对应 425..1180mil 区域），只适合判「有没有整块铜」，别直接当 mil 用。
 - **缝合孔**：就是普通 GND 过孔，`eda.pcb_PrimitiveVia.create('GND', x, y, 12, 26)`（孔径 12 / 外径 26mil），铺铜重建后自动并入地铜。
 - **顺序**：建铺铜 → 建缝合孔 → `rebuildAllCopperRegions()` → `startCalculatingRatline()` → `save()` → `pcb_Drc.check(true,false,true)`。实测 DRC 0、飞线 0。
+- **GND 可以不走线**：铺铜重建后 GND 焊盘与过孔由铜皮直接连通；实测删除全部 GND 走线后 `getRatlines().total` 仍为 0、DRC 0 违规，说明飞线/DRC 把铺铜算作连通。

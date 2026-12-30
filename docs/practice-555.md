@@ -186,3 +186,9 @@ docs/evidence/smoke-555-2026-12-30.json   # 最小链路冒烟报告
 | skill check.py | **FAIL 0 / WARN 0**；UNKNOWN 2；INFO 1（同前） |
 
 > 证据：`docs/evidence/pcb-555-pour-snapshot-2026-12-30.json`、`docs/evidence/pcb-555-pour-check-2026-12-30.json`。
+
+### 5.7 GND 不走线，仅过孔 + 铺铜
+
+按用户要求，GND 网络删除全部走线（12 段：顶层 4 段短线 + 底层 8 段汇流线），仅保留 20 个 GND 过孔（孔径 12 / 外径 26mil）；GND 焊盘（U1-1、C1-2、C2-2、LED1-1）由顶层/底层 GND 铺铜直接连接，缝合孔连通两层。
+
+删除后走线 44 → 32 段（GND 0 段），重建铺铜、重算飞线、DRC 后：**飞线 0、DRC 0 违规、check.py FAIL 0 / WARN 0**。证据同上（`pcb-555-pour-*` 已按最终状态更新）。
