@@ -1,64 +1,223 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/WLY0303/xianling-eda/schemas/rules.schema.json",
-  "title": "线灵 · 规则表 (rules.json)",
-  "description": "xianling rule 的输出：每个网络一条约束，必须带 rule_ids 与 reason（无来源的数字不得进表）。",
-  "type": "object",
-  "required": ["process", "rules"],
-  "properties": {
-    "schemaVersion": { "const": "rules/0.1" },
-    "process": {
-      "type": "object",
-      "required": ["name", "layers", "copper_oz"],
-      "properties": {
-        "name": { "type": "string" },
-        "layers": { "type": "integer", "minimum": 1 },
-        "copper_oz": { "type": "number", "exclusiveMinimum": 0 },
-        "min_width_mil": { "type": "number", "exclusiveMinimum": 0 },
-        "min_spacing_mil": { "type": "number", "exclusiveMinimum": 0 },
-        "min_drill_mil": { "type": "number", "exclusiveMinimum": 0 }
-      }
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/WLY0303/xianling-eda/schemas/rules.schema.json",
+ "title": "线灵 · 规则表 (rules.json)",
+ "description": "xianling rule 的输出：每个网络一条约束，必须带 rule_ids 与 reason（无来源的数字不得进表）。含网络类识别依据与叠层/阻抗计算信息。",
+ "type": "object",
+ "required": [
+  "process",
+  "rules"
+ ],
+ "properties": {
+  "schemaVersion": {
+   "const": "rules/0.1"
+  },
+  "process": {
+   "type": "object",
+   "required": [
+    "name",
+    "layers",
+    "copper_oz"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
     },
-    "rules": {
+    "layers": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "copper_oz": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "min_width_mil": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "min_spacing_mil": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "min_drill_mil": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   }
+  },
+  "rules": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "net",
+     "width_mil",
+     "spacing_mil",
+     "via",
+     "layer_pref",
+     "rule_ids",
+     "reason"
+    ],
+    "properties": {
+     "net": {
+      "type": "string",
+      "minLength": 1
+     },
+     "class": {
+      "enum": [
+       "power",
+       "ground",
+       "clock",
+       "diff",
+       "highspeed",
+       "analog",
+       "signal",
+       "other"
+      ]
+     },
+     "current_a": {
+      "type": "number",
+      "minimum": 0
+     },
+     "width_mil": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "spacing_mil": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "via": {
+      "type": "object",
+      "required": [
+       "drill_mil",
+       "diameter_mil"
+      ],
+      "properties": {
+       "drill_mil": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "diameter_mil": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "layer_pref": {
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "object",
-        "required": ["net", "width_mil", "spacing_mil", "via", "layer_pref", "rule_ids", "reason"],
-        "properties": {
-          "net": { "type": "string", "minLength": 1 },
-          "class": {
-            "enum": ["power", "ground", "clock", "diff", "highspeed", "analog", "signal", "other"]
-          },
-          "current_a": { "type": "number", "minimum": 0 },
-          "width_mil": { "type": "number", "exclusiveMinimum": 0 },
-          "spacing_mil": { "type": "number", "exclusiveMinimum": 0 },
-          "via": {
-            "type": "object",
-            "required": ["drill_mil", "diameter_mil"],
-            "properties": {
-              "drill_mil": { "type": "number", "exclusiveMinimum": 0 },
-              "diameter_mil": { "type": "number", "exclusiveMinimum": 0 }
-            }
-          },
-          "layer_pref": {
-            "type": "array",
-            "minItems": 1,
-            "items": { "type": "integer" },
-            "description": "首选层顺序，1=顶层 2=底层 15-44=内层"
-          },
-          "differential": {
-            "type": "object",
-            "properties": {
-              "pair": { "type": "string" },
-              "width_mil": { "type": "number" },
-              "gap_mil": { "type": "number" }
-            }
-          },
-          "rule_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-          "reason": { "type": "string", "minLength": 1 }
-        }
+       "type": "integer"
+      },
+      "description": "首选层顺序，1=顶层 2=底层 15-44=内层"
+     },
+     "differential": {
+      "type": "object",
+      "properties": {
+       "pair": {
+        "type": "string"
+       },
+       "width_mil": {
+        "type": "number"
+       },
+       "gap_mil": {
+        "type": "number"
+       },
+       "target_ohm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "achieved_ohm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "layer": {
+        "type": "integer"
+       }
       }
+     },
+     "rule_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1
+     },
+     "class_reason": {
+      "type": "string",
+      "description": "网络类识别依据（命中的命名/引脚/电流规则）"
+     },
+     "class_confidence": {
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "impedance": {
+      "type": "object",
+      "description": "差分/单端阻抗计算过程（公式初值，投板前需板厂计算器复核）",
+      "properties": {
+       "target_ohm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "achieved_ohm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "method": {
+        "type": "string",
+        "description": "如 microstrip / stripline 近似公式"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     }
     }
+   }
+  },
+  "stackup": {
+   "type": "object",
+   "description": "本次计算使用的叠层档位（来自 rules/stackups.json，带出处）",
+   "required": [
+    "name",
+    "layers",
+    "source"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "如 jlc-2l-1.6 / jlc-4l-3313-7628"
+    },
+    "layers": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "thickness_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "copper_oz": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "source": {
+     "type": "string",
+     "description": "板厂叠层/工艺文档出处；无出处不得进表"
+    },
+    "verified": {
+     "type": "boolean",
+     "default": false
+    }
+   }
   }
+ }
 }

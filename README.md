@@ -17,15 +17,22 @@
 - 每一步落笔都有**回读与账本**，对不上账就停下来，不叠画、不硬跑；
 - 校验结果分四态（PASS / WARN / FAIL / UNKNOWN），**没查成的事不假装通过**。
 
-## 三条子命令
+## 四条子命令
 
 | 子命令 | 职责 | 输入 → 输出 |
 |---|---|---|
-| `xianling rule` | **规则生成**：按载流、铜厚、工艺档位推导每个网络的线宽/间距/过孔/层/差分/等长约束，逐条附规则编号与出处 | 网表 + 电流表 + 工艺档位 → `rules.json` |
-| `xianling plan` | **智能规划**：布线顺序、层分配、通道估算、过孔预算、换层点 | `rules.json` + 板快照 → `plan.json` + `playbook.json` |
-| `xianling route` | **辅助布线**：按计划逐段 `pcb.line.create` 落笔，每步回读并记账，跑 DRC 与自有规则，失败回退重规划 | `plan.json` → 真实画布 + `journal.json` + 校验报告 |
+| `xianling rule` | **规则生成**：①自动识别网络类（电源/大电流/差分/时钟/敏感模拟/普通）②按叠层算载流线宽（IPC-2221）与差分阻抗初值（USB 90Ω / 以太网 100Ω）③逐条附规则编号与出处；`--write-back` 写回工程 | 网表 + 电流表 + 叠层档位 → `rules.json` |
+| `xianling plan` | **智能规划（施工规划图）**：布线优先级（大电流功率 → 时钟 → 差分 → 模拟 → 普通 IO → 地）、层分配、通道估算、过孔预算、禁布区（晶振下方禁走、电感下方去铜、去耦紧贴电源脚）与避坑提示 | `rules.json` + 板快照 → `plan.json` + `playbook.json` |
+| `xianling route` | **辅助布线**：按计划逐段 `pcb.line.create` 落笔，按网络类取线宽、差分对成对走、绕开禁布区，每步回读并记账，失败回退重规划 | `plan.json` → 真实画布 + `journal.json` + 校验报告 |
+| `xianling check` | **规则校验**：对快照检查供电线太细、差分线宽/间距、禁布区违例、去耦距离、转角/3W/边距/悬空等，四态输出（PASS / WARN / FAIL / UNKNOWN） | 板快照 + `rules.json` → 校验报告 |
 
-配套：`xianling check`（对快照做规则校验，四态输出）。
+## MCP 服务（对话改板）
+
+单独一层 `xianling-mcp`（stdio），把上面四个子命令暴露成 MCP tools，可接 Claude Code / Cursor 等 AI 工具，用自然语言指挥：
+
+> “帮我把当前工程按嘉立创四层板标准配好规则，USB 差分对设成 90 欧姆，再检查一下有没有供电线太细的地方。”
+
+调用链：`read_board → rule(stackup=4层, targets=USB 90Ω) → apply_rules(confirm) → check(供电线太细)`；默认 `dry_run`，写操作需显式 `confirm=true`，**不自动布线、不改原理图**。工具清单与设计见 [`docs/能力分配.md`](docs/能力分配.md) §7。
 
 ## 目标验收表
 
@@ -41,6 +48,10 @@
 | A6 | 可运行案例 | ≥3 个案例：正例（全流程）、反例（故意违规必须报 FAIL）、改线（先删后画 + 账本对账）；README 写明运行命令与预期结果 | ☐ 待实现 | |
 | A7 | 多模型兼容（加分项） | 同一作品版本 + 同一组样例，≥1 家模型厂商实测通过，记录模型名与版本、运行命令、实测输出 | ☐ 待实现 | |
 | A8 | 文档与复现 | 中文 README、规则依据、已知限制、安装与复现步骤齐全；陌生人照 README 可从零跑通 3 个案例 | ☐ 待实现 | |
+| A9 | 网络类自动识别 | `xianling rule` 自动识别电源/地/时钟/差分/模拟/普通网络，每条带 `class_reason` 与置信度；`--override` 可人工覆盖 | ☐ 待实现 | |
+| A10 | 叠层 / 线宽 / 阻抗计算 | 内置 2 层与 4 层 3313/7628 叠层表（带出处）；0.5/1/3A 线宽单调；USB 90Ω / 以太网 100Ω 输出线宽线距并与板厂计算器对照记录误差 | ☐ 待实现 | |
+| A11 | 施工规划图 | `xianling plan` 输出 `phases / keepouts / tips`（优先级、禁布区、避坑提示）；同输入两次运行逐字节一致 | ☐ 待实现 | |
+| A12 | MCP 服务（对话改板） | `xianling-mcp` 暴露 ≥7 个 tools；在 Claude Code / Cursor 中用一句自然语言完成“配规则 → 设 90Ω → 查供电细线”并留实测证据 | ☐ 待实现 | |
 
 ## 不做什么（边界）
 
@@ -76,10 +87,11 @@ python scripts/smoke_minlink.py --src "examples/555/project/线灵555练习板.e
 python scripts/validate_samples.py
 
 # 4) 规划中的用法（实现后替换为真实命令）
-python -m xianling rule  examples/netlist.json --board examples/board.json --process jlc-2layer -o out/rules.json
+python -m xianling rule  examples/netlist.json --board examples/board.json --stackup jlc-4l-3313-7628 -o out/rules.json
 python -m xianling plan  out/rules.json --board examples/board.json -o out/plan.json --emit-playbook out/playbook.json
 python -m xianling route out/plan.json --project <工程.eprj3> --dry-run
-python -m xianling check examples/board.json --min-severity WARN
+python -m xianling check examples/board.json --rules out/rules.json --min-severity WARN
+python -m xianling mcp --transport stdio      # 或独立入口 xianling-mcp（需可选依赖 mcp）
 ```
 
 ## 可运行案例
@@ -100,6 +112,7 @@ xianling-eda/
 ├─ pyproject.toml            # 包定义（无第三方依赖），入口 xianling = xianling.cli:main
 ├─ docs/
 │  ├─ 立项书.md               # 定位 / 痛点 / 方案 / 边界 / 风险
+│  ├─ 能力分配.md             # v2：网络类/叠层阻抗/施工规划图/MCP 到四个子命令的分配
 │  ├─ cli-notes.md           # 本机 CLI 实测笔记（版本绑定，含踩坑记录）
 │  ├─ practice-555.md        # 官方 555 练习板：电路 / 网表 / BOM / 建板步骤 / 阶段 1 验收
 │  ├─ devlog.md              # 开发日志（每日追加）
