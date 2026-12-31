@@ -137,3 +137,8 @@
 - 无头会话占用工程时 `--write-back` 会报"PCB 文档未就绪"（临时会话打不开已被打开的工程）→ 先 `lceda-pro session close --session <id> --destroy true` 再写回；无头 3D RayTracer 导出会超时，只出 2D 渲染。
 
 **下一步**：W3 `xianling plan`（把这次的布线顺序/层分配/禁区经验产品化为 `plan.json` + playbook）。
+
+**2026-12-31 三行日报**
+- 今天做了什么：新建四层 USB2.0 拓展坞（1×USB-C + 4×USB-A）工程，用 W2 `xianling rule` 产出规则并 `--write-back` 写回（回读 32/32），再用自写参考布线器（非 EDA 自动布线）完成 285 段/59 过孔布线，EDA 原生 DRC 0 违规、飞线 0、差分等长 0~7.5mil，产物与证据已归档 `examples/usbhub/`、`docs/evidence/`。
+- 卡在哪：USB-C 焊盘列间距 7.9mil 放不下差分/CC 线宽+间距，靠禁区与槽区 +20mil 避让才逃逸；差分等长要自己补蛇形才过 EDA ≤10mil 容差；无头 3D 渲染超时只出 2D 图；无头会话占工程时写回报"PCB 文档未就绪"。
+- 明天做什么：开始 W3 `xianling plan`，把这次的布线顺序、层分配（TOP 信号 / IN1 GND / IN2 +5V / BOT GND）、禁区和扇出经验产品化为 `plan.json` + playbook。
