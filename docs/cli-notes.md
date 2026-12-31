@@ -190,7 +190,11 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
 
 完整过程见 `docs/practice-555.md`，这里只记 API 行为与坑：
 
-- **新建工程**：`dmt_Project.createProject(友好名, 工程名, undefined, undefined, 描述)` → 返回 `uuid`；半离线模式立即落盘到 `APP_PROJECT_DIR/<友好名>/<友好名>.eprj3`，默认自带 `Schematic1/P1` 与 `PCB1`。之后要 `dmt_Project.openProject(uuid)` 才成为当前工程。
+- **新建工程（正确流程，2026-12-31 按官方 CLI 指南 8.2 / 9.5.1 核对并修订）**：模板见 `scripts/new_project.js`。
+  1. `dmt_Project.createProject(友好名, 工程名, undefined, undefined, 描述, undefined, 'eprj3')` → 返回 `uuid`；半离线模式落盘到 `APP_PROJECT_DIR[0]/<友好名>/<友好名>.eprj3`（本机即 `D://电气应用软件//PCB//线灵USB拓展坞//`）。`createProject` **只建索引、不建任何文档**。
+  2. 紧接着 `dmt_Project.openProject(uuid)` → `dmt_Project.waitForReady(uuid)` → 轮询 `getCurrentProjectInfo()` 直到 `data` 里出现带 `schematic.page.length && pcb` 的 Board；**默认的 Board1 / Schematic1 / P1 / PCB1 / Panel1 是首次打开时编辑器自动生成的，不要再手动 `createSchematic/createPcb/createBoard`**，否则会留下重复/悬空引用（`default_sheet` 指向已删页、`eprj3` 里出现不存在的页 uuid）。
+  3. **工程目录不要事后手工 mv**：EDA 的本地工程索引在 `%USERPROFILE%\Documents\LCEDA-Pro\database\web.db` 的 `db_paths` 表（`getDbPath---projects` 也按它返回），手工移动目录后索引仍指向旧路径，用户在「最近工程/本地工程」点开就报 **「打开工程失败，database not exists」**（旧路径不存在时 EDA 把它当 `.eprj2` 数据库打开）。必须留在 `APP_PROJECT_DIR` 一级子目录下；要换位置就把新目录加进 `config.json` 的 `APP_PROJECT_DIR`，或在 GUI 的工程管理里移动。
+  4. 2026-12-31 修复 `线灵USB拓展坞` 实例：工程曾被从 `D://电气应用软件//PCB//线灵USB拓展坞` 移到 `线灵555练习板\` 子目录 → 最近工程打开报 `database not exists`；处理 = 移回 `D://电气应用软件//PCB//线灵USB拓展坞`（并在 555 目录留目录联接）、`db_paths` 路径改回新位置并清掉 6 条指向已删临时目录的 555 探测记录、`default_sheet` 从悬空的 `d259806b940ad023` 改回 `78f247bc694d68cd`（P1）、`P1.esch2` 里 `annotate` 写的 41 条 TEXT 补 `strikeout:false`、1 条 RECT 的 `text` 子对象补 `value/groupId/locked`。修后 `format validate` esch2 `error 0`，CLI 重开验证 **287 线 / 59 过孔 / 3 铺铜 / 飞线 0 / DRC 0**。
 - **打开原理图**：必须 `openDocument(Page 的 uuid)`（不是 Schematic uuid），否则 `sch_PrimitiveComponent.create` 报「放置未完成（可能处于只读模式、缺少编辑权限…）」。
 - **放器件**：`lib_Device.search('料号或关键字')` → 取命中项（含 `symbol`/`footprint`/`supplierId`）直接传给 `sch_PrimitiveComponent.create(dev, x, y, undefined, rot)`；**坐标单位 10mil**。
 - **改位号 / 挪位置**：`setState_Designator` 不落盘（重读仍是 `U?`）；必须 `sch_PrimitiveComponent.modify(id, { designator, x, y })`。

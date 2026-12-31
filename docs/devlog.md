@@ -156,3 +156,20 @@
 - EDA 实写：`sch_PrimitiveRectangle.create` ×1 + `sch_PrimitiveText.create` ×41（12 标签 + 29 行面板），`sch_Document.save()` 后回读 41 文本 / 1 矩形，`P1.esch2` 落盘可见；原理图 DRC 0 项。截图 `docs/evidence/pcb-usbhub-sch-2026-12-31.png`，结构化结果 `examples/usbhub/annotations.json`。
 - 踩坑：SCH 坐标单位 10mil，文本 (x,y) 是**左上锚点**、向下排字；矩形 `topLeftY` 是**上边**、向下延伸 height。`sch_PrimitiveText/Rectangle` 只有画布 API，必须先 `openDocument` + `activateDocument` 激活原理图页；`lceda-pro open` 新开的 headless 会话里 `openDocument` 返回 tabId 但标签页不出现（Start Page 之外为空），换到已激活原理图页的可见会话即可（本次用 `65e2caf2`）。面板 29 行按 fontSize 8.2 / 行距 9.8 排，刚好落在 (40,350,412×292) 框内。
 - 单测 `tests/test_annotate.py` 16 项；全量 52 项通过。README / 能力分配 / examples/usbhub/README 已同步（验收表加 A13）。
+
+## 2026-12-31（补二）修复：USB 拓展坞工程在 EDA 里打不开（database not exists / 网络错误）
+
+**现象**：用户在 EDA 里打开「线灵USB拓展坞」报「打开工程失败，database not exists」（另一次「网络错误!」）。
+
+**根因**（从 `Documents/LCEDA-Pro/logs/debug/20261231.log` 与 `database/web.db` 定位）：
+1. 日志 `openProject` 的参数是 `D:/电气应用软件/PCB/线灵USB拓展坞` —— 该路径已不存在。工程最初由 `createProject` 落在 `APP_PROJECT_DIR[0]`（`D:/电气应用软件/PCB`）下的 `线灵USB拓展坞\`，之后为满足「在 555练习板 目录下」被手工 mv 到 `线灵555练习板\线灵USB拓展坞\`；EDA 本地工程索引（`web.db` 的 `db_paths` / `getDbPath---projects` 里 hash `d43e0fa5…` 的条目）仍指向旧路径。路径不存在时 EDA 按 `.eprj2` 数据库打开 → `database not exists`。
+2. 当初新建工程只调了 `createProject`，没有 `openProject` + 等默认文档，而是手动 `createSchematic/createPcb/createBoard` → `eprj3` 的 `default_sheet` 指向悬空的 `d259806b940ad023`（不是实际页 `78f247bc694d68cd`）。
+3. `annotate` 写入的 41 条 TEXT 缺 `strikeout`、1 条 RECT 的 `text` 子对象 `groupId/locked` 为 null 且缺 `value` → `lceda-pro format validate` 报 44 个 schema error。
+
+**修复**：
+- 工程移回 EDA 原生位置 `D:/电气应用软件/PCB/线灵USB拓展坞/`（与 `线灵555练习板` 同级、在 `APP_PROJECT_DIR` 一级子目录下）；在 `线灵555练习板\` 下留目录联接（Junction）指向它，两处路径都可访问。
+- `web.db`（先备份 `web.db.bak-20261231-1530`）`db_paths`：`线灵USB拓展坞` 记录路径改为新位置，删掉 6 条指向已删临时目录（`Temp\xl_probe*` / `Temp\xl_wb_*`）的 555 探测记录。
+- `eprj3` `default_sheet` → `78f247bc694d68cd`；`P1.esch2` 补 TEXT `strikeout:false` ×41、RECT `text` 子对象 `value:""/groupId:""/locked:false` → `format validate` esch2 **error 0**（epcb2 的 null 类型 error 与 555 板同类，是编辑器自写文件常态，`--lenient` 也不豁免，不影响打开）。
+- 验证：`lceda-pro open --path "D:/电气应用软件/PCB/线灵USB拓展坞/线灵USB拓展坞.eprj3"` 成功；打开 PCB 后 **287 线 / 59 过孔 / 3 铺铜 / 飞线 0 / DRC 0**，2D 渲染正常（`pcb-usbhub-2d-2026-12-31.png` 内容一致）。
+
+**沉淀**：`scripts/new_project.js` 正确新建工程模板（`createProject` → `openProject` → `waitForReady` → 轮询默认 Board/Schematic/Page/PCB → 保存；不重复建文档、不手工移动工程目录）；`docs/cli-notes.md` §10「新建工程」条目按官方 CLI 指南 8.2/9.5.1 重写并记录本次坑；`docs/evidence/pcb-usbhub-route-2026-12-31.json` 的 `project` 路径同步更新。

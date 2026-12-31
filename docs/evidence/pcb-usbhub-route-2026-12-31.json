@@ -1,7 +1,7 @@
 {
  "tool": "xianling W2 acceptance test (rule -> hand/rules-driven routing harness -> EDA write-back -> DRC)",
  "date": "2026-12-31",
- "project": "D:/电气应用软件/PCB/线灵555练习板/线灵USB拓展坞/线灵USB拓展坞.eprj3",
+ "project": "D:/电气应用软件/PCB/线灵USB拓展坞/线灵USB拓展坞.eprj3",
  "board": {
   "layers": 4,
   "width_mil": 2450,

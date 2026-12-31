@@ -99,6 +99,10 @@ python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --current
 python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' \
   --write-back --project "<工程.eprj3>" --report out/writeback-report.json -o out/rules.json
 
+# 4a1) 新建工程（正确流程模板：createProject → openProject → 等默认文档；不要手工移动工程目录）
+lceda-pro open
+lceda-pro invoke --session <S> --code-file scripts/new_project.js --args '{"friendlyName":"MyBoard","projectName":"my-board","description":"..."}'
+
 # 4a2) 原理图标注：功能分区名 + 差分阻抗 / 布线优先级 / 禁布区 / 电路特殊提醒
 python -m xianling annotate examples/usbhub/rules.json --spec examples/usbhub/annotate-spec.json \
   --netlist examples/usbhub/netlist.json -o examples/usbhub/annotations.json --emit-js annotate_sch.js
