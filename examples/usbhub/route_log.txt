@@ -1,0 +1,26 @@
+fanouts: 43 fails: []
+VBUS_IN OK segs 6 vias 0 29ms
+CC1 OK segs 6 vias 2 40ms
+CC2 OK segs 5 vias 2 24ms
+OSC_IN OK segs 2 vias 0 7ms
+OSC_OUT OK segs 4 vias 0 12ms
+PWR_LED OK segs 3 vias 0 5ms
+VDD33 OK segs 1 vias 0 6ms
+VDD18 OK segs 3 vias 0 6ms
+USB4_DP OK segs 5 vias 0 55ms
+  tune USB4_DP delta 147.5 extra 140.0 k 4 h 17.5 -> new diff 7.5
+USB4_DN OK segs 18 vias 0 199ms
+USB3_DP OK segs 4 vias 0 29ms
+  tune USB3_DP delta 320.0 extra 320.0 k 4 h 40 -> new diff 0.0
+USB3_DN OK segs 22 vias 4 172ms
+USB2_DP OK segs 5 vias 0 35ms
+  tune USB2_DP delta 97.5 extra 100.0 k 4 h 12.5 -> new diff 2.5
+USB2_DN OK segs 18 vias 0 85ms
+USB1_DP OK segs 7 vias 0 81ms
+  tune USB1_DP delta 150.0 extra 150.0 k 3 h 25 -> new diff 0.0
+USB1_DN OK segs 18 vias 2 221ms
+USB_DP OK segs 11 vias 2 102ms
+  tune USB_DP delta 152.5 extra 160.0 k 4 h 20 -> new diff 7.5
+USB_DN OK segs 28 vias 4 194ms
+failures: []
+done in 1347 ms; segs 285 vias 59

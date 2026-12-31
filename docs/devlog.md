@@ -115,3 +115,25 @@
 - 文档：`docs/规则依据.md` §5.1/§7/§8、`docs/cli-notes.md` §15（写回 API、规则名来源、落盘形态、命令组回滚不覆盖、重开校验）、README A10 ☑ 与用法/结构/记录。
 
 **下一步**：W3 `xianling plan`（phases / keepouts / tips，确定性输出与 playbook）。
+
+## 2026-12-31 W2 完成度实操验收：四层 USB2.0 拓展坞（1×USB-C + 4×USB-A）
+
+**目标**：不调 EDA 自动布线，用 W2 `xianling rule` 的输出指导一块新板从原理图到 PCB 的落地，检验规则是否可执行、可写回、可过 DRC。
+
+**工程**：`D:/电气应用软件/PCB/线灵555练习板/线灵USB拓展坞/线灵USB拓展坞.eprj3`（CLI 从零新建：原理图 29 器件 / 118 条网络短线 + Protel2 网表 20 网络；PCB 板框 2450×1170mil 四层，`TOP` 走线、`IN1` GND 平面、`IN2` +5V 平面、`BOT` GND 铺铜）。网表/规则/布线产物归档在 `examples/usbhub/`。
+
+**W2 规则 → 板子**
+- `jlc-4l-3313`、`+5V` 1A、USB 90Ω：20 网络 → power 4 / ground 1 / diff 10 / clock 2 / signal 3；+5V 12mil、VBUS/VDD 10mil、GND 10mil、信号 6mil、时钟 6mil；USB 差分 5.8mil / 6.0mil（回算 89.6Ω）；电源过孔 16/28mil、其余 12/24mil。证据 `docs/evidence/rule-usbhub-2026-12-31.json`。
+- `--write-back` 实写回工程：6 网络类（`XL_POWER_10mil` / `XL_POWER_12mil` / `XL_GROUND` / `XL_DIFF` / `XL_CLOCK` / `XL_SIGNAL`）、5 差分对、Track 4 / Via 2 / Spacing 2 规则；回读校验 **32/32**、飞线 0。证据 `docs/evidence/writeback-usbhub-2026-12-31.json`。
+- 自写参考布线器（`examples/usbhub/tools/route_hub.js`，Node 无依赖，网格 A*，非产品功能）：按规则线宽/过孔/间距布线并给 GND/+5V SMD 扇出 43 个过孔；5 对差分 P 端加蛇形等长；结果 285 段 / 59 过孔 / 0 失败。独立校验器 `check_route.py`：间距违规 0、连通问题 0、P-N 最小铜距 6.7mil、5 对长度差 0~7.5mil。
+- EDA 端回读：287 走线（2 段被 EDA 合并/拆分）、59 过孔、3 铺铜；`pcb_Drc.check(true,false,true)` 在 W2 规则写回后仍 **0 违规**（含 differentialPair 等长 ≤10mil 容差）、飞线 **0**；保存后关闭并重开工程复检一致。证据 `docs/evidence/pcb-usbhub-route-2026-12-31.json`、2D 图 `pcb-usbhub-2d-2026-12-31.png`、预览 `pcb-usbhub-preview-2026-12-31.png`。
+
+**踩坑（都已固化成布线器约束）**
+- 焊盘归属不能用"最近器件中心"，要用 pad id 前缀匹配器件 id（旋转后器件移位会错配）。
+- 旋转器件（USB-C rot90、USB-A rot180、R rot90）焊盘 w/h 必须交换；槽孔焊盘的 EDA Slot Region 比焊盘外形约大 14mil、还要求 11.8mil 间距 → 额外扩 20mil 避让，否则 CC1 从 USB-C 右侧下穿会撞槽区。
+- EDA 免费工艺 Safe Spacing 是 6mil（不是 0.6mil）→ 布线器净距取 `max(W2 spacing, 6.0)`；若取 6.5 会把差分间距从 6.0 顶到 6.5，P-N 铜距变 9.2mil 反而偏离 90Ω；最终取 6.0 并靠 +0.5mil 安全裕量保 DRC。
+- USB-C 焊盘列（A5..B5，间距 7.9mil）放不下 5.8mil 线 + 6mil 间距，只能从焊盘左/右端头或内排逃逸；`VBUS_IN` 先布时若沿 x≈2165 纵穿会把整列逃生口封死 → 加禁区 `x>=2142, y∈[662,820]` 逼它走 x≈2140 外侧，空出 2175 走廊。
+- 差分对写回后 EDA 会检查长度容差（默认 ≤10mil，报 `Differential Pair Error`），布线器每布完一对 DN 就对 P 端直段做 3~4 段小蛇形（优先小深度、h 取 2.5mil 网格整数倍）补到差 ≤7.5mil 再布下一对；`toleranceUnit=mm` 的 errData 值实际是 0.1mil 单位。
+- 无头会话占用工程时 `--write-back` 会报"PCB 文档未就绪"（临时会话打不开已被打开的工程）→ 先 `lceda-pro session close --session <id> --destroy true` 再写回；无头 3D RayTracer 导出会超时，只出 2D 渲染。
+
+**下一步**：W3 `xianling plan`（把这次的布线顺序/层分配/禁区经验产品化为 `plan.json` + playbook）。

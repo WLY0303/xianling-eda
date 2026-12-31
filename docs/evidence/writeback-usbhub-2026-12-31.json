@@ -1,0 +1,924 @@
+{
+ "tool": "xianling rule --write-back",
+ "schemaVersion": "writeback/0.1",
+ "date": "2026-12-31 14:34:16",
+ "project": "D:/电气应用软件/PCB/线灵555练习板/线灵USB拓展坞/线灵USB拓展坞.eprj3",
+ "dryRun": false,
+ "plan": {
+  "schemaVersion": "writeback/0.1",
+  "prefix": "XL",
+  "process": {
+   "name": "jlc-4l-3313",
+   "min_spacing_mil": 3.5
+  },
+  "rule_config": {
+   "track_rules": [
+    {
+     "name": "XL_W_5.8mil",
+     "width_mil": 5.8
+    },
+    {
+     "name": "XL_W_6mil",
+     "width_mil": 6.0
+    },
+    {
+     "name": "XL_W_10mil",
+     "width_mil": 10.0
+    },
+    {
+     "name": "XL_W_12mil",
+     "width_mil": 12.0
+    }
+   ],
+   "via_rules": [
+    {
+     "name": "XL_VIA_12_24",
+     "hole_mil": 12.0,
+     "dia_mil": 24.0
+    },
+    {
+     "name": "XL_VIA_16_28",
+     "hole_mil": 16.0,
+     "dia_mil": 28.0
+    }
+   ],
+   "spacing_rules": [
+    {
+     "name": "XL_SP_6mil",
+     "spacing_mil": 6.0
+    },
+    {
+     "name": "XL_SP_12mil",
+     "spacing_mil": 12.0
+    }
+   ],
+   "diff_pair_rule": {
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "source_pair": "USB",
+    "pairs": [
+     "USB",
+     "USB1",
+     "USB2",
+     "USB3",
+     "USB4"
+    ]
+   }
+  },
+  "net_classes": [
+   {
+    "name": "XL_POWER_10mil",
+    "class": "power",
+    "nets": [
+     "VBUS_IN",
+     "VDD18",
+     "VDD33"
+    ],
+    "color": {
+     "r": 230,
+     "g": 90,
+     "b": 30,
+     "alpha": 255
+    },
+    "track": "XL_W_10mil",
+    "via": "XL_VIA_16_28",
+    "spacing": null
+   },
+   {
+    "name": "XL_POWER_12mil",
+    "class": "power",
+    "nets": [
+     "+5V"
+    ],
+    "color": {
+     "r": 230,
+     "g": 90,
+     "b": 30,
+     "alpha": 255
+    },
+    "track": "XL_W_12mil",
+    "via": "XL_VIA_16_28",
+    "spacing": null
+   },
+   {
+    "name": "XL_GROUND",
+    "class": "ground",
+    "nets": [
+     "GND"
+    ],
+    "color": {
+     "r": 40,
+     "g": 140,
+     "b": 90,
+     "alpha": 255
+    },
+    "track": "XL_W_10mil",
+    "via": "XL_VIA_12_24",
+    "spacing": null
+   },
+   {
+    "name": "XL_DIFF",
+    "class": "diff",
+    "nets": [
+     "USB1_DN",
+     "USB1_DP",
+     "USB2_DN",
+     "USB2_DP",
+     "USB3_DN",
+     "USB3_DP",
+     "USB4_DN",
+     "USB4_DP",
+     "USB_DN",
+     "USB_DP"
+    ],
+    "color": {
+     "r": 40,
+     "g": 110,
+     "b": 220,
+     "alpha": 255
+    },
+    "track": "XL_W_5.8mil",
+    "via": "XL_VIA_12_24",
+    "spacing": "XL_SP_6mil"
+   },
+   {
+    "name": "XL_CLOCK",
+    "class": "clock",
+    "nets": [
+     "OSC_IN",
+     "OSC_OUT"
+    ],
+    "color": {
+     "r": 150,
+     "g": 70,
+     "b": 200,
+     "alpha": 255
+    },
+    "track": "XL_W_6mil",
+    "via": "XL_VIA_12_24",
+    "spacing": "XL_SP_12mil"
+   },
+   {
+    "name": "XL_SIGNAL",
+    "class": "signal",
+    "nets": [
+     "CC1",
+     "CC2",
+     "PWR_LED"
+    ],
+    "color": {
+     "r": 110,
+     "g": 110,
+     "b": 110,
+     "alpha": 255
+    },
+    "track": "XL_W_6mil",
+    "via": "XL_VIA_12_24",
+    "spacing": null
+   }
+  ],
+  "differential_pairs": [
+   {
+    "name": "USB",
+    "positive": "USB_DP",
+    "negative": "USB_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0
+   },
+   {
+    "name": "USB1",
+    "positive": "USB1_DP",
+    "negative": "USB1_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0
+   },
+   {
+    "name": "USB2",
+    "positive": "USB2_DP",
+    "negative": "USB2_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0
+   },
+   {
+    "name": "USB3",
+    "positive": "USB3_DP",
+    "negative": "USB3_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0
+   },
+   {
+    "name": "USB4",
+    "positive": "USB4_DP",
+    "negative": "USB4_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0
+   }
+  ],
+  "warnings": [],
+  "changes": [
+   "网络类 XL_POWER_10mil（power）：VBUS_IN, VDD18, VDD33；Track=XL_W_10mil（10mil）；Via=XL_VIA_16_28（16/28mil）；Spacing=default",
+   "网络类 XL_POWER_12mil（power）：+5V；Track=XL_W_12mil（12mil）；Via=XL_VIA_16_28（16/28mil）；Spacing=default",
+   "网络类 XL_GROUND（ground）：GND；Track=XL_W_10mil（10mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=default",
+   "网络类 XL_DIFF（diff）：USB1_DN, USB1_DP, USB2_DN, USB2_DP, USB3_DN, USB3_DP, USB4_DN, USB4_DP, USB_DN, USB_DP；Track=XL_W_5.8mil（5.8mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=XL_SP_6mil",
+   "网络类 XL_CLOCK（clock）：OSC_IN, OSC_OUT；Track=XL_W_6mil（6mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=XL_SP_12mil",
+   "网络类 XL_SIGNAL（signal）：CC1, CC2, PWR_LED；Track=XL_W_6mil（6mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=default",
+   "差分规则 differentialPair：W=5.8mil / S=6mil（来源差分对 USB）",
+   "差分对 USB：+USB_DP / -USB_DN（目标 90.0Ω）",
+   "差分对 USB1：+USB1_DP / -USB1_DN（目标 90.0Ω）",
+   "差分对 USB2：+USB2_DP / -USB2_DN（目标 90.0Ω）",
+   "差分对 USB3：+USB3_DP / -USB3_DN（目标 90.0Ω）",
+   "差分对 USB4：+USB4_DP / -USB4_DN（目标 90.0Ω）",
+   "Track 规则 XL_W_5.8mil：min=default=5.8mil",
+   "Track 规则 XL_W_6mil：min=default=6mil",
+   "Track 规则 XL_W_10mil：min=default=10mil",
+   "Track 规则 XL_W_12mil：min=default=12mil",
+   "Via Size 规则 XL_VIA_12_24：孔径 12mil / 外径 24mil",
+   "Via Size 规则 XL_VIA_16_28：孔径 16mil / 外径 28mil",
+   "Safe Spacing 规则 XL_SP_6mil：Track↔Track ≥ 6mil",
+   "Safe Spacing 规则 XL_SP_12mil：Track↔Track ≥ 12mil"
+  ]
+ },
+ "ok": true,
+ "error": null,
+ "before": {
+  "configName": "JLCPCB Capability(Two Layers Board)",
+  "trackRules": [
+   "copperThickness1oz",
+   "copperThickness2oz"
+  ],
+  "viaRules": [
+   "viaSize"
+  ],
+  "spacingRules": [
+   "copperThickness1oz",
+   "copperThickness2oz"
+  ],
+  "diffRule": {
+   "width_mm": 0.254,
+   "gap_mm": 0.15239999999999998
+  },
+  "classes": [],
+  "diffPairs": []
+ },
+ "applied": {
+  "rules": [
+   {
+    "kind": "Track",
+    "name": "XL_W_5.8mil",
+    "width_mil": 5.8
+   },
+   {
+    "kind": "Track",
+    "name": "XL_W_6mil",
+    "width_mil": 6
+   },
+   {
+    "kind": "Track",
+    "name": "XL_W_10mil",
+    "width_mil": 10
+   },
+   {
+    "kind": "Track",
+    "name": "XL_W_12mil",
+    "width_mil": 12
+   },
+   {
+    "kind": "Via Size",
+    "name": "XL_VIA_12_24",
+    "hole_mil": 12,
+    "dia_mil": 24
+   },
+   {
+    "kind": "Via Size",
+    "name": "XL_VIA_16_28",
+    "hole_mil": 16,
+    "dia_mil": 28
+   },
+   {
+    "kind": "Safe Spacing",
+    "name": "XL_SP_6mil",
+    "spacing_mil": 6
+   },
+   {
+    "kind": "Safe Spacing",
+    "name": "XL_SP_12mil",
+    "spacing_mil": 12
+   },
+   {
+    "kind": "Differential Pair",
+    "name": "differentialPair",
+    "width_mil": 5.8,
+    "gap_mil": 6
+   }
+  ],
+  "classes": [
+   {
+    "name": "XL_POWER_10mil",
+    "nets": [
+     "VBUS_IN",
+     "VDD18",
+     "VDD33"
+    ],
+    "action": "created"
+   },
+   {
+    "name": "XL_POWER_12mil",
+    "nets": [
+     "+5V"
+    ],
+    "action": "created"
+   },
+   {
+    "name": "XL_GROUND",
+    "nets": [
+     "GND"
+    ],
+    "action": "created"
+   },
+   {
+    "name": "XL_DIFF",
+    "nets": [
+     "USB1_DN",
+     "USB1_DP",
+     "USB2_DN",
+     "USB2_DP",
+     "USB3_DN",
+     "USB3_DP",
+     "USB4_DN",
+     "USB4_DP",
+     "USB_DN",
+     "USB_DP"
+    ],
+    "action": "created"
+   },
+   {
+    "name": "XL_CLOCK",
+    "nets": [
+     "OSC_IN",
+     "OSC_OUT"
+    ],
+    "action": "created"
+   },
+   {
+    "name": "XL_SIGNAL",
+    "nets": [
+     "CC1",
+     "CC2",
+     "PWR_LED"
+    ],
+    "action": "created"
+   }
+  ],
+  "pairs": [
+   {
+    "name": "USB",
+    "positive": "USB_DP",
+    "negative": "USB_DN"
+   },
+   {
+    "name": "USB1",
+    "positive": "USB1_DP",
+    "negative": "USB1_DN"
+   },
+   {
+    "name": "USB2",
+    "positive": "USB2_DP",
+    "negative": "USB2_DN"
+   },
+   {
+    "name": "USB3",
+    "positive": "USB3_DP",
+    "negative": "USB3_DN"
+   },
+   {
+    "name": "USB4",
+    "positive": "USB4_DP",
+    "negative": "USB4_DN"
+   }
+  ],
+  "replacedClasses": [],
+  "replacedPairs": []
+ },
+ "rolledBack": false,
+ "rollback": null,
+ "readback": {
+  "configName": "自定义配置3",
+  "trackRules": {
+   "copperThickness1oz": {
+    "min_mm": 0.127,
+    "default_mm": 0.254,
+    "max_mm": 2.54
+   },
+   "copperThickness2oz": {
+    "min_mm": 0.20299933999999997,
+    "default_mm": 0.254,
+    "max_mm": 2.54
+   },
+   "XL_W_5.8mil": {
+    "min_mm": 0.14731999999999998,
+    "default_mm": 0.14731999999999998,
+    "max_mm": 2.54
+   },
+   "XL_W_6mil": {
+    "min_mm": 0.15239999999999998,
+    "default_mm": 0.15239999999999998,
+    "max_mm": 2.54
+   },
+   "XL_W_10mil": {
+    "min_mm": 0.254,
+    "default_mm": 0.254,
+    "max_mm": 2.54
+   },
+   "XL_W_12mil": {
+    "min_mm": 0.30479999999999996,
+    "default_mm": 0.30479999999999996,
+    "max_mm": 2.54
+   }
+  },
+  "viaRules": {
+   "viaSize": {
+    "od_min": 0.49999899999999997,
+    "od_def": 0.61000132,
+    "od_max": 10.00000032,
+    "id_min": 0.29999939999999997,
+    "id_def": 0.30499812,
+    "id_max": 6.2999975599999996
+   },
+   "XL_VIA_12_24": {
+    "od_min": 0.6095999999999999,
+    "od_def": 0.6095999999999999,
+    "od_max": 10.00000032,
+    "id_min": 0.30479999999999996,
+    "id_def": 0.30479999999999996,
+    "id_max": 6.2999975599999996
+   },
+   "XL_VIA_16_28": {
+    "od_min": 0.7111999999999999,
+    "od_def": 0.7111999999999999,
+    "od_max": 10.00000032,
+    "id_min": 0.4064,
+    "id_def": 0.4064,
+    "id_max": 6.2999975599999996
+   }
+  },
+  "spacingRules": {
+   "copperThickness1oz": {
+    "track_track_mm": 0.10199878
+   },
+   "copperThickness2oz": {
+    "track_track_mm": 0.20299933999999997
+   },
+   "XL_SP_6mil": {
+    "track_track_mm": 0.15239999999999998
+   },
+   "XL_SP_12mil": {
+    "track_track_mm": 0.30479999999999996
+   }
+  },
+  "diffRule": {
+   "width_mm": 0.14731999999999998,
+   "gap_mm": 0.15239999999999998
+  },
+  "classes": [
+   {
+    "name": "XL_POWER_10mil",
+    "nets": [
+     "VBUS_IN",
+     "VDD18",
+     "VDD33"
+    ],
+    "color": {
+     "r": 230,
+     "g": 90,
+     "b": 30,
+     "alpha": 255
+    }
+   },
+   {
+    "name": "XL_POWER_12mil",
+    "nets": [
+     "+5V"
+    ],
+    "color": {
+     "r": 230,
+     "g": 90,
+     "b": 30,
+     "alpha": 255
+    }
+   },
+   {
+    "name": "XL_GROUND",
+    "nets": [
+     "GND"
+    ],
+    "color": {
+     "r": 40,
+     "g": 140,
+     "b": 90,
+     "alpha": 255
+    }
+   },
+   {
+    "name": "XL_DIFF",
+    "nets": [
+     "USB1_DN",
+     "USB1_DP",
+     "USB2_DN",
+     "USB2_DP",
+     "USB3_DN",
+     "USB3_DP",
+     "USB4_DN",
+     "USB4_DP",
+     "USB_DN",
+     "USB_DP"
+    ],
+    "color": {
+     "r": 40,
+     "g": 110,
+     "b": 220,
+     "alpha": 255
+    }
+   },
+   {
+    "name": "XL_CLOCK",
+    "nets": [
+     "OSC_IN",
+     "OSC_OUT"
+    ],
+    "color": {
+     "r": 150,
+     "g": 70,
+     "b": 200,
+     "alpha": 255
+    }
+   },
+   {
+    "name": "XL_SIGNAL",
+    "nets": [
+     "CC1",
+     "CC2",
+     "PWR_LED"
+    ],
+    "color": {
+     "r": 110,
+     "g": 110,
+     "b": 110,
+     "alpha": 255
+    }
+   }
+  ],
+  "netRules": {
+   "XL_POWER_10mil": {
+    "Track": "XL_W_10mil",
+    "Via": "XL_VIA_16_28",
+    "Spacing": "default",
+    "sub": {
+     "VBUS_IN": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_16_28",
+      "Spacing": "default"
+     },
+     "VDD18": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_16_28",
+      "Spacing": "default"
+     },
+     "VDD33": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_16_28",
+      "Spacing": "default"
+     }
+    }
+   },
+   "XL_POWER_12mil": {
+    "Track": "XL_W_12mil",
+    "Via": "XL_VIA_16_28",
+    "Spacing": "default",
+    "sub": {
+     "+5V": {
+      "Track": "XL_W_12mil",
+      "Via": "XL_VIA_16_28",
+      "Spacing": "default"
+     }
+    }
+   },
+   "XL_GROUND": {
+    "Track": "XL_W_10mil",
+    "Via": "XL_VIA_12_24",
+    "Spacing": "default",
+    "sub": {
+     "GND": {
+      "Track": "XL_W_10mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     }
+    }
+   },
+   "XL_DIFF": {
+    "Track": "XL_W_5.8mil",
+    "Via": "XL_VIA_12_24",
+    "Spacing": "XL_SP_6mil",
+    "sub": {
+     "USB1_DN": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB1_DP": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB2_DN": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB2_DP": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB3_DN": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB3_DP": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB4_DN": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB4_DP": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB_DN": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     },
+     "USB_DP": {
+      "Track": "XL_W_5.8mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_6mil"
+     }
+    }
+   },
+   "XL_CLOCK": {
+    "Track": "XL_W_6mil",
+    "Via": "XL_VIA_12_24",
+    "Spacing": "XL_SP_12mil",
+    "sub": {
+     "OSC_IN": {
+      "Track": "XL_W_6mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_12mil"
+     },
+     "OSC_OUT": {
+      "Track": "XL_W_6mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "XL_SP_12mil"
+     }
+    }
+   },
+   "XL_SIGNAL": {
+    "Track": "XL_W_6mil",
+    "Via": "XL_VIA_12_24",
+    "Spacing": "default",
+    "sub": {
+     "CC1": {
+      "Track": "XL_W_6mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     },
+     "CC2": {
+      "Track": "XL_W_6mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     },
+     "PWR_LED": {
+      "Track": "XL_W_6mil",
+      "Via": "XL_VIA_12_24",
+      "Spacing": "default"
+     }
+    }
+   }
+  },
+  "diffPairs": [
+   {
+    "name": "USB",
+    "positiveNet": "USB_DP",
+    "negativeNet": "USB_DN"
+   },
+   {
+    "name": "USB1",
+    "positiveNet": "USB1_DP",
+    "negativeNet": "USB1_DN"
+   },
+   {
+    "name": "USB2",
+    "positiveNet": "USB2_DP",
+    "negativeNet": "USB2_DN"
+   },
+   {
+    "name": "USB3",
+    "positiveNet": "USB3_DP",
+    "negativeNet": "USB3_DN"
+   },
+   {
+    "name": "USB4",
+    "positiveNet": "USB4_DP",
+    "negativeNet": "USB4_DN"
+   }
+  ]
+ },
+ "verification": {
+  "ok": true,
+  "checks": [
+   {
+    "item": "Track 规则 XL_W_5.8mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Track 规则 XL_W_6mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Track 规则 XL_W_10mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Track 规则 XL_W_12mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Via Size 规则 XL_VIA_12_24",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Via Size 规则 XL_VIA_16_28",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Safe Spacing 规则 XL_SP_6mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "Safe Spacing 规则 XL_SP_12mil",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "差分规则 differentialPair",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER_10mil 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER_10mil 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER_10mil sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER_12mil 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER_12mil 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_POWER_12mil sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_GROUND 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_GROUND 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_GROUND sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_DIFF 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_DIFF 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_DIFF sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_CLOCK 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_CLOCK 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_CLOCK sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_SIGNAL 存在/成员/颜色",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_SIGNAL 规则字段",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "网络类 XL_SIGNAL sub 条目",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "差分对 USB",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "差分对 USB1",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "差分对 USB2",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "差分对 USB3",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "item": "差分对 USB4",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ },
+ "drc": {
+  "checked": true,
+  "ratlines": 0,
+  "violations": 5,
+  "names": [
+   "differentialPair",
+   "differentialPair",
+   "differentialPair",
+   "differentialPair",
+   "differentialPair"
+  ]
+ }
+}

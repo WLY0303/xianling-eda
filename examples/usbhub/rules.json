@@ -1,0 +1,667 @@
+{
+ "schemaVersion": "rules/0.1",
+ "process": {
+  "name": "jlc-4l-3313",
+  "layers": 4,
+  "copper_oz": 1.0,
+  "min_width_mil": 3.5,
+  "min_spacing_mil": 3.5,
+  "min_drill_mil": 12.0
+ },
+ "stackup": {
+  "name": "jlc-4l-3313",
+  "layers": 4,
+  "thickness_mm": 1.6,
+  "copper_oz": 1.0,
+  "source": "jlc-impedance + jlc-tools",
+  "verified": true
+ },
+ "rules": [
+  {
+   "net": "+5V",
+   "class": "power",
+   "class_reason": "NC-PWR-01：工程命名惯例：3V3 / 5V / +5V0 / 12V 等电压命名",
+   "class_confidence": "high",
+   "width_mil": 12.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-01：工程命名惯例：3V3 / 5V / +5V0 / 12V 等电压命名；电源网络（显式 --currents）：I=1.0A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 11.8mil，取 max(工艺下限 3.5mil, 计算值) = 12mil",
+   "current_a": 1.0
+  },
+  {
+   "net": "CC1",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "CC2",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "GND",
+   "class": "ground",
+   "class_reason": "NC-GND-01：工程命名惯例：GND/AGND/DGND/PGND/VSS/EARTH 等接地网络名",
+   "class_confidence": "high",
+   "width_mil": 10.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    2,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 ground：NC-GND-01：工程命名惯例：GND/AGND/DGND/PGND/VSS/EARTH 等接地网络名；地网络优先铺铜；width_mil 仅作走线时下限，间距取工艺最小间距"
+  },
+  {
+   "net": "OSC_IN",
+   "class": "clock",
+   "class_reason": "NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名",
+   "class_confidence": "high",
+   "width_mil": 6.0,
+   "spacing_mil": 12.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "SI-3W",
+    "PROC-VIA"
+   ],
+   "reason": "分类 clock：NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名；时钟网络：默认线宽 6mil，3W 原则取边距 max(3.5mil, 2×6mil) = 12mil"
+  },
+  {
+   "net": "OSC_OUT",
+   "class": "clock",
+   "class_reason": "NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名",
+   "class_confidence": "high",
+   "width_mil": 6.0,
+   "spacing_mil": 12.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "SI-3W",
+    "PROC-VIA"
+   ],
+   "reason": "分类 clock：NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名；时钟网络：默认线宽 6mil，3W 原则取边距 max(3.5mil, 2×6mil) = 12mil"
+  },
+  {
+   "net": "PWR_LED",
+   "class": "signal",
+   "class_reason": "未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）",
+   "class_confidence": "low",
+   "width_mil": 6.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 signal：未命中任何命名/引脚规则：具名网络归为普通 signal，EDA 自动编号的 $ 网络归为 other（未命中任何命名/引脚规则）；信号网络：默认线宽 6mil，间距取工艺最小间距 3.5mil"
+  },
+  {
+   "net": "USB1_DN",
+   "class": "diff",
+   "class_reason": "成对命名 USB1_DP/USB1_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB1_DP/USB1_DN（NC-DIFF-01）；差分对 USB1（USB1_DN / USB1_DP）：--targets 指定差分对 USB1=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB1",
+    "role": "n",
+    "peer": "USB1_DP",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB1_DP",
+   "class": "diff",
+   "class_reason": "成对命名 USB1_DP/USB1_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB1_DP/USB1_DN（NC-DIFF-01）；差分对 USB1（USB1_DP / USB1_DN）：--targets 指定差分对 USB1=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB1",
+    "role": "p",
+    "peer": "USB1_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB2_DN",
+   "class": "diff",
+   "class_reason": "成对命名 USB2_DP/USB2_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB2_DP/USB2_DN（NC-DIFF-01）；差分对 USB2（USB2_DN / USB2_DP）：--targets 指定差分对 USB2=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB2",
+    "role": "n",
+    "peer": "USB2_DP",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB2_DP",
+   "class": "diff",
+   "class_reason": "成对命名 USB2_DP/USB2_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB2_DP/USB2_DN（NC-DIFF-01）；差分对 USB2（USB2_DP / USB2_DN）：--targets 指定差分对 USB2=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB2",
+    "role": "p",
+    "peer": "USB2_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB3_DN",
+   "class": "diff",
+   "class_reason": "成对命名 USB3_DP/USB3_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB3_DP/USB3_DN（NC-DIFF-01）；差分对 USB3（USB3_DN / USB3_DP）：--targets 指定差分对 USB3=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB3",
+    "role": "n",
+    "peer": "USB3_DP",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB3_DP",
+   "class": "diff",
+   "class_reason": "成对命名 USB3_DP/USB3_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB3_DP/USB3_DN（NC-DIFF-01）；差分对 USB3（USB3_DP / USB3_DN）：--targets 指定差分对 USB3=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB3",
+    "role": "p",
+    "peer": "USB3_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB4_DN",
+   "class": "diff",
+   "class_reason": "成对命名 USB4_DP/USB4_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB4_DP/USB4_DN（NC-DIFF-01）；差分对 USB4（USB4_DN / USB4_DP）：--targets 指定差分对 USB4=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB4",
+    "role": "n",
+    "peer": "USB4_DP",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB4_DP",
+   "class": "diff",
+   "class_reason": "成对命名 USB4_DP/USB4_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB4_DP/USB4_DN（NC-DIFF-01）；差分对 USB4（USB4_DP / USB4_DN）：--targets 指定差分对 USB4=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB4",
+    "role": "p",
+    "peer": "USB4_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB_DN",
+   "class": "diff",
+   "class_reason": "成对命名 USB_DP/USB_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB_DP/USB_DN（NC-DIFF-01）；差分对 USB（USB_DN / USB_DP）：--targets 指定差分对 USB=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB",
+    "role": "n",
+    "peer": "USB_DP",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "USB_DP",
+   "class": "diff",
+   "class_reason": "成对命名 USB_DP/USB_DN（NC-DIFF-01）",
+   "class_confidence": "high",
+   "width_mil": 5.8,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "分类 diff：成对命名 USB_DP/USB_DN（NC-DIFF-01）；差分对 USB（USB_DP / USB_DN）：--targets 指定差分对 USB=90.0Ω；按 jlc-4l-3313 外层微带（H=0.0994mm, Er=4.1）解得 W=5.8mil / S=6.0mil，回算 89.6Ω；IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核",
+   "differential": {
+    "pair": "USB",
+    "role": "p",
+    "peer": "USB_DN",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "layer": 1
+   },
+   "impedance": {
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "method": "microstrip",
+    "note": "IPC-2141 微带近似公式初值，投板前用板厂阻抗计算器/场求解器复核"
+   }
+  },
+  {
+   "net": "VBUS_IN",
+   "class": "power",
+   "class_reason": "NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名",
+   "class_confidence": "high",
+   "width_mil": 10.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "CLASS-PWR-MIN",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名；电源网络（未指定电流，按默认值估算）：I=0.5A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 4.5mil，取 max(默认电源线宽 10.0mil, 计算值) = 10mil",
+   "current_a": 0.5
+  },
+  {
+   "net": "VDD18",
+   "class": "power",
+   "class_reason": "NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名",
+   "class_confidence": "high",
+   "width_mil": 10.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "CLASS-PWR-MIN",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名；电源网络（未指定电流，按默认值估算）：I=0.5A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 4.5mil，取 max(默认电源线宽 10.0mil, 计算值) = 10mil",
+   "current_a": 0.5
+  },
+  {
+   "net": "VDD33",
+   "class": "power",
+   "class_reason": "NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名",
+   "class_confidence": "high",
+   "width_mil": 10.0,
+   "spacing_mil": 3.5,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "layer_pref": [
+    1,
+    2,
+    15,
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "CLASS-PWR-MIN",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "分类 power：NC-PWR-02：工程命名惯例：VCC/VDD/VBAT/VBUS/VIN/VOUT 等电源命名；电源网络（未指定电流，按默认值估算）：I=0.5A，外层 IPC-2221(ΔT=10°C, 1oz) 算得 4.5mil，取 max(默认电源线宽 10.0mil, 计算值) = 10mil",
+   "current_a": 0.5
+  }
+ ]
+}

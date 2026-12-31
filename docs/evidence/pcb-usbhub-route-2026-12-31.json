@@ -1,0 +1,275 @@
+{
+ "tool": "xianling W2 acceptance test (rule -> hand/rules-driven routing harness -> EDA write-back -> DRC)",
+ "date": "2026-12-31",
+ "project": "D:/电气应用软件/PCB/线灵555练习板/线灵USB拓展坞/线灵USB拓展坞.eprj3",
+ "board": {
+  "layers": 4,
+  "width_mil": 2450,
+  "height_mil": 1170,
+  "process": "jlc-4l-3313 (3313 prepreg, 1oz outer)",
+  "stackup_role": {
+   "TOP(1)": "signal routing",
+   "IN1(15)": "GND solid plane (IN1_GND)",
+   "IN2(16)": "+5V solid plane (IN2_5V0)",
+   "BOT(2)": "GND pour (BOT_GND) + short diff/CC segments"
+  }
+ },
+ "rules": {
+  "file": "examples/usbhub/rules.json",
+  "nets": 20,
+  "classes": {
+   "power": [
+    "+5V",
+    "VBUS_IN",
+    "VDD18",
+    "VDD33"
+   ],
+   "signal": [
+    "CC1",
+    "CC2",
+    "PWR_LED"
+   ],
+   "ground": [
+    "GND"
+   ],
+   "clock": [
+    "OSC_IN",
+    "OSC_OUT"
+   ],
+   "diff": [
+    "USB1_DN",
+    "USB1_DP",
+    "USB2_DN",
+    "USB2_DP",
+    "USB3_DN",
+    "USB3_DP",
+    "USB4_DN",
+    "USB4_DP",
+    "USB_DN",
+    "USB_DP"
+   ]
+  },
+  "diff_pairs": 5,
+  "diff_target_ohm": 90,
+  "diff_achieved_ohm": 89.6,
+  "diff_width_mil": 5.8,
+  "diff_gap_mil": 6.0
+ },
+ "router": {
+  "harness": "examples/usbhub/tools/route_hub.js (independent A* grid router used only to prove the W2 rules are implementable; not EDA auto-routing)",
+  "grid_mil": 2.5,
+  "params": {
+   "A_PAIR": 0.26,
+   "TURN": 2.2,
+   "clr_floor_mil": 6.0
+  },
+  "source_clearance_policy": "max(W2 spacing, 6.0mil EDA Safe Spacing); slot-pad keepout +20mil; VBUS_IN banned from USB-C right-back region and from x>=2142 in USB-C escape corridor"
+ },
+ "route_result": {
+  "nets": 20,
+  "fanouts_gnd_5v": 43,
+  "failures": [],
+  "segments": 285,
+  "vias": 59,
+  "track_widths_mil": [
+   [
+    "+5V",
+    12
+   ],
+   [
+    "CC1",
+    6
+   ],
+   [
+    "CC2",
+    6
+   ],
+   [
+    "GND",
+    10
+   ],
+   [
+    "OSC_IN",
+    6
+   ],
+   [
+    "OSC_OUT",
+    6
+   ],
+   [
+    "PWR_LED",
+    6
+   ],
+   [
+    "USB1_DN",
+    5.8
+   ],
+   [
+    "USB1_DP",
+    5.8
+   ],
+   [
+    "USB2_DN",
+    5.8
+   ],
+   [
+    "USB2_DP",
+    5.8
+   ],
+   [
+    "USB3_DN",
+    5.8
+   ],
+   [
+    "USB3_DP",
+    5.8
+   ],
+   [
+    "USB4_DN",
+    5.8
+   ],
+   [
+    "USB4_DP",
+    5.8
+   ],
+   [
+    "USB_DN",
+    5.8
+   ],
+   [
+    "USB_DP",
+    5.8
+   ],
+   [
+    "VBUS_IN",
+    10
+   ],
+   [
+    "VDD18",
+    10
+   ],
+   [
+    "VDD33",
+    10
+   ]
+  ],
+  "via_sizes_mil": [
+   [
+    "+5V",
+    16,
+    28
+   ],
+   [
+    "CC1",
+    12,
+    24
+   ],
+   [
+    "CC2",
+    12,
+    24
+   ],
+   [
+    "GND",
+    12,
+    24
+   ],
+   [
+    "USB1_DN",
+    12,
+    24
+   ],
+   [
+    "USB3_DN",
+    12,
+    24
+   ],
+   [
+    "USB_DN",
+    12,
+    24
+   ],
+   [
+    "USB_DP",
+    12,
+    24
+   ]
+  ]
+ },
+ "independent_check": {
+  "violations": 0,
+  "connectivity_issues": 0,
+  "diff_pairs": [
+   {
+    "pair": "USB",
+    "p_net": "USB_DP",
+    "n_net": "USB_DN",
+    "len_p_mil": 1245.0,
+    "len_n_mil": 1237.5,
+    "delta_mil": 7.5
+   },
+   {
+    "pair": "USB1",
+    "p_net": "USB1_DP",
+    "n_net": "USB1_DN",
+    "len_p_mil": 1235.0,
+    "len_n_mil": 1235.0,
+    "delta_mil": 0.0
+   },
+   {
+    "pair": "USB2",
+    "p_net": "USB2_DP",
+    "n_net": "USB2_DN",
+    "len_p_mil": 692.5,
+    "len_n_mil": 690.0,
+    "delta_mil": 2.5
+   },
+   {
+    "pair": "USB3",
+    "p_net": "USB3_DP",
+    "n_net": "USB3_DN",
+    "len_p_mil": 927.5,
+    "len_n_mil": 927.5,
+    "delta_mil": 0.0
+   },
+   {
+    "pair": "USB4",
+    "p_net": "USB4_DP",
+    "n_net": "USB4_DN",
+    "len_p_mil": 1247.5,
+    "len_n_mil": 1255.0,
+    "delta_mil": 7.5
+   }
+  ],
+  "note": "hugged metric includes serpentine length-tuning detours; min P/N copper gap 6.7mil >= W2 6.0mil"
+ },
+ "eda_verification": {
+  "api": "lceda-pro 4.1.148 invoke (headless)",
+  "lines": 287,
+  "vias": 59,
+  "pours": 3,
+  "pour_names": [
+   "IN1_GND(15)",
+   "IN2_5V0(16)",
+   "BOT_GND(2)"
+  ],
+  "ratlines_total": 0,
+  "drc_strict_pass": true,
+  "drc_violations": 0,
+  "verified_after_save_and_reopen": true,
+  "notes": [
+   "EDA split 2 segments -> 285 created lines become 287 primitives",
+   "W2 --write-back applied before final DRC: 6 net classes, 5 diff pairs, Track 4 / Via 2 / Spacing 2 rules; readback 32/32",
+   "Differential Pair length tolerance <=10mil: P/N deltas 0-7.5mil",
+   "3D screenshot unavailable in headless environment (RayTracer export timed out); 2D render captured"
+  ]
+ },
+ "writeback_report": "docs/evidence/writeback-usbhub-2026-12-31.json",
+ "writeback_readback_checks": 32,
+ "writeback_readback_passed": 32,
+ "files": {
+  "render_2d": "docs/evidence/pcb-usbhub-2d-2026-12-31.png",
+  "preview": "docs/evidence/pcb-usbhub-preview-2026-12-31.png",
+  "route_out": "examples/usbhub/route_out.json"
+ }
+}
