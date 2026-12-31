@@ -1,0 +1,131 @@
+{
+ "schemaVersion": "annotate-spec/0.1",
+ "project": "线灵USB拓展坞（SL2.1A + Type-C 上行 + 4×USB-A 下行 + 5×USBLC6 ESD）",
+ "schematic": {
+  "pageUuid": "78f247bc694d68cd",
+  "note": "坐标单位 10mil（A4 横向）；文本 (x,y) 为左上锚点，矩形 (x,y,w,h) 中 y 为上边、向下延伸"
+ },
+ "panel": {
+  "x": 40,
+  "y": 350,
+  "w": 412,
+  "h": 292,
+  "color": "#BFBFBF",
+  "fontSize": 8.2,
+  "lineHeight": 9.8,
+  "textX": 52,
+  "textY": 345
+ },
+ "diff_header": "jlc-4l-3313 外层微带（H=0.0994mm、Er=4.1；IPC-2141 初值）",
+ "blocks": [
+  {
+   "id": "B1",
+   "name": "USB-C 上行输入 + CC 配置",
+   "refs": ["USB1", "R1", "R2"],
+   "summary": "① USB-C 上行输入 + CC 配置：USB1、R1/R2（5.1kΩ 独立下拉）",
+   "label": {
+    "x": 45,
+    "y": 600,
+    "text": "① USB-C 输入 + CC 配置",
+    "color": "#C00000",
+    "fontSize": 9,
+    "bold": true,
+    "sublines": [
+     {"y": 586, "text": "R1/R2 = 5.1kΩ 独立下拉", "color": "#595959", "fontSize": 8}
+    ]
+   }
+  },
+  {
+   "id": "B2",
+   "name": "VBUS 保护与滤波",
+   "refs": ["F1", "C1", "C2"],
+   "summary": "② VBUS 保护与滤波：F1（1A 自恢复保险丝）、C1 10µF、C2 100nF",
+   "label": {"x": 170, "y": 790, "text": "② VBUS 保护与滤波（F1 1A）", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B3",
+   "name": "上行 ESD 保护",
+   "refs": ["U2"],
+   "summary": "③ 上行 ESD 保护：U2（USBLC6-2SC6）",
+   "label": {"x": 356, "y": 690, "text": "③ 上行 ESD 保护（U2）", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B4",
+   "name": "主控 USB2.0 Hub",
+   "refs": ["U1"],
+   "summary": "④ 主控 USB2.0 Hub：U1（SL2.1A）",
+   "label": {"x": 548, "y": 592, "text": "④ 主控 SL2.1A（USB2.0 Hub）", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B5",
+   "name": "时钟",
+   "refs": ["Y1"],
+   "summary": "⑤ 时钟：Y1 12MHz；⑥ 电源指示：R3 2kΩ + LED1",
+   "label": {"x": 352, "y": 592, "text": "⑤ 12MHz 晶振（Y1）", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B6",
+   "name": "电源指示",
+   "refs": ["R3", "LED1"],
+   "summary": "",
+   "label": {"x": 60, "y": 480, "text": "⑥ 电源指示（R3 + LED1）", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B7",
+   "name": "内核去耦",
+   "refs": ["C3", "C4"],
+   "summary": "⑦ 内核去耦：C3（VDD33 10µF）、C4（VDD18 10µF）",
+   "label": {"x": 60, "y": 400, "text": "⑦ 内核去耦（C3/C4 10µF）", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B8",
+   "name": "下行端口 1（USB2）：ESD + 去耦",
+   "refs": ["U3", "C5", "C6", "USB2"],
+   "summary": "⑧–⑪ 下行端口 1–4：U3–U6（USBLC6）+ C5–C12 去耦 + USB2–USB5（USB-A）",
+   "label": {"x": 755, "y": 790, "text": "⑧ 端口1：ESD + 去耦 + USB-A", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B9",
+   "name": "下行端口 2（USB3）：ESD + 去耦",
+   "refs": ["U4", "C7", "C8", "USB3"],
+   "summary": "",
+   "label": {"x": 755, "y": 652, "text": "⑨ 端口2：ESD + 去耦 + USB-A", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B10",
+   "name": "下行端口 3（USB4）：ESD + 去耦",
+   "refs": ["U5", "C9", "C10", "USB4"],
+   "summary": "",
+   "label": {"x": 755, "y": 512, "text": "⑩ 端口3：ESD + 去耦 + USB-A", "color": "#C00000", "fontSize": 9, "bold": true}
+  },
+  {
+   "id": "B11",
+   "name": "下行端口 4（USB5）：ESD + 去耦",
+   "refs": ["U6", "C11", "C12", "USB5"],
+   "summary": "",
+   "label": {"x": 755, "y": 372, "text": "⑪ 端口4：ESD + 去耦 + USB-A", "color": "#C00000", "fontSize": 9, "bold": true}
+  }
+ ],
+ "route_priority": [
+  {"id": "P0", "label": "扇出：GND / +5V 贴片焊盘就近打孔到内层平面", "nets": ["GND", "+5V"], "show_nets": false, "reason": "先给地和电源的 SMD 焊盘扇出（本板 43 个过孔），后续走线不用抢过孔位"},
+  {"id": "P0", "label": "电源入口：VBUS_IN（10mil，首布）", "nets": ["VBUS_IN"], "show_nets": false, "reason": "1A 输入、10mil；先布并按禁区绕开 USB1 槽区"},
+  {"id": "P0", "label": "Type-C 配置：CC1 → CC2（6mil，5.1kΩ 下拉）", "nets": ["CC1", "CC2"], "show_nets": false, "reason": "CC 决定 USB-C 能否被识别；与 VBUS_IN 抢 USB1 左侧通道，须紧随其后"},
+  {"id": "P1", "label": "时钟：OSC_IN → OSC_OUT（6mil，间距 12mil）；P1 状态指示：PWR_LED", "nets": ["OSC_IN", "OSC_OUT", "PWR_LED"], "show_nets": false, "reason": "12MHz 晶振走最短最直；OSC 对间距按 W2 规则放宽到 12mil"},
+  {"id": "P2", "label": "电源轨：VDD33 → VDD18（10mil）", "nets": ["VDD33", "VDD18"], "show_nets": false, "reason": "内核电源，去耦 C3/C4 紧贴 U1"},
+  {"id": "P2", "label": "差分对：USB4 → USB3 → USB2 → USB1 → USB（每对 P 先 N 后）", "nets": ["USB4_DP", "USB4_DN", "USB3_DP", "USB3_DN", "USB2_DP", "USB2_DN", "USB1_DP", "USB1_DN", "USB_DP", "USB_DN"], "show_nets": false, "reason": "5.8/6.0mil → 89.6Ω；DN 布完立刻对 P 端补蛇形等长（≤10mil）"},
+  {"id": "P5", "label": "铺铜：IN1 GND / IN2 +5V / BOT GND（整板平面）", "nets": ["GND", "+5V"], "show_nets": false, "reason": "内层整板平面提供回流，底层 GND 铺铜兼作底层回流"}
+ ],
+ "keepouts": [
+  {"rule_id": "KEEPOUT-VBUS-01", "kind": "rect", "rect": [2231, 520, 219, 350], "layer": 1, "action": "no_route", "reminder": "VBUS_IN 顶层禁入 x≥2231、y∈[520,870]（USB1 槽区）", "reason": "EDA Slot Region 比槽孔焊盘外形大约 14mil，VBUS_IN 右出线会压槽区"},
+  {"rule_id": "KEEPOUT-CORR-01", "kind": "rect", "rect": [2142, 662, 89, 158], "layer": 1, "action": "no_route", "reminder": "VBUS_IN 禁入 x≥2142、y∈[662,820]（USB1 左侧差分逃生走廊）", "reason": "VBUS_IN 纵穿会封死 USB-C 焊盘列所有差分/CC 焊盘的逃逸口"},
+  {"rule_id": "KEEPOUT-SLOT-01", "kind": "component", "refs": ["USB1"], "action": "no_route", "reminder": "USB1 槽孔焊盘外扩 20mil 避让（Slot Region 约大 14mil、需 11.8mil 间距）", "reason": "槽孔焊盘按普通焊盘算间距会被 EDA DRC 判压 Slot Region"},
+  {"rule_id": "KEEPOUT-XTAL-01", "kind": "component", "refs": ["Y1"], "action": "no_route", "reminder": "Y1 晶振下方禁走异网（时钟回路短、防耦合）", "reason": "晶振下方走异网会引入时钟噪声耦合"}
+ ],
+ "circuit_notes": [
+  "CC1/CC2 各接独立 5.1kΩ 到 GND（R1/R2，不可共用）；VBUS 经 F1 1A 自恢复保险丝后为 +5V",
+  "差分对同层走线、间距 ≥6.0mil、P/N 等长 ≤10mil（DN 布完对 P 端蛇形补长）",
+  "C3/C4 紧贴 U1 电源脚；GND/+5V 走 IN1/IN2 内层平面，SMD 焊盘就近打孔（本板 43 个扇出过孔）",
+  "USB-C 焊盘列间距仅 7.9mil：5.8mil 差分 / CC 线只能从焊盘端头或内排逃逸",
+  "叠层 TOP 信号 / IN1 GND / IN2 +5V / BOT GND 铺铜，板厚 1.6mm（jlc-4l-3313）"
+ ]
+}

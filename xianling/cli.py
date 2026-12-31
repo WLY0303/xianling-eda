@@ -2,6 +2,7 @@
 
 子命令按里程碑逐步落地：
     rule  —— 阶段 2 (W2) 规则生成（已实现：网络类识别 + 叠层/载流/差分阻抗 → rules.json）
+    annotate —— 原理图标注（已实现：功能分区名 + 差分阻抗/布线优先级/禁布区/电路提醒）
     plan  —— 阶段 3 (W3) 布线规划
     route —— 阶段 4 (W4) 辅助布线
     check —— 阶段 4 (W4) 规则校验
@@ -44,6 +45,19 @@ def _build_parser() -> argparse.ArgumentParser:
     r.add_argument("--cli", help="lceda-pro 可执行文件路径（默认自动探测）")
     r.add_argument("-o", "--out", default="rules.json", help="输出 rules.json 路径")
     r.set_defaults(phase="阶段 2 / W2")
+
+    # annotate
+    an = sub.add_parser(
+        "annotate",
+        help="原理图标注：功能分区名 + 差分阻抗 / 布线优先级 / 禁布区 / 电路特殊提醒（annotations.json + EDA 脚本）",
+    )
+    an.add_argument("rules", help="rules.json")
+    an.add_argument("--spec", required=True, help="标注规格 JSON（分区 / 标签位置 / 优先级 / 禁布区 / 电路提醒）")
+    an.add_argument("--netlist", help="可选网表 JSON：校验分区 refs 位号都存在")
+    an.add_argument("--emit-js", metavar="PATH", help="输出可在 lceda-pro invoke 运行的原理图标注脚本")
+    an.add_argument("--no-clear", action="store_true", help="生成的 EDA 脚本不清空原理图页已有文本/矩形")
+    an.add_argument("-o", "--out", default="annotations.json", help="输出 annotations.json 路径")
+    an.set_defaults(phase="阶段 2 / W2（附属：原理图标注）")
 
     # plan
     pl = sub.add_parser("plan", help="智能规划：rules.json + 板快照 → plan.json + playbook")
@@ -209,6 +223,39 @@ def _cmd_rule(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_annotate(args: argparse.Namespace) -> int:
+    from .annotate import AnnotateError, build_annotations, emit_eda_js
+
+    try:
+        rules = json.loads(Path(args.rules).read_text(encoding="utf-8"))
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+        netlist = json.loads(Path(args.netlist).read_text(encoding="utf-8")) if args.netlist else None
+        ann = build_annotations(rules, spec, netlist=netlist)
+    except (AnnotateError, FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        print(f"xianling annotate: 错误：{e}", file=sys.stderr)
+        return 1
+
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(ann, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    panel = ann["panel"]
+    print(f"annotations: {len(ann['blocks'])} blocks, {len(ann['diffImpedance'])} diff pairs, "
+          f"{len(ann['routePriority'])} priority phases, {len(ann['keepouts'])} keepouts, "
+          f"{len(ann['circuitNotes'])} circuit notes, panel {len(panel['lines'])} lines -> {out_path}")
+    for p in ann["diffImpedance"]:
+        print(f"  diff {p['pair']}: W {p['width_mil']}mil / S {p['gap_mil']}mil -> {p['achieved_ohm']}ohm "
+              f"(target {p['target_ohm']}ohm, {p.get('deviation_pct')}%)")
+
+    if args.emit_js:
+        js = emit_eda_js(ann, clear=not args.no_clear)
+        jp = Path(args.emit_js)
+        jp.parent.mkdir(parents=True, exist_ok=True)
+        jp.write_text(js, encoding="utf-8")
+        print(f"eda script: {jp}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -217,6 +264,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "rule":
         return _cmd_rule(args)
+    if args.command == "annotate":
+        return _cmd_annotate(args)
     print(f"xianling {args.command}: " + _STUB.format(phase=args.phase), file=sys.stderr)
     return 2
 

@@ -142,3 +142,17 @@
 - 今天做了什么：新建四层 USB2.0 拓展坞（1×USB-C + 4×USB-A）工程，用 W2 `xianling rule` 产出规则并 `--write-back` 写回（回读 32/32），再用自写参考布线器（非 EDA 自动布线）完成 285 段/59 过孔布线，EDA 原生 DRC 0 违规、飞线 0、差分等长 0~7.5mil，产物与证据已归档 `examples/usbhub/`、`docs/evidence/`。
 - 卡在哪：USB-C 焊盘列间距 7.9mil 放不下差分/CC 线宽+间距，靠禁区与槽区 +20mil 避让才逃逸；差分等长要自己补蛇形才过 EDA ≤10mil 容差；无头 3D 渲染超时只出 2D 图；无头会话占工程时写回报"PCB 文档未就绪"。
 - 明天做什么：开始 W3 `xianling plan`，把这次的布线顺序、层分配（TOP 信号 / IN1 GND / IN2 +5V / BOT GND）、禁区和扇出经验产品化为 `plan.json` + playbook。
+
+## 2026-12-31（补）原理图标注：分区名称 + 差分阻抗 / 布线优先级 / 禁布区 / 电路提醒
+
+**改了什么**：USB 拓展坞原理图原先只有器件与网络名，没有"这一坨是什么"，也没有把 W2 的结论带到原理图。这次补上并产品化：
+
+- 新模块 `xianling/annotate.py` + 子命令 `xianling annotate rules.json --spec annotate-spec.json [--netlist] -o annotations.json [--emit-js annotate_sch.js]`：
+  - 读 `rules.json` 的 `differential`（不重算、不造数）汇总差分阻抗，同参数对自动合并成一行；
+  - 布线优先级取 spec 的 `route_priority`（缺省按网络类给 P0–P5 默认顺序），校验引用的网络必须在 `rules.json` 里；
+  - 可选 `--netlist` 校验分区 `refs` 位号真实存在；
+  - 面板固定五段：功能分区 / 差分阻抗 / 布线优先级 / 禁布区提醒 / 电路特殊提醒；同输入两次运行逐字节一致。
+- USB 拓展坞标注落地（`examples/usbhub/annotate-spec.json`）：11 个功能分区（① USB-C 输入+CC 配置 / ② VBUS 保护滤波 / ③ 上行 ESD / ④ 主控 SL2.1A / ⑤ 12MHz 晶振 / ⑥ 电源指示 / ⑦ 内核去耦 / ⑧–⑪ 下行端口 1–4）、7 条优先级（P0 扇出→VBUS_IN→CC1/CC2、P1 时钟→PWR_LED、P2 电源轨→差分 USB4→USB3→USB2→USB1→USB、P5 铺铜）、4 条禁布区（VBUS 槽区、差分逃生走廊、槽孔外扩 20mil、晶振下方禁异网）、5 条电路特殊提醒（CC 独立 5.1kΩ、差分同层等长 ≤10mil、去耦紧贴/就近打孔、USB-C 焊盘列 7.9mil 只能端头逃逸、叠层）。
+- EDA 实写：`sch_PrimitiveRectangle.create` ×1 + `sch_PrimitiveText.create` ×41（12 标签 + 29 行面板），`sch_Document.save()` 后回读 41 文本 / 1 矩形，`P1.esch2` 落盘可见；原理图 DRC 0 项。截图 `docs/evidence/pcb-usbhub-sch-2026-12-31.png`，结构化结果 `examples/usbhub/annotations.json`。
+- 踩坑：SCH 坐标单位 10mil，文本 (x,y) 是**左上锚点**、向下排字；矩形 `topLeftY` 是**上边**、向下延伸 height。`sch_PrimitiveText/Rectangle` 只有画布 API，必须先 `openDocument` + `activateDocument` 激活原理图页；`lceda-pro open` 新开的 headless 会话里 `openDocument` 返回 tabId 但标签页不出现（Start Page 之外为空），换到已激活原理图页的可见会话即可（本次用 `65e2caf2`）。面板 29 行按 fontSize 8.2 / 行距 9.8 排，刚好落在 (40,350,412×292) 框内。
+- 单测 `tests/test_annotate.py` 16 项；全量 52 项通过。README / 能力分配 / examples/usbhub/README 已同步（验收表加 A13）。

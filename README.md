@@ -2,7 +2,7 @@
 
 > **嘉立创EDA 的「布线决策层」**：把网表 + 布局 + 电流/工艺约束，变成**可审查的布线规则表**、**可执行的布线计划**与**逐段落笔指令**，并自带回读校验、账本对账与失败回退。
 
-`#嘉立创EDA AI生态热身赛` · 参赛赛道：**工具生态赛道** · 状态：**阶段 2（W2）完成：`xianling rule` 已可用，并通过四层 USB 拓展坞实操验收**
+`#嘉立创EDA AI生态热身赛` · 参赛赛道：**工具生态赛道** · 状态：**阶段 2（W2）完成：`xianling rule` + `annotate` 已可用，并通过四层 USB 拓展坞实操验收**
 
 ---
 
@@ -17,7 +17,7 @@
 - 每一步落笔都有**回读与账本**，对不上账就停下来，不叠画、不硬跑；
 - 校验结果分四态（PASS / WARN / FAIL / UNKNOWN），**没查成的事不假装通过**。
 
-## 四条子命令
+## 四条子命令 + 原理图标注
 
 | 子命令 | 职责 | 输入 → 输出 |
 |---|---|---|
@@ -25,6 +25,7 @@
 | `xianling plan` | **智能规划（施工规划图）**：布线优先级（大电流功率 → 时钟 → 差分 → 模拟 → 普通 IO → 地）、层分配、通道估算、过孔预算、禁布区（晶振下方禁走、电感下方去铜、去耦紧贴电源脚）与避坑提示 | `rules.json` + 板快照 → `plan.json` + `playbook.json` |
 | `xianling route` | **辅助布线**：按计划逐段 `pcb.line.create` 落笔，按网络类取线宽、差分对成对走、绕开禁布区，每步回读并记账，失败回退重规划 | `plan.json` → 真实画布 + `journal.json` + 校验报告 |
 | `xianling check` | **规则校验**：对快照检查供电线太细、差分线宽/间距、禁布区违例、去耦距离、转角/3W/边距/悬空等，四态输出（PASS / WARN / FAIL / UNKNOWN） | 板快照 + `rules.json` → 校验报告 |
+| `xianling annotate` | **原理图标注（W2 附属）**：每次画完原理图后给每个功能块加**名称**（编号 + 名称 + 位号），并把 W2 算出的**差分阻抗**、**布线优先级**、**禁布区提醒**、**电路特殊提醒**写进原理图说明面板；`--emit-js` 生成可在 EDA 会话直接 `invoke` 的脚本（可重复执行，先清旧标注） | `rules.json` + 标注规格 → `annotations.json` + EDA 脚本 |
 
 ## MCP 服务（对话改板）
 
@@ -52,6 +53,7 @@
 | A10 | 叠层 / 线宽 / 阻抗计算 | 内置 2 层与 4 层 3313/7628 叠层表（带出处）；0.5/1/3A 线宽单调；USB 90Ω / 以太网 100Ω 输出线宽线距并与板厂计算器对照记录误差 | ☑ 已实现 | `rules/stackups.json`（3 档 verified）、`docs/规则依据.md` §2/§5/§5.1（板厂对照：3 组抽样，线宽偏差 +5.8%~+14.7%，系统性偏宽）、`rules/impedance_refs.json`、`scripts/compare_impedance.py`、`docs/evidence/a10-impedance-compare-2026-12-30.json`、`tests/test_rule.py::TestBoardHouseCompare` |
 | A11 | 施工规划图 | `xianling plan` 输出 `phases / keepouts / tips`（优先级、禁布区、避坑提示）；同输入两次运行逐字节一致 | ☐ 待实现 | |
 | A12 | MCP 服务（对话改板） | `xianling-mcp` 暴露 ≥7 个 tools；在 Claude Code / Cursor 中用一句自然语言完成“配规则 → 设 90Ω → 查供电细线”并留实测证据 | ☐ 待实现 | |
+| A13 | 原理图标注（W2 附属） | 每次画完原理图后：①每个功能块标名称；②面板含 W2 算的差分阻抗、布线优先级（先→后）、禁布区提醒、电路特殊提醒；同输入两次运行逐字节一致 | ☑ 已实现 | `xianling/annotate.py`、`tests/test_annotate.py`（16 项）；USB 拓展坞原理图 11 分区 / 12 标签 / 29 行面板，实写 41 文本 + 1 矩形并保存，证据 `docs/evidence/pcb-usbhub-sch-2026-12-31.png`、`examples/usbhub/annotations.json` |
 
 ## 不做什么（边界）
 
@@ -70,7 +72,7 @@
 
 ## 安装与运行
 
-当前进度：**阶段 2（W2）完成**——`xianling rule` 已实现（网络类识别 / 叠层载流 / 差分阻抗 / `--write-back` 写回工程）；`plan / route / check / mcp` 尚未实现（返回退出码 2）。
+当前进度：**阶段 2（W2）完成**——`xianling rule` 已实现（网络类识别 / 叠层载流 / 差分阻抗 / `--write-back` 写回工程），`xianling annotate` 已实现（原理图功能分区名 + 差分阻抗 / 布线优先级 / 禁布区 / 电路提醒标注）；`plan / route / check / mcp` 尚未实现（返回退出码 2）。
 
 ```bash
 # 1) 看 CLI 骨架（Python ≥3.11，无第三方依赖）
@@ -96,6 +98,10 @@ python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --current
   --write-back --project "<工程.eprj3>" --dry-run --report out/writeback-plan.json -o out/rules.json
 python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' \
   --write-back --project "<工程.eprj3>" --report out/writeback-report.json -o out/rules.json
+
+# 4a2) 原理图标注：功能分区名 + 差分阻抗 / 布线优先级 / 禁布区 / 电路特殊提醒
+python -m xianling annotate examples/usbhub/rules.json --spec examples/usbhub/annotate-spec.json \
+  --netlist examples/usbhub/netlist.json -o examples/usbhub/annotations.json --emit-js annotate_sch.js
 
 # 4c) A10 板厂阻抗计算器抽样对照（复现 docs/规则依据.md §5.1）
 python scripts/compare_impedance.py --report out/a10-compare.json
@@ -133,11 +139,11 @@ xianling-eda/
 │  └─ evidence/              # 实跑证据（smoke 报告等）
 ├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）
 ├─ schemas/                  # 数据契约：board / netlist / rules / plan / journal
-├─ tests/                    # 单测（W2：test_rule.py 规则生成 / test_writeback.py 写回计划与回读校验）
+├─ tests/                    # 单测（W2：test_rule.py 规则生成 / test_writeback.py 写回 / test_annotate.py 原理图标注）
 ├─ examples/                 # 真实板样本
 │  ├─ *.json                 # 蓝桥杯板：board / netlist / drc
 │  ├─ 555/                   # 官方 555 练习板（自建）：样本 + project/ 工程本体
-│  └─ usbhub/                # W2 验收：四层 USB2.0 拓展坞（网表/规则/布线产物/参考布线器）
+│  └─ usbhub/                # W2 验收：四层 USB2.0 拓展坞（网表/规则/布线产物/参考布线器/原理图标注）
 ├─ xianling/                 # 源码包：cli / rulegen / netclass / writeback（已实现）/ plan·route·check（后续）
 └─ scripts/
    ├─ smoke_minlink.py       # 最小链路冒烟（open→读→写→回读→save→删）
