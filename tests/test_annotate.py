@@ -111,6 +111,40 @@ class TestBuildAnnotations(unittest.TestCase):
         with self.assertRaises(AnnotateError):
             build_annotations(RULES, spec)
 
+    def test_frames_one_per_block(self):
+        frames = self.ann["frames"]
+        self.assertEqual(len(frames), 11)
+        self.assertEqual([f["block"] for f in frames], [b["id"] for b in self.ann["blocks"]])
+        f0 = frames[0]
+        self.assertEqual((f0["x1"], f0["y1"], f0["x2"], f0["y2"]), (18, 500, 214, 790))
+        self.assertEqual(f0["color"], "#5B9BD5")
+        # 每个方框里都要有对应标题（标签锚点落在框内）
+        for f in frames:
+            lbs = [lb for lb in self.ann["labels"] if lb["block"] == f["block"]]
+            self.assertTrue(lbs, f["block"])
+            for lb in lbs:
+                self.assertTrue(f["x1"] <= lb["x"] <= f["x2"] and f["y1"] <= lb["y"] <= f["y2"])
+        # 方框两两不重叠（整齐的前提）
+        for i in range(len(frames)):
+            for j in range(i + 1, len(frames)):
+                a, b = frames[i], frames[j]
+                overlap = a["x1"] < b["x2"] and b["x1"] < a["x2"] and a["y1"] < b["y2"] and b["y1"] < a["y2"]
+                self.assertFalse(overlap, f"{a['block']} 与 {b['block']} 方框重叠")
+
+    def test_bad_frame_raises(self):
+        spec = json.loads(json.dumps(SPEC))
+        spec["blocks"][0]["frame"] = {"x1": 100, "y1": 100, "x2": 50, "y2": 200}
+        with self.assertRaises(AnnotateError):
+            build_annotations(RULES, spec)
+        spec = json.loads(json.dumps(SPEC))
+        spec["blocks"][0]["label"]["x"] = 999
+        with self.assertRaises(AnnotateError):
+            build_annotations(RULES, spec)
+        spec = json.loads(json.dumps(SPEC))
+        spec["blocks"][0]["frame"].pop("y2")
+        with self.assertRaises(AnnotateError):
+            build_annotations(RULES, spec)
+
 
 class TestEmitJs(unittest.TestCase):
     def setUp(self):
@@ -129,6 +163,14 @@ class TestEmitJs(unittest.TestCase):
         self.assertIn("sch_PrimitiveText.delete", self.js)
         self.assertIn("sch_PrimitiveRectangle.delete", self.js)
         self.assertLess(self.js.index("sch_PrimitiveText.delete"), self.js.index("sch_PrimitiveText.create"))
+
+    def test_js_draws_frames(self):
+        self.assertIn("for (const f of A.frames)", self.js)
+        for f in self.ann["frames"]:
+            self.assertIn(f'"x1": {f["x1"]}', self.js)
+            self.assertIn(f'"y2": {f["y2"]}', self.js)
+        # 方框先于标题文字创建
+        self.assertLess(self.js.index("A.frames"), self.js.index("for (const b of A.labels)"))
 
     def test_no_clear_flag(self):
         js = emit_eda_js(self.ann, clear=False)

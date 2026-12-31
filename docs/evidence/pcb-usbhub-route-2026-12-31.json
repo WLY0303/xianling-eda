@@ -277,6 +277,7 @@
   "schema": "annotations/0.1",
   "blocks": 11,
   "block_labels": 12,
+  "frames": 11,
   "panel_lines": 29,
   "panel_sections": [
    "功能分区",
@@ -295,11 +296,12 @@
   ],
   "circuit_notes": 5,
   "eda_write": {
-   "api": "sch_PrimitiveRectangle.create x1 + sch_PrimitiveText.create x41",
+   "api": "sch_PrimitiveRectangle.create x12 (11 分区方框 + 1 面板框) + sch_PrimitiveText.create x41",
    "saved": true,
    "texts_after_save": 41,
-   "rects_after_save": 1,
-   "sch_drc_items": 0
+   "rects_after_save": 12,
+   "sch_drc_items": 0,
+   "layout": "29 个器件按 11 个方框重排，逐引脚重建 118 条短线；Protel2 网表与重排前逐字节一致"
   },
   "files": {
    "annotations": "examples/usbhub/annotations.json",

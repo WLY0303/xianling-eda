@@ -22,13 +22,14 @@ ANNOTATIONS_SCHEMA = "annotations/0.1"
 SPEC_SCHEMA = "annotate-spec/0.1"
 RULES_DIR = Path(__file__).resolve().parent.parent / "rules"
 
-# 说明面板配色：标题红、正文深灰、禁布区棕、特殊提醒蓝
+# 说明面板配色：标题红、正文深灰、禁布区棕、特殊提醒蓝；分区方框浅蓝
 COLORS = {
     "head": "#C00000",
     "body": "#262626",
     "keepout": "#7F3F00",
     "note": "#0B5394",
     "label": "#C00000",
+    "frame": "#5B9BD5",
 }
 
 
@@ -214,6 +215,16 @@ def build_annotations(rules: dict, spec: dict, netlist: dict | None = None) -> d
         for key in ("x", "y", "text"):
             if key not in b["label"]:
                 raise AnnotateError(f"block {b['id']} 的 label 缺少 {key}")
+        fr = b.get("frame")
+        if fr is not None:
+            for key in ("x1", "y1", "x2", "y2"):
+                if key not in fr:
+                    raise AnnotateError(f"block {b['id']} 的 frame 缺少 {key}")
+            if fr["x2"] <= fr["x1"] or fr["y2"] <= fr["y1"]:
+                raise AnnotateError(f"block {b['id']} 的 frame 需要 x2>x1 且 y2>y1（y1 下边、y2 上边）：{fr}")
+            lb = b["label"]
+            if not (fr["x1"] <= lb["x"] <= fr["x2"] and fr["y1"] <= lb["y"] <= fr["y2"]):
+                raise AnnotateError(f"block {b['id']} 的标题 {lb['text']!r} 不在方框 {fr} 内")
 
     if netlist is not None:
         known_refs = set()
@@ -246,7 +257,20 @@ def build_annotations(rules: dict, spec: dict, netlist: dict | None = None) -> d
     }
 
     labels = []
+    frames = []
     for b in blocks:
+        fr = b.get("frame")
+        if fr is not None:
+            frames.append(
+                {
+                    "block": b["id"],
+                    "x1": fr["x1"],
+                    "y1": fr["y1"],
+                    "x2": fr["x2"],
+                    "y2": fr["y2"],
+                    "color": fr.get("color", COLORS["frame"]),
+                }
+            )
         lb = b["label"]
         labels.append(
             {
@@ -285,6 +309,7 @@ def build_annotations(rules: dict, spec: dict, netlist: dict | None = None) -> d
         "routePriority": phases,
         "keepouts": list(spec.get("keepouts") or []),
         "circuitNotes": list(spec.get("circuit_notes") or []),
+        "frames": frames,
         "labels": labels,
         "panel": panel,
     }
@@ -309,6 +334,7 @@ def emit_eda_js(ann: dict, clear: bool = True) -> str:
             "lineHeight": panel["lineHeight"],
         },
         "labels": ann["labels"],
+        "frames": ann.get("frames", []),
         "lines": lines,
         "clear": bool(clear),
     }
@@ -331,6 +357,13 @@ try {{
   await eda.sch_PrimitiveRectangle.create(A.panel.x, A.panel.y, A.panel.w, A.panel.h, 4, 0, A.panel.color, 'none', 1, 0, null);
   out.rects++;
 }} catch (e) {{ out.errs.push('panel: ' + String(e)); }}
+// 每个功能分区一个方框：RECT 的 y 是上边（y2），向下延伸 h=y2-y1
+for (const f of A.frames) {{
+  try {{
+    await eda.sch_PrimitiveRectangle.create(f.x1, f.y2, f.x2 - f.x1, f.y2 - f.y1, 4, 0, f.color, 'none', 1, 0, null);
+    out.rects++;
+  }} catch (e) {{ out.errs.push('frame ' + f.block + ': ' + String(e)); }}
+}}
 for (const b of A.labels) {{
   try {{
     await eda.sch_PrimitiveText.create(b.x, b.y, b.text, 0, b.color, null, b.fontSize, b.bold, false, false, 1);

@@ -203,6 +203,10 @@ save 后 `pcb.epcb2` 由 3187268 → 3187533 字节，文件里出现该 `LINE` 
   - **坑**：同一器件同侧多个引脚的竖直段若共线（同一个 x）会重叠合并 → 全部网络短路；按引脚顺序错开 40（10mil 单位）即可。
   - 交叉（X 型、非端点）不连通；T 型（端点落在另一段中间）连通。
 - **网表校验**：`sch_Netlist.getNetlist('Protel2')` 返回 Protel2 文本（器件段 `[...]` + 网络段 `( net pin… )`）。
+- **原理图标注方框（`xianling annotate` 的 `frames`）**：`sch_PrimitiveRectangle.create(x, yTop, w, h, radius, 0, color, 'none', 1, 0, null)`，**yTop 是上边、矩形向下延伸 h**（与坐标轴方向相反，写坐标时按 `y2` 上边、`y1` 下边传）；`sch_PrimitiveText.create(x, y, content, rot, color, null, fontSize, bold, false, false, 1)` 是**左上锚点**、文字向右向下排。清旧标注时删页上全部 TEXT/RECT 再重建，因此方框和面板框都走同一段脚本，重复执行幂等。
+- **重排原理图器件（不破连通）**：先删全部 WIRE → `sch_PrimitiveComponent.modify(id, {x, y})` 挪器件 → 保存 → 按 `getAllPinsByPrimitiveId` 读到的引脚坐标逐引脚重建水平短线（网名由导线上的 NET 属性自动带出）→ 保存。校验 = 重排前后 `getNetlist('Protel2')` 逐字节一致 + `sch_Drc.check(true,true,false)` 0 项。
+- **网络名标签（NET）是 WIRE 的 ATTR 子对象**，不在 `sch_PrimitiveAttribute.getAll()` 里；锚点 = 短线中点、**左对齐向右延伸**，所以左侧引脚的网络名会压住脚号/脚名——左侧短线长度要按网络名长度加长（本板 7 字符以上 60、6 字符 50、5 字符 40，USB1 的 `VBUS IN` 用 85）；位号文字底部锚点向上、型号/值顶部锚点向下。
+- **原理图 API 的会话要求**：`sch_PrimitiveComponent/Rectangle/Text` 只在「可见且已激活原理图页」的会话可用；`lceda-pro open --no-headless` 新建的 CLI 会话里 `activateDocument` 返回 false、`getAll` 报 `DOCUMENT_NOT_ACTIVE`，直接复用用户已打开该工程的会话（本轮 `72a27366`）即可，用完不要关用户会话、自建会话记得 `session close --destroy true`。
 - **同步到 PCB**：打开并激活 PCB 文档后 `pcb_Document.importChanges()`（无参默认同 Board 的原理图）；返回 `true` 后 `pcb_PrimitiveComponent.getAll()` 可见器件与焊盘 net。
 - **PCB 器件/焊盘**：`getState_Pads()` 只有 `{padNumber, net, primitiveId}`；**焊盘坐标**用 `pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id)`（`{padNumber, net, x, y, layer, pad, hole…}`）。
 - **板框**：`pcb_PrimitivePolyline.create('', 11, pcb_MathPolygon.createPolygon(['R', x, y, w, h, 0, 0]), 10, false)`，layer 11 = 板框层；单位 mil。

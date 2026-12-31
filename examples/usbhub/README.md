@@ -7,7 +7,7 @@
 3. 用独立的规则驱动布线器（`tools/route_hub.js`，自写网格 A*，**未使用 EDA 自动布线**）按规则线宽/间距/过孔布线并做差分等长；
 4. 独立校验器（`tools/check_route.py`）核对间距/连通/差分耦合，再把结果写入 EDA；
 5. 原生 DRC + 飞线 + 重开工程复检：**DRC 0 违规、飞线 0**（写回 W2 规则后仍为 0，含差分对 ≤10mil 等长容差）；
-6. `xianling annotate` 给原理图补上**功能分区名**（①–⑪）与**设计说明面板**（差分阻抗 89.6Ω / 布线优先级 / 禁布区提醒 / 电路特殊提醒），共 12 条标签 + 29 行说明，写入原理图并保存（`docs/evidence/pcb-usbhub-sch-2026-12-31.png`）。
+6. `xianling annotate` 给原理图补上**功能分区方框**（每个方框左上角写 ①–⑪ 名称 + 位号）与**设计说明面板**（差分阻抗 89.6Ω / 布线优先级 / 禁布区提醒 / 电路特殊提醒），共 11 个方框 + 1 个面板框 + 41 条文本（12 标签 + 29 行说明），写入原理图并保存（`docs/evidence/pcb-usbhub-sch-2026-12-31.png`）。
 
 完整记录见 `docs/evidence/pcb-usbhub-route-2026-12-31.json`、`docs/evidence/rule-usbhub-2026-12-31.json`、`docs/evidence/writeback-usbhub-2026-12-31.json`，以及 `docs/devlog.md` 2026-12-31 条目。
 
@@ -22,8 +22,8 @@
 | `route_log.txt` | 复现时的运行日志（含 5 对差分等长蛇形记录） |
 | `tools/route_hub.js` | 规则驱动布线器（Node，无依赖；`A_PAIR=0.26 TURN=2.2` 为最终参数） |
 | `tools/check_route.py` | 独立校验器（间距违规 / 连通性 / 差分 P-N 间隙） |
-| `annotate-spec.json` | 原理图标注规格：11 个功能分区（名称/位号/标签坐标）、7 条布线优先级、4 条禁布区、5 条电路特殊提醒 |
-| `annotations.json` | `xianling annotate` 输出（`annotations/0.1`）：分区 / 差分阻抗 / 优先级 / 禁布区 / 提醒 + 标签与面板行 |
+| `annotate-spec.json` | 原理图标注规格：11 个功能分区（名称/位号/标签坐标 + `frame` 方框 `{x1,y1,x2,y2}`）、7 条布线优先级、4 条禁布区、5 条电路特殊提醒 |
+| `annotations.json` | `xianling annotate` 输出（`annotations/0.1`）：分区 / 差分阻抗 / 优先级 / 禁布区 / 提醒 + `frames` 方框 + 标签与面板行 |
 
 ## 复现布线（不依赖 EDA 会话）
 

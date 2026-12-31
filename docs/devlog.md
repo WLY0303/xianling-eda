@@ -173,3 +173,14 @@
 - 验证：`lceda-pro open --path "D:/电气应用软件/PCB/线灵USB拓展坞/线灵USB拓展坞.eprj3"` 成功；打开 PCB 后 **287 线 / 59 过孔 / 3 铺铜 / 飞线 0 / DRC 0**，2D 渲染正常（`pcb-usbhub-2d-2026-12-31.png` 内容一致）。
 
 **沉淀**：`scripts/new_project.js` 正确新建工程模板（`createProject` → `openProject` → `waitForReady` → 轮询默认 Board/Schematic/Page/PCB → 保存；不重复建文档、不手工移动工程目录）；`docs/cli-notes.md` §10「新建工程」条目按官方 CLI 指南 8.2/9.5.1 重写并记录本次坑；`docs/evidence/pcb-usbhub-route-2026-12-31.json` 的 `project` 路径同步更新。
+
+## 2026-12-31（补三）原理图分区方框 + 整页重排（11 个方格，每格一个部分名）
+
+**需求**：原理图每个部分画一个方框、框上写部分名，整页整齐美观（不改电气连通）。
+
+**做了什么**：
+- `xianling annotate` 产品化「方框」：spec 每个 block 可带 `frame: {x1,y1,x2,y2}`（y1 下边 / y2 上边），校验缺字段、`x2<=x1 || y2<=y1`、标题锚点不在框内均报 `AnnotateError`；输出新增 `frames`（按 blocks 顺序、颜色 `#5B9BD5`），`--emit-js` 在面板框之后、标题文字之前画方框（`sch_PrimitiveRectangle.create(f.x1, f.y2, f.x2-f.x1, f.y2-f.y1, 4, 0, f.color, 'none', 1, 0, null)`）。单测 +3（`test_frames_one_per_block` / `test_bad_frame_raises` / `test_js_draws_frames`），`test_annotate.py` 19 项、全量 55 项通过。
+- 原理图重排（`examples/usbhub/annotate-spec.json` 11 个 frame）：B1 USB-C 输入 (18,500,214,790)、B2 VBUS 保护 (228,606,424,790)、B3 上行 ESD (228,490,424,596)、B4 主控 (434,490,682,640)、B5 晶振 (24,380,200,492)、B6 电源指示 (434,378,682,482)、B7 内核去耦 (228,356,424,474)、B8–B11 端口 1–4 (690, 664/524/384/244 … 790/650/510/370)。29 个器件按框重排（USB1/R1/R2 左列，F1/C1/C2 中列上，U2 中列中，Y1/C3/C4/R3/U1/LED1 左中，U3–U6 + 去耦 + USB2–USB5 右侧四行），逐引脚重建 118 条短线；左侧引脚短线按网络名长度加长（`VBUS IN` 85，其余 60/50/40/25），修掉网络名压脚号/脚名。
+- 实写结果：`regen_sch.js` moved 29 / wires 118（回读 118），`annotate_sch.js` rects 12（11 方框 + 1 面板框）/ texts 41；`verify_sch.js` saved true / 原理图 DRC 0 / Protel2 网表与重排前逐字节一致（32593 字符）。截屏 `docs/evidence/pcb-usbhub-sch-2026-12-31.png` 已更新，目检 USB1、B2、B4、B5–B11 无重叠。
+
+**踩坑**：SCH 画布 API 只在用户已激活原理图页的可见会话可用（自建 `--no-headless` CLI 会话 `activateDocument` 返回 false / `DOCUMENT_NOT_ACTIVE`）；网络名 NET 是 WIRE 的 ATTR 子对象、锚点=短线中点左对齐向右延伸；RECT 的 y 是上边向下延伸；器件/属性偏移与引脚偏移分别用源文件坐标与 API 回读坐标算，避免 1–2 单位误差。详见 `docs/cli-notes.md` §10。
