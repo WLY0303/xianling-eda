@@ -184,3 +184,21 @@
 - 实写结果：`regen_sch.js` moved 29 / wires 118（回读 118），`annotate_sch.js` rects 12（11 方框 + 1 面板框）/ texts 41；`verify_sch.js` saved true / 原理图 DRC 0 / Protel2 网表与重排前逐字节一致（32593 字符）。截屏 `docs/evidence/pcb-usbhub-sch-2026-12-31.png` 已更新，目检 USB1、B2、B4、B5–B11 无重叠。
 
 **踩坑**：SCH 画布 API 只在用户已激活原理图页的可见会话可用（自建 `--no-headless` CLI 会话 `activateDocument` 返回 false / `DOCUMENT_NOT_ACTIVE`）；网络名 NET 是 WIRE 的 ATTR 子对象、锚点=短线中点左对齐向右延伸；RECT 的 y 是上边向下延伸；器件/属性偏移与引脚偏移分别用源文件坐标与 API 回读坐标算，避免 1–2 单位误差。详见 `docs/cli-notes.md` §10。
+
+## 2027-01-01 USB 拓展坞 PCB 重布线 v3：差分紧耦合 + 等长 + 缝合孔（6 张错线截图整改）
+
+**需求**：按 `easyeda-cli-skill-main`（布线/缝合孔）与 `lceda-pro-skill-main`（四层板差分/等长）把 USB 拓展坞 PCB 的错线改正：原先差分无紧耦合、绕远直角、过孔贴焊盘、VBUS_IN 压槽区、没有缝合孔、差分对不等长。
+
+**做了什么**：
+- 新写离线布线生成器 `examples/usbhub/tools/route_v3/route_v3.py`（+ `hub.py` 几何/规则/DRC 校验库、`stitching.py` 缝合孔）：237 段 / 159 过孔 / 3 铺铜；Top 走全部差分/信号/电源主干，Bottom 仅差分短跳与 VBUS 短跳，内层保持 GND / +5V 整板平面。
+- 差分：5 对全部同层 5.8/6.2mil 紧耦合 pitch 12，连接器→ESD 用 45° 收拢/展开成竖直紧耦合列，干线沿 U1 上下走道平行进脚；7 处 45° 梯形蛇形等长（h=30/30.7mil，单处 +24.85/+25.43mil）。
+- 缝合孔：GND 12/24mil 共 110 个（板边环 39 @距边 40mil + 板内 4mm 对称网格 67 + 信号换层孔/U1/ESD 就近回流 4），自动避让焊盘/槽孔（孔距 ≥0.3mm）/走线/过孔/板框。
+- 落板：`clearRouting` + 删 3 铺铜 → 逐条画 237 线/159 过孔 → 重建 `IN1_GND`/`IN2_5V0`/`BOT_GND` → `save` → `rebuildAllCopperRegions` → `save` → `startCalculatingRatline()` 重算飞线。
+- **验证**：EDA `pcb_Drc.check(true,false,true)` → `passed:true, details:[]`；飞线 0；`pcb_Net.getNetLength()` 五对差 USB 0.006 / USB1 1.922 / USB2 0.053 / USB3 0.053 / USB4 0.053 mil（规则 ≤10mil）；回读 245 线/159 过孔/3 铺铜，用 `hub.py` 复核 0 违规 0 连通问题；渲染整板 + 2×2 局部放大目检无直角、无过孔贴焊盘、缝合孔成网。证据 `docs/evidence/pcb-usbhub-route-v3-2027-01-01.json`、`pcb-usbhub-route-v3-2027-01-01.png`、`pcb-usbhub-route-v3-zoom-2027-01-01.png`，产物 `examples/usbhub/route_v3.json`、`route_v3_log.txt`。
+
+**踩坑**：
+1. 共线重叠：同网同层两段叠画会被 EDA 合并，离线逐段求和把重叠算两遍 → 离线差 1.6mil 而 EDA 实测差 27.4mil 报 `Differential Pair Error`。改为分叉点/过孔处严格分段，并加同网同层重叠检测（0）。
+2. USB1（TYPE-C-31-M-12）封装内有 2 个不在 `pcb_PrimitivePad.getAll()` 的定位槽孔（Slot Region），`VBUS_IN` 从焊盘中心向右直出距槽仅 2.9mil（`Slot Region to Track`）：改 A4B9 左出短桩→过孔→Bottom 内层 45° 下跳→过孔→B4A9→芯片下方走道进 F1.1；CC1 竖段左移让位。
+3. `clearRouting()` 后飞线缓存不刷新：`getRatlines()` 仍返 6 条旧飞线、DRC 报 10 条 `Connection Error`；调 `startCalculatingRatline()` 等 3 秒重算 → 飞线 0、DRC `[]`。
+
+**沉淀**：`docs/pcb-routing-sop.md`（四层差分/等长/缝合孔/验证门禁/踩坑）；`AGENTS.md` 加「PCB 布线硬规则」第 7 条与 SOP 索引；README 验收表加 A14；`examples/usbhub/README.md` 补 v3 文件与复现命令（旧 `route_out.json` 留档注明已被 v3 取代）。

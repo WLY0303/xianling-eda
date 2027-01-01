@@ -1,0 +1,25 @@
+violations: 0
+segs 237 vias 159 stitch 110
+connectivity issues: 0
+  USB: DN=1159.14 DP=1159.13 diff=0.01
+  USB1: DN=1153.37 DP=1151.45 diff=1.92
+  USB2: DN=679.62 DP=679.57 diff=0.05
+  USB3: DN=719.57 DP=719.62 diff=0.05
+  USB4: DN=1219.57 DP=1219.62 diff=0.05
+  +si USB4_DP: y590 x520-610 +24.85
+  +si USB3_DP: y566 x1020-1110 +24.85
+  +si USB2_DN: y565 x1330-1420 +24.85
+  +si USB1_DN: y590 x1600-1690 +24.85
+  +si USB1_DN: y590 x1730-1820 +24.85
+  +si USB_DN: y817.2 x1460-1545 +25.43
+  +si USB_DN: y817.2 x1565-1650 +25.43
+  +si USB_DN: y817.2 x1675-1760 +25.43
+  VBUS_IN: 556.1
+  CC1: 171.1
+  CC2: 146.3
+  OSC_IN: 220.1
+  OSC_OUT: 344.6
+  VDD18: 195.1
+  VDD33: 126.9
+  PWR_LED: 181.3
+saved route_v3.json

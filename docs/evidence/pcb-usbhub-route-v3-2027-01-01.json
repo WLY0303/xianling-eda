@@ -1,0 +1,156 @@
+{
+  "tool": "xianling PCB 重布线 v3（easyeda-cli-skill-main 布线/缝合孔 + lceda-pro-skill-main 四层差分/等长 规范驱动）",
+  "date": "2027-01-01",
+  "project": "D:/电气应用软件/PCB/线灵USB拓展坞/线灵USB拓展坞.eprj3",
+  "board": {
+    "layers": 4,
+    "width_mil": 2450,
+    "height_mil": 1170,
+    "stackup_role": {
+      "TOP(1)": "差分/信号/电源主干 + 扇出",
+      "IN1(15)": "GND 整板平面 (IN1_GND)",
+      "IN2(16)": "+5V 整板平面 (IN2_5V0)",
+      "BOT(2)": "GND 铺铜 (BOT_GND) + 2 段差分短跳 + 1 段 VBUS 短跳"
+    }
+  },
+  "router": {
+    "script": "examples/usbhub/tools/route_v3/route_v3.py（+ hub.py 几何/规则/DRC 校验库 + stitching.py 缝合孔）",
+    "out": "examples/usbhub/route_v3.json",
+    "constraint_policy": "规则取 examples/usbhub/rules.json；间距按 max(6.0mil 免费工艺, 规则 spacing)；槽孔焊盘：铜距 req_gap + 距孔边 0.176mm(6.9mil)；过孔距孔边 ≥11.8mil；板框 seg≥11.8/via≥12；禁 autoRouting",
+    "result": {
+      "route_segments": 237,
+      "route_vias": 159,
+      "layers": {
+        "Top": 231,
+        "Bottom": 6
+      },
+      "via_breakdown": {
+        "GND_12_24": 135,
+        "+5V_16_28": 18,
+        "VBUS_IN_16_28": 2,
+        "USB_DP_12_24": 2,
+        "USB_DN_12_24": 2
+      },
+      "stitch": {
+        "total": 110,
+        "edge_ring": 39,
+        "interior_grid": 67,
+        "return_near_signal_vias": {
+          "USB_DP": 1,
+          "USB_DN": 1,
+          "U1": 1,
+          "ESD": 1
+        },
+        "pitch_mil": 157.5,
+        "via": "GND 12/24mil",
+        "note": "4mm 网格关于板中心 (1225,585) 对称；板边环距边 40mil；避让焊盘/槽孔/任意网络走线/过孔/板框"
+      }
+    }
+  },
+  "diff_pairs": {
+    "width_gap_mil": [
+      5.8,
+      6.2
+    ],
+    "pitch_mil": 12,
+    "turn": "全部 45°/135°，无直角，折点对齐",
+    "layers": "同一对同层(Top)；仅 USB 对因 U2 双排同名脚交叉各用 2 个 12/24 过孔在 Bottom 短跳（USB_DP: (1835,714.8)↔(1835,805.2)；USB_DN: (2152,712.5)↔(2140,755.8)）",
+    "eda_getNetLength_mil": {
+      "USB_DN": 1159.141,
+      "USB_DP": 1159.135,
+      "USB1_DN": 1153.373,
+      "USB1_DP": 1151.451,
+      "USB2_DN": 679.621,
+      "USB2_DP": 679.568,
+      "USB3_DN": 719.568,
+      "USB3_DP": 719.621,
+      "USB4_DN": 1219.568,
+      "USB4_DP": 1219.621
+    },
+    "pair_length_diff_mil": {
+      "USB": 0.006,
+      "USB1": 1.922,
+      "USB2": 0.053,
+      "USB3": 0.053,
+      "USB4": 0.053
+    },
+    "tolerance_mil": 10,
+    "length_tuning": [
+      {
+        "net": "USB4_DP",
+        "where": "y590 x520-610 向下 45° 凸起 h=30",
+        "added_mil": 24.85
+      },
+      {
+        "net": "USB3_DP",
+        "where": "y566 x1020-1110 向下 45° 凸起 h=30",
+        "added_mil": 24.85
+      },
+      {
+        "net": "USB2_DN",
+        "where": "y565 x1330-1420 向下 45° 凸起 h=30",
+        "added_mil": 24.85
+      },
+      {
+        "net": "USB1_DN",
+        "where": "y590 x1600-1690 / x1730-1820 向下 45° 凸起 h=30 ×2",
+        "added_mil": 49.7
+      },
+      {
+        "net": "USB_DN",
+        "where": "y817.2 x1460-1545 / x1565-1650 / x1675-1760 向上 45° 凸起 h=30.7 ×3",
+        "added_mil": 76.29
+      }
+    ]
+  },
+  "non_diff_lengths_mil": {
+    "VBUS_IN": 556.088,
+    "CC1": 171.071,
+    "CC2": 146.256,
+    "OSC_IN": 220.114,
+    "OSC_OUT": 344.641,
+    "VDD18": 195.127,
+    "VDD33": 126.9,
+    "PWR_LED": 181.327,
+    "+5V": 956.742,
+    "GND": 1213.41
+  },
+  "eda_verification": {
+    "drc_check": "pcb_Drc.check(true,false,true)",
+    "drc_passed": true,
+    "drc_details": [],
+    "ratlines": 0,
+    "readback": {
+      "lines": 245,
+      "lines_note": "237 条下发线段中，T 形交点/焊盘边界被 EDA 自动拆分出 8 条，总铜长不变",
+      "vias": 159,
+      "pours": 3,
+      "pads": 124
+    },
+    "offline_rerun_on_dump": {
+      "violations": 0,
+      "connectivity_issues": 0,
+      "note": "用 hub.py 的 check()/connectivity() 对 EDA 回读的 245 线/159 过孔重新校验：间距/槽孔/板框/连通全部 0 违规"
+    }
+  },
+  "rework_points": [
+    "把原 6 张截图里的问题逐条改掉：差分不走紧耦合、绕远直角蛇形、过孔贴焊盘、VBUS_IN 压槽孔区、无缝合孔、差分对不等长。",
+    "5 对差分改为同层 5.8/6.2mil 紧耦合（连接器至 ESD 为竖直紧耦合列 pitch 12，45° 收拢/展开），干线沿芯片上下走道平行进 U1。",
+    "等长调节 7 处 45° 梯形凸起（h=30/30.7mil，附加 24.85/25.43mil/处），五对差 0.006~1.922mil（规则 ≤10mil）。",
+    "GND 缝合孔 110 个（板边环 39 + 板内 4mm 网格 67 + 信号换层孔/U1/ESD 就近回流 4）。",
+    "VBUS_IN 改为：A4B9 左出短桩→过孔→Bottom 内层 45° 下跳→过孔→B4A9，再经芯片下方走道进 F1.1；避开 USB1 封装内两个定位槽孔（Slot Region）。"
+  ],
+  "pitfalls": [
+    "共线重叠：两段同网同层线段重叠（哪怕只共享端点）会被 EDA 合并，离线 net_len 若重复计长会导致等长虚平衡；本次 USB 对虚差 27.4mil，EDA DRC 报 Differential Pair Error。改法：分叉点/过孔处严格分段、不叠画，并加同网同层重叠检测（overlaps=0）。",
+    "Slot Region：USB1（TYPE-C-31-M-12）封装内有 2 个不在 pcb_PrimitivePad.getAll() 里的定位槽孔（Slot Region，e55/e56），VBUS_IN 从焊盘中心向右直出距其仅 2.9mil（规则 ≥11.8mil，Slot Region to Track）。",
+    "clearRouting 之后飞线/连通缓存不刷新：getRatlines 仍返回 6 条陈旧飞线、DRC 报 10 条 Connection Error（其中两处 length 0 的线在过孔坐标上）；调用 pcb_Document.startCalculatingRatline() 等约 3 秒后重算，飞线 0、DRC []。",
+    "PCB 里轨道/过孔必须端点精确落在过孔中心或线段端点（端点对端点），T 形分支要在交点处分段；过孔不落在 SMD 焊盘内（无盘中孔）。"
+  ],
+  "evidence": {
+    "board_png": "docs/evidence/pcb-usbhub-route-v3-2027-01-01.png",
+    "zoom_png": "docs/evidence/pcb-usbhub-route-v3-zoom-2027-01-01.png",
+    "route_json": "examples/usbhub/route_v3.json",
+    "route_log": "examples/usbhub/route_v3_log.txt",
+    "reproduce": "cd examples/usbhub && python tools/route_v3/route_v3.py  # 预期 violations: 0 / segs 237 vias 159 stitch 110 / connectivity issues: 0 / 5 对差 ≤1.92"
+  }
+}

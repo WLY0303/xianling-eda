@@ -54,6 +54,7 @@
 | A11 | 施工规划图 | `xianling plan` 输出 `phases / keepouts / tips`（优先级、禁布区、避坑提示）；同输入两次运行逐字节一致 | ☐ 待实现 | |
 | A12 | MCP 服务（对话改板） | `xianling-mcp` 暴露 ≥7 个 tools；在 Claude Code / Cursor 中用一句自然语言完成“配规则 → 设 90Ω → 查供电细线”并留实测证据 | ☐ 待实现 | |
 | A13 | 原理图标注（W2 附属） | 每次画完原理图后：①每个功能块画一个方框并标名称（框内左上角标题）；②面板含 W2 算的差分阻抗、布线优先级（先→后）、禁布区提醒、电路特殊提醒；同输入两次运行逐字节一致 | ☑ 已实现 | `xianling/annotate.py`、`tests/test_annotate.py`（19 项）；USB 拓展坞原理图按 11 个方框重排 29 个器件、逐引脚重建 118 条导线（Protel2 网表与重排前逐字节一致、原理图 DRC 0），再写 11 个分区方框 + 1 个面板框 + 41 条文本并保存，证据 `docs/evidence/pcb-usbhub-sch-2026-12-31.png`、`examples/usbhub/annotations.json` |
+| A14 | PCB 布线整改（四层差分 / 等长 / 缝合孔） | 按 `easyeda-cli-skill` 与 `lceda-pro-skill` 标准改掉 6 张截图错线：差分同层 5.8/6.2mil 紧耦合 pitch 12、45° 折点、每对等长 ≤10mil；GND 缝合孔 12/24mil 板边一圈 + 4mm 网格 + 就近回流；原生 DRC 0、飞线 0、回读复核 0 违规 | ☑ 已实现 | `docs/pcb-routing-sop.md`、`examples/usbhub/tools/route_v3/`（route_v3.py + hub.py + stitching.py）、`examples/usbhub/route_v3.json`（237 段 / 159 过孔 / 110 缝合孔）；五对差 0.006/1.922/0.053/0.053/0.053mil，`pcb_Drc.check` passed:true details:[]，证据 `docs/evidence/pcb-usbhub-route-v3-2027-01-01.json`、`docs/evidence/pcb-usbhub-route-v3-2027-01-01.png`、`docs/evidence/pcb-usbhub-route-v3-zoom-2027-01-01.png` |
 
 ## 不做什么（边界）
 
@@ -140,6 +141,7 @@ xianling-eda/
 │  ├─ cli-notes.md           # 本机 CLI 实测笔记（版本绑定，含踩坑记录）
 │  ├─ practice-555.md        # 官方 555 练习板：电路 / 网表 / BOM / 建板步骤 / 阶段 1 验收
 │  ├─ schematic-sop.md      # 原理图标准 SOP：分区方框 + 整页重排 + 标注 + 验证门禁
+│  ├─ pcb-routing-sop.md    # PCB 布线 SOP：四层差分 / 等长 / GND 缝合孔 / 验证门禁 / 踩坑
 │  ├─ devlog.md              # 开发日志（每日追加）
 │  └─ evidence/              # 实跑证据（smoke 报告等）
 ├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）
@@ -165,6 +167,7 @@ xianling-eda/
 - 2026-12-30：**W2 `xianling rule` 核心**：叠层库（2 层、4 层 7628、4 层 3313，均带出处）、网络类自动识别、IPC-2221 载流线宽、差分阻抗初值（USB 90Ω / 100Ω）、`rules.json` 输出；反例（0.1mm）必报。详见 `docs/规则依据.md`。
 - 2026-12-30：**W2 收尾**：①`--write-back` 写回工程（网络类 / Track·Via·Spacing 规则条目 / 差分对与全局差分规则；`--dry-run` 预览、写前快照、失败快照回滚、写后回读校验；555 副本实跑 13/13 通过、重开持久化、幂等重跑、失败回滚四份证据）；②A10 板厂计算器抽样对照 3 组（线宽偏差 +5.8%~+14.7%，系统性偏宽，原因与使用口径写入 `docs/规则依据.md` §5.1）；单测 36 项全过。详见 `docs/cli-notes.md` §15。
 - 2026-12-31：**W2 实操验收**：新建四层 USB2.0 拓展坞工程（原理图 29 器件/20 网络），用 `xianling rule` 规则（`jlc-4l-3313`，USB 90Ω、`+5V` 1A）驱动自写参考布线器（非 EDA 自动布线）完成布线，再用 `--write-back` 把 6 网络类/5 差分对/8 条规则写回工程（回读 32/32）；原生 DRC **0 违规**、飞线 **0**、差分对长度差 ≤7.5mil（重开工程复检一致）。产物与复现见 `examples/usbhub/README.md`、证据见 `docs/evidence/pcb-usbhub-route-2026-12-31.json`。
+- 2027-01-01：**USB 拓展坞 PCB 重布线 v3**：按两份 skill 规范改掉 6 张截图错线 —— 5 对差分同层 5.8/6.2mil 紧耦合（pitch 12、45° 收拢/展开）、7 处 45° 蛇形等长（五对差 0.006~1.922mil）、GND 缝合孔 110 个（板边环 + 4mm 网格 + 回流孔）、VBUS_IN 绕开 USB1 定位槽孔（2 过孔 + Bottom 短跳）；`pcb_Drc.check` passed:true details:[]、飞线 0、回读 245 线/159 过孔/3 铺铜复核 0 违规。沉淀 `docs/pcb-routing-sop.md` 并写入 `AGENTS.md`；证据 `docs/evidence/pcb-usbhub-route-v3-2027-01-01.json` + 两张 PNG。
 - 后续进度见 `docs/devlog.md`（每日追加）。
 
 ## 许可证
