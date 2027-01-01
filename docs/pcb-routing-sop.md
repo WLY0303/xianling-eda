@@ -77,4 +77,27 @@
 
 ## 7. 交付同步
 
-证据（整板/局部 PNG + 结构化 JSON）、`examples/<板>/route_v3*.json`、`examples/<板>/README.md`、`README.md` 验收表、`docs/devlog.md`、`git add -A && git commit && git push` 并报告 commit id 与验证数字。
+- 证据（整板/局部 PNG + 结构化 JSON）、`examples/<板>/route_v3*.json`、`examples/<板>/README.md`、`README.md` 验收表、`docs/devlog.md`、`git add -A && git commit && git push` 并报告 commit id 与验证数字。
+- 固化「改正 → 规范」：每次整改后把新踩的坑追加到 §6，把新门禁追加到 §5；规范文件与 `AGENTS.md` 同步提交（不把经验只留在对话里）。
+
+## 8. 每次执行清单（照抄，不许跳步）
+
+**开工前**
+1. `lceda-pro session list` 找到 `origin:"user"` 且已打开目标工程的会话；别人的会话不动、不关用户会话。
+2. dump 当前板留底（lines/vias/pours/pads/comps）→ `before_*.json`，可回滚。
+3. 读 `examples/<板>/rules.json` 与 `pads_now_raw.txt`，确认线宽/间距/过孔/差分参数与槽孔/多边形焊盘几何。
+
+**离线生成（先在脚本里跑绿，不碰 EDA）**
+4. 按 §1–§4 画法写布线（复用 `examples/usbhub/tools/route_v3/route_v3.py` + `hub.py` + `stitching.py` 的结构）：电源/地扇出 → 差分 → 非差分 → 缝合孔；所有差分逐对算等长，短侧加 45° 蛇形。
+5. 跑离线门禁 G1/G2/G3：`violations: 0`、`connectivity issues: 0`、共线重叠 0；同时打印每对 `DN/DP` 长度与差值（目标离线差 ≤10mil 留余量）。
+
+**落板（脚本逐条 API，禁 autoRouting）**
+6. `pcb_Document.clearRouting()` → 删 3 个铺铜 → 逐条 `pcb_PrimitiveLine.create(net, layer, x1, y1, x2, y2, w, false)`（EDA 层号 = 内部层号+1：Top 1 / Bottom 2）→ `pcb_PrimitiveVia.create(net, x, y, hole, dia)` → 重建铺铜 `GND L15 IN1_GND` / `+5V L16 IN2_5V0` / `GND L2 BOT_GND` → `save` → `rebuildAllCopperRegions()` → `save`。
+7. `pcb_Document.startCalculatingRatline()` → 等约 3 秒。
+
+**验收（逐条全绿才许交付）**
+8. G4：`pcb_Drc.check(true, false, true)` → `passed:true` 且 `details:[]`；`getRatlines().total == 0`。
+9. G5：`pcb_Net.getNetLength()` 逐对算差，每对 ≤10mil。
+10. G6：dump 实际板 → 离线 G1/G2/G3 复核 0 违规 → 渲染整板 + 2×2 局部放大目检（差分并行紧耦合/无直角/缝合孔成网/过孔不贴焊盘/槽孔不压线）→ 更新 `route_v3.json`/证据 JSON/PNG/README 验收表/examples README/devlog → `git commit && git push` 并报告 commit id 与全部数字。
+
+**只要任一条不绿：先修脚本再重新落板，不许口头解释放过。**
