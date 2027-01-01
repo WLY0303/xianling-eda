@@ -25,7 +25,7 @@
 | `xianling plan` | **智能规划（施工规划图）**：布线优先级（大电流功率 → 时钟 → 差分 → 模拟 → 普通 IO → 地）、层分配、通道估算、过孔预算、禁布区（晶振下方禁走、电感下方去铜、去耦紧贴电源脚）与避坑提示 | `rules.json` + 板快照 → `plan.json` + `playbook.json` |
 | `xianling route` | **辅助布线**：按计划逐段 `pcb.line.create` 落笔，按网络类取线宽、差分对成对走、绕开禁布区，每步回读并记账，失败回退重规划 | `plan.json` → 真实画布 + `journal.json` + 校验报告 |
 | `xianling check` | **规则校验**：对快照检查供电线太细、差分线宽/间距、禁布区违例、去耦距离、转角/3W/边距/悬空等，四态输出（PASS / WARN / FAIL / UNKNOWN） | 板快照 + `rules.json` → 校验报告 |
-| `xianling annotate` | **原理图标注（W2 附属）**：每次画完原理图后给每个功能块**画一个方框并在框内左上角写名称**（编号 + 名称 + 位号，框坐标由 spec 的 `frame` 给出并校验标题不压器件），并把 W2 算出的**差分阻抗**、**布线优先级**、**禁布区提醒**、**电路特殊提醒**写进原理图说明面板；`--emit-js` 生成可在 EDA 会话直接 `invoke` 的脚本（可重复执行，先清旧标注） | `rules.json` + 标注规格 → `annotations.json` + EDA 脚本 |
+| `xianling annotate` | **原理图标注（W2 附属）**：每次画完原理图后给每个功能块**画一个方框并在框内左上角写名称**（编号 + 名称 + 位号，框坐标由 spec 的 `frame` 给出并校验标题不压器件），并把 W2 算出的**差分阻抗**、**布线优先级**、**禁布区提醒**、**电路特殊提醒**写进原理图说明面板；整页重排与标注标准见 [`docs/schematic-sop.md`](docs/schematic-sop.md)；`--emit-js` 生成可在 EDA 会话直接 `invoke` 的脚本（可重复执行，先清旧标注） | `rules.json` + 标注规格 → `annotations.json` + EDA 脚本 |
 
 ## MCP 服务（对话改板）
 
@@ -139,6 +139,7 @@ xianling-eda/
 │  ├─ 规则依据.md             # W2：rule_id 目录、叠层参数出处、载流/阻抗计算与限制
 │  ├─ cli-notes.md           # 本机 CLI 实测笔记（版本绑定，含踩坑记录）
 │  ├─ practice-555.md        # 官方 555 练习板：电路 / 网表 / BOM / 建板步骤 / 阶段 1 验收
+│  ├─ schematic-sop.md      # 原理图标准 SOP：分区方框 + 整页重排 + 标注 + 验证门禁
 │  ├─ devlog.md              # 开发日志（每日追加）
 │  └─ evidence/              # 实跑证据（smoke 报告等）
 ├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）
