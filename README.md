@@ -2,7 +2,7 @@
 
 > **嘉立创EDA 的「布线决策层」**：把网表 + 布局 + 电流/工艺约束，变成**可审查的布线规则表**、**可执行的布线计划**与**逐段落笔指令**，并自带回读校验、账本对账与失败回退。
 
-`#嘉立创EDA AI生态热身赛` · 参赛赛道：**工具生态赛道** · 状态：**阶段 3（W3）完成：`xianling rule` + `annotate` + `plan` 已可用（W2 已通过四层 USB 拓展坞实操验收；W3 施工规划图在 USB 拓展坞 / 蓝桥杯 / 555 三块板上跑通）**
+`#嘉立创EDA AI生态热身赛` · 参赛赛道：**工具生态赛道** · 状态：**阶段 4（W4）完成：`xianling rule` + `annotate` + `plan` + `route` + `check` 已可用（W4 在 555 板临时副本上跑通真实 EDA 闭环：11 步 / 35 线 3 孔 1 铺铜 / 飞线 0 / 原生 DRC 0 / 自有规则 9 项 PASS 0 WARN 0 FAIL 0 UNKNOWN；`--stop-after` + `--resume` 续跑、四态校验与负例齐备）**
 
 ---
 
@@ -44,8 +44,8 @@
 | A1 | 规则生成 | `xianling rule` 对示例网表输出每个网络的线宽/间距/过孔/层约束，每条带 `rule_id` 与 `source`，无来源的数字不得进表 | ☑ 已实现 | `docs/规则依据.md`、`docs/evidence/rule-555-2026-12-30.json`、`docs/evidence/rule-lanqiao-2026-12-30.json`；`tests/test_rule.py::test_rule_ids_all_sourced` |
 | A2 | 规则可验证 | 电流 0.5A → 1A → 3A 时线宽单调变化；输入低于工艺下限（如 0.1mm）时必须报错而非静默通过 | ☑ 已实现 | `tests/test_rule.py::test_monotonic_0p5_1_3`（6→12→54mil）、`test_below_process_min_raises`；`docs/evidence/rule-negative-2026-12-30.json`（exit 1） |
 | A3 | 布线规划 | `xianling plan` 输出布线顺序、层分配、过孔预算与可 `--dry-run` 的 playbook；同一输入两次运行结果完全一致 | ☑ 已实现 | `docs/evidence/plan-usbhub-2027-01-01.json`、`examples/usbhub/plan.json` + `examples/usbhub/playbook.json`（20 网络 / 6 阶段 / 63 步 / 86 条指令；两跑逐字节一致、`--dry-run` 不写文件）；`tests/test_plan.py`（27 项） |
-| A4 | 辅助布线 | `xianling route` 逐段落笔真实画布，每步回读；账本按 `primitiveId` 集合对账（不按段数） | ☐ 待实现 | |
-| A5 | 校验与回退 | 跑 `drc-check` + 自有规则；四态输出且 UNKNOWN 不计为通过；单段失败可回退重试，中断后能续跑 | ☐ 待实现 | |
+| A4 | 辅助布线 | `xianling route` 逐段落笔真实画布，每步回读；账本按 `primitiveId` 集合对账（不按段数） | ☑ 已实现 | `xianling/route.py` + `xianling/journal.py` + `xianling/eda.py`；555 板真实 EDA 闭环：`examples/555/journal.json`、`docs/evidence/route-555-2027-01-01.json`、`docs/evidence/route-555-journal-2027-01-01.json`（11 步 39 轮全部 ok、重试 0 / 回退 0、`save()` 落盘屏障 39/39 `disk.changed`、对账账本 39 id ↔ 画布 39 id、missing 0 / unexpected 0 / 切段豁免 0；`--stop-after 4` exit 3 中断 → `--resume` 续跑 exit 0，部分账本 `docs/evidence/route-555-partial-journal-2027-01-01.json`）；`tests/test_route.py`（46 项，含先删后画 / 异网 collision / 整步回滚 / 禁布绕行 / --dry-run） |
+| A5 | 校验与回退 | 跑 `drc-check` + 自有规则；四态输出且 UNKNOWN 不计为通过；单段失败可回退重试，中断后能续跑 | ☑ 已实现 | `rules/check_rules.json`（12 条 rule_id + source）、`schemas/check.schema.json`、`xianling/check.py`；收尾门禁 ratlines PASS(0) / drc PASS(0 违规) / net_length NA（无差分对，明示跳过）/ readback PASS / offline_check PASS(9/0/0/0) / manual TODO；四态实跑证据 `docs/evidence/check-555-negative-2027-01-01.json`：细线 VCC FAIL exit 1（给 ≥12mil 修正）、DRC 违规 FAIL exit 1、90° 直角 WARN exit 0、旧 555 板 26 条直角 WARN、缺 `--drc` UNKNOWN exit 3、最终板 PASS exit 0；`examples/555/check.json`、`docs/evidence/check-555-2027-01-01.json`；`tests/test_check.py`（54 项）、`tests/test_route.py::TestGates`（5 项） |
 | A6 | 可运行案例 | ≥3 个案例：正例（全流程）、反例（故意违规必须报 FAIL）、改线（先删后画 + 账本对账）；README 写明运行命令与预期结果 | ☐ 待实现 | |
 | A7 | 多模型兼容（加分项） | 同一作品版本 + 同一组样例，≥1 家模型厂商实测通过，记录模型名与版本、运行命令、实测输出 | ☐ 待实现 | |
 | A8 | 文档与复现 | 中文 README、规则依据、已知限制、安装与复现步骤齐全；陌生人照 README 可从零跑通 3 个案例 | ☐ 待实现 | |
@@ -73,7 +73,7 @@
 
 ## 安装与运行
 
-当前进度：**阶段 3（W3）完成**——`xianling rule`（网络类识别 / 叠层载流 / 差分阻抗 / `--write-back` 写回工程）、`xianling annotate`（原理图功能分区方框 + 差分阻抗 / 布线优先级 / 禁布区 / 电路提醒标注）、`xianling plan`（施工规划图：phases / layer_plan / keepouts / tips / channels / via_budget / steps + playbook）已实现；`route / check / mcp` 尚未实现（返回退出码 2）。
+当前进度：**阶段 4（W4）完成**——`xianling rule`（网络类识别 / 叠层载流 / 差分阻抗 / `--write-back` 写回工程）、`xianling annotate`（原理图功能分区方框 + 差分阻抗 / 布线优先级 / 禁布区 / 电路提醒标注）、`xianling plan`（施工规划图）、`xianling route`（按 plan 逐段落笔 + 回读 + 账本对账 + 失败回退 + `--stop-after/--resume` 续跑 + 收尾门禁）、`xianling check`（四态规则校验 + 负例给 fix）已实现；`mcp` 尚未实现（返回退出码 2）。
 
 ```bash
 # 1) 看 CLI 骨架（Python ≥3.11，无第三方依赖）
@@ -93,7 +93,7 @@ python scripts/validate_samples.py
 python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' -o out/rules.json
 python -m xianling rule examples/netlist.json --stackup jlc-4l-7628 \
   --currents '{"VDD":1.0,"+5V0":2.0,"4G_PWR":1.5,"GPS_PWR":0.5,"VBAT":1.0,"VBUS":1.5}' -o out/rules-lanqiao.json
-python -m unittest discover -s tests -v          # 82 项单测（含 W3 tests/test_plan.py 27 项）
+python -m unittest discover -s tests -v          # 182 项单测（test_rule / test_writeback / test_annotate / test_plan 27 + test_check 54 + test_route 46）
 
 # 4b) 把规则写回工程（先 --dry-run 预览，再写回；写前快照、失败回滚、写后回读校验）
 python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' \
@@ -126,10 +126,32 @@ python -m xianling plan docs/evidence/rule-lanqiao-2026-12-30.json --board examp
 #   channels: checked 18 (ok 18 / tight 0 / crowded 0) / via budget: 61 vias; layer changes: 41
 #   steps: 63 (route 18 / via 41 / pour 3 / finish 1)
 
-# 5) 后续子命令（route / check / mcp 尚未实现，返回退出码 2）
-python -m xianling route out/plan.json --project <工程.eprj3> --dry-run
-python -m xianling check examples/board.json --rules out/rules.json --min-severity WARN
-python -m xianling mcp --transport stdio      # 或独立入口 xianling-mcp（需可选依赖 mcp）
+# 4e) route 辅助布线（W4 已可用）：先 --dry-run 看动作 → 真实落笔（--stop-after 中断）→ --resume 续跑 + 收尾门禁
+#     路径覆盖示例 examples/555/paths.json（555 板手工微调路径：全 45° 折弯、只连焊盘中心、GND 走扇出过孔 + 底层整板铺铜）
+python -m xianling route examples/555/plan.json --rules docs/evidence/rule-555-2026-12-30.json \
+  --paths examples/555/paths.json --dry-run
+python -m xianling route examples/555/plan.json --rules docs/evidence/rule-555-2026-12-30.json \
+  --paths examples/555/paths.json --project "<555 临时副本.eprj3>" --stop-after 4 -o out/journal.json
+python -m xianling route examples/555/plan.json --rules docs/evidence/rule-555-2026-12-30.json \
+  --paths examples/555/paths.json --project "<555 临时副本.eprj3>" --resume \
+  -o out/journal.json --check-out out/check.json
+# 预期（真实 EDA，555 临时副本）：11 步全部 done（route 6 / via 3 / pour 1 / finish 1）；39 轮 ok / 0 失败 / 0 重试 / 0 回退；
+#   final 35 线 / 3 过孔 / 1 铺铜，对账 39 id ↔ 39 id（切段豁免 0 / missing 0 / unexpected 0）；
+#   gates: ratlines PASS(0) | drc PASS(0) | net_length NA | readback PASS | offline_check PASS(9/0/0/0) | manual TODO → OK；
+#   --stop-after 4 退出码 3（INTERRUPTED），--resume 退出码 0（OK）
+#   注：真实闭环前在临时副本做了两步基线整理（拆旧铜 38 线 + 4 过孔；修板框方向 R y=20→1100 使铺铜不被裁空），
+#       见 docs/evidence/route-555-2027-01-01.json；不连 EDA（无 --project/--session）时为 sim 内存演练
+
+# 4f) check 规则校验（W4 已可用）：四态输出 PASS / WARN / FAIL / UNKNOWN，缺数据报 UNKNOWN 不算通过
+printf '[]\n' > out/drc_empty.json
+python -m xianling check examples/555/board.json --rules docs/evidence/rule-555-2026-12-30.json \
+  --drc out/drc_empty.json --min-severity WARN
+# 预期（旧 555 板 38 线 / 4 孔）：overall WARN（PASS 8 / WARN 26 / FAIL 0 / UNKNOWN 0），26 条 ANGLE-01 全是旧布线 90° 直角（每条带 fix）→ 退出码 0
+python -m xianling check docs/evidence/route-555-final-board-2027-01-01.json \
+  --rules docs/evidence/rule-555-2026-12-30.json --drc out/drc_empty.json --json -o examples/555/check.json
+# 预期（route 落笔后的最终板）：overall PASS（PASS 9 / WARN 0 / FAIL 0 / UNKNOWN 0）→ 退出码 0
+# 退出码约定：FAIL → 1，UNKNOWN → 3，其余（PASS / WARN）→ 0；读取错误 → 2；非 WARN 时用 --min-severity FAIL 只看 FAIL
+python -m xianling mcp --transport stdio      # W5 尚未实现（返回退出码 2）
 ```
 
 ## 可运行案例
@@ -158,14 +180,14 @@ xianling-eda/
 │  ├─ pcb-routing-sop.md    # PCB 布线 SOP：四层差分 / 等长 / GND 缝合孔 / 验证门禁 / 踩坑
 │  ├─ devlog.md              # 开发日志（每日追加）
 │  └─ evidence/              # 实跑证据（smoke 报告等）
-├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）/ plan_rules.json（W3 规划规则与常量，每条带 rule_id + source）
-├─ schemas/                  # 数据契约：board / netlist / rules / plan（plan/0.2）/ playbook（playbook/0.1）/ journal
-├─ tests/                    # 单测（test_rule.py 规则生成 / test_writeback.py 写回 / test_annotate.py 原理图标注 / test_plan.py 施工规划，82 项）
+├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）/ plan_rules.json（W3 规划规则与常量）/ check_rules.json（W4 合规检查项 + 阈值，每条带 rule_id + source）
+├─ schemas/                  # 数据契约：board / netlist / rules / plan（plan/0.2）/ playbook（playbook/0.1）/ journal（journal/0.2）/ check（check/0.1）
+├─ tests/                    # 单测（test_rule 规则生成 / test_writeback 写回 / test_annotate 原理图标注 / test_plan 施工规划 / test_check 合规校验 54 / test_route 落笔与账本 46，共 182 项）
 ├─ examples/                 # 真实板样本
 │  ├─ *.json                 # 蓝桥杯板：board / netlist / drc + W3 plan.json / playbook.json
-│  ├─ 555/                   # 官方 555 练习板（自建）：样本 + project/ 工程本体
+│  ├─ 555/                   # 官方 555 练习板（自建）：board / netlist / plan / playbook / paths（路径覆盖）/ journal（真实 EDA 落笔账本）/ check（最终板校验报告）+ project/ 工程本体
 │  └─ usbhub/                # W2/W3 验收：四层 USB2.0 拓展坞（网表/规则/板快照/plan/playbook/布线产物/参考布线器/原理图标注）
-├─ xianling/                 # 源码包：cli / rulegen / netclass / writeback / annotate / plan（已实现）；route·check（后续）
+├─ xianling/                 # 源码包：cli / rulegen / netclass / writeback / annotate / plan / eda（画布桥）/ journal（账本）/ route（执行器）/ check（校验）；mcp 待 W5
 └─ scripts/
    ├─ smoke_minlink.py       # 最小链路冒烟（open→读→写→回读→save→删）
    ├─ collect_sample.py      # 只读回读真实工程为 JSON 样本
@@ -183,6 +205,7 @@ xianling-eda/
 - 2026-12-31：**W2 实操验收**：新建四层 USB2.0 拓展坞工程（原理图 29 器件/20 网络），用 `xianling rule` 规则（`jlc-4l-3313`，USB 90Ω、`+5V` 1A）驱动自写参考布线器（非 EDA 自动布线）完成布线，再用 `--write-back` 把 6 网络类/5 差分对/8 条规则写回工程（回读 32/32）；原生 DRC **0 违规**、飞线 **0**、差分对长度差 ≤7.5mil（重开工程复检一致）。产物与复现见 `examples/usbhub/README.md`、证据见 `docs/evidence/pcb-usbhub-route-2026-12-31.json`。
 - 2027-01-01：**USB 拓展坞 PCB 重布线 v3**：按两份 skill 规范改掉 6 张截图错线 —— 5 对差分同层 5.8/6.2mil 紧耦合（pitch 12、45° 收拢/展开）、7 处 45° 蛇形等长（五对差 0.006~1.922mil）、GND 缝合孔 110 个（板边环 + 4mm 网格 + 回流孔）、VBUS_IN 绕开 USB1 定位槽孔（2 过孔 + Bottom 短跳）；`pcb_Drc.check` passed:true details:[]、飞线 0、回读 245 线/159 过孔/3 铺铜复核 0 违规。沉淀 `docs/pcb-routing-sop.md` 并写入 `AGENTS.md`；证据 `docs/evidence/pcb-usbhub-route-v3-2027-01-01.json` + 两张 PNG。
 - 2027-01-01：**W3 `xianling plan` 施工规划图**：新增 `xianling/plan.py` + `rules/plan_rules.json`（PHASE-ORDER / LAYER-PLAN / KEEPOUT-XTAL / KEEPOUT-IND / PLACE-DECAP / ROUTE-DIFF / FANOUT / CHANNEL-EST / VIA-BUDGET / DATA-APPROX / CHECK-GATE，每条带 rule_id + source）、`schemas/plan.schema.json` 升到 `plan/0.2`、新增 `schemas/playbook.schema.json`；`build_plan` 输出 phases / layer_plan / keepouts / tips / channels / via_budget / layer_changes / steps，`build_playbook` 展开为 4 条命令白名单的可 dry-run 指令。USB 拓展坞实跑：20 网络、63 步（route 18 / via 41 / pour 3 / finish 1）、86 条 playbook 指令、keepouts 18 条（XTAL 1 / DECAP 12 / DIFF 5）、tips 23 条（INFO 13 / WARN 10 / FAIL 0）、channels 18 项全 ok、via_budget 61；两跑逐字节一致（LF）、`--dry-run` 不写文件、`--phase-order` 自定义生效、非法顺序 exit 1。人工审阅迭代 6 轮并回写规则（换层建议不再挑电源网络；平面主电源不拉跨板顶层长线，改由 IN2 平面 + 逐焊盘扇出；GND 扇出补齐；去耦 WARN 附注；DATA-APPROX-01 标出旧快照名义坐标；文案数值全部取自规则表）。示例板同步：`examples/usbhub/plan.json`、`examples/plan.json`（蓝桥杯 67 网络，L1/L2 去铜 + X1 禁走异网）与 playbook；`validate_samples.py` 9/9；单测 82 项（新增 `tests/test_plan.py` 27 项）全过。证据 `docs/evidence/plan-usbhub-2027-01-01.json`。
+- 2027-01-01：**W4 `xianling route` + `xianling check`**：新增 `xianling/eda.py`（lceda-pro CLI 画布桥：单动作 create_line / create_via / create_pour / delete / save + 动作前后快照 + 磁盘落盘屏障）、`xianling/journal.py`（`journal/0.2`：按 primitiveId 集合对账、同网切段 resplit 豁免、异网改写 collision 必回退、铜长/覆盖回读）、`xianling/route.py`（按 plan 逐段落笔、**一次一类动作**、先删后画、单动作失败回退重试、超次数整步回滚不留半截铜、`--stop-after N` 中断 + `--resume` 核对画布/账本一致后续跑、禁布区矩形外扩 + 45° 倒角绕行、`--paths` 落板级路径覆盖、收尾门禁 飞线=0 / 原生 DRC=0 / 官方等长 / 账本回读 / 离线合规 / 人工目检 TODO，状态 PASS/FAIL/UNKNOWN/NA 不静默跳过；sim 内存画布演练 + `--project`/`--session` 真实 EDA 双后端）、`xianling/check.py` + `rules/check_rules.json`（`check/0.1`：DATA-GEOM-01 / DRC-NATIVE-01 / WIDTH-CURRENT-01 / WIDTH-RULE-01 / SPACING-01 / ANGLE-01 直角 WARN 锐角 FAIL / DANGLING-01 / OVERLAP-01 / DIFF-IMP-01 / KEEPOUT-XTAL-01 / KEEPOUT-IND-01 / PLACE-DECAP-01，FAIL/WARN 必带 fix + objects；四态 PASS/WARN/FAIL/UNKNOWN，退出码 FAIL 1 / UNKNOWN 3 / 其余 0）；`schemas/journal.schema.json` 升 `journal/0.2`、新增 `schemas/check.schema.json`。**555 板真实 EDA 闭环**（lceda-pro 4.1.148，临时副本）：基线整理（拆旧铜 38 线+4 孔；修板框方向 `['R',280,20,...]`→`['R',280,1100,...]`，否则铺铜被板框裁空为 0 填充）→ `--stop-after 4` exit 3 中断（20 轮 / 20 线，对账 20↔20）→ `--resume` 续跑 exit 0（11 步全部 done、39 轮全 ok、0 重试 0 回退、35 线 3 过孔 1 铺铜、对账 39↔39、gates ratlines PASS(0) / drc PASS(0) / net_length NA / readback PASS / offline_check PASS(9/0/0/0) / manual TODO）；`check` 四态与负例：最终板 PASS、VCC 12→6mil FAIL（fix ≥12mil）、DRC 违规 FAIL、LEDA 45°→90° 直角 WARN、旧 555 板 26 条直角 WARN、缺 `--drc` UNKNOWN exit 3。真实运行中修掉两处：`LED1` 被 `KEEPOUT-IND-01` 误当电感（位号收紧为 `^L\d`）；`first_outline_ok` 接受 EasyEDA 矩形板框 `['R',x,y,w,h,0,0]`（铺铜直接用板框多边形）。示例同步：`examples/555/{plan,playbook,paths,journal,check}.json`；`scripts/validate_samples.py` 13/13；单测 **182 项**（新增 `tests/test_check.py` 54 项、`tests/test_route.py` 46 项）全过。证据 `docs/evidence/route-555-2027-01-01.json`、`check-555-negative-2027-01-01.json`、`route-555-journal-2027-01-01.json`、`route-555-partial-journal-2027-01-01.json`、`route-555-final-board-2027-01-01.json`。
 - 后续进度见 `docs/devlog.md`（每日追加）。
 
 ## 许可证

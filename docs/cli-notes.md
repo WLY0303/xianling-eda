@@ -361,3 +361,19 @@ format   (validate)
 - 写回并 `save()` 后重开工程回读：网络类 / 规则条目 / netRules / 差分对全部保留；555 板写入 12mil/10mil Track 规则与 12/24、16/28 过孔规则后，飞线 0、原生 DRC 0 违规（现有走线 10/12mil 与新规则一致）。
 - `save()` 后立即回读可能读到内存态，验证持久化必须**关会话重开**（本次已做，见 `docs/evidence/writeback-555-reopen-2026-12-30.json`）。
 - 注意：`open --path` 是直接打开目标工程；若嘉立创EDA 桌面端同时打开了该工程，两边内存态可能互相覆盖，写回前建议先关闭桌面端里的该工程（本次证据均在副本上执行）。
+
+## 16. W4 `route` / `check` 新用到的画布 API 实测（2027-01-01，lceda-pro 4.1.148）
+
+- **走线读几何**：`pcb_PrimitiveLine.getAll()` 逐条 `getState_PrimitiveId / getState_Net / getState_Layer / getState_StartX / getState_StartY / getState_EndX / getState_EndY / getState_LineWidth`（mil，全部可读）。
+- **过孔读几何**：`pcb_PrimitiveVia.getAll()` → `getState_PrimitiveId / getState_Net / getState_X / getState_Y / getState_HoleDiameter / getState_Diameter`。
+- **铺铜读状态**：`pcb_PrimitivePour.getAll()` → `getState_PrimitiveId / getState_Net / getState_Layer / getState_PourName`；铺铜填充数用 `const cr = await pour.getCopperRegion(); (cr && cr.getState_PourFills() || []).length`（**拿不到 cr 或 fills=0 表示没填上铜**）。
+- **焊盘几何**：`pcb_PrimitivePad.getAll()` → `getState_PadNumber / getState_Net / getState_X / getState_Y / getState_Layer / getState_Rotation / getState_Pad / getState_Hole`。`getState_Pad()` 形如 `['RECT',w,h,0]` / `['ELLIPSE',w,h,0]` / `['OVAL',w,h,0]` / `['POLYGON',[x,y,...]]`（POLYGON 取点集包围盒中心）；`getState_Hole()` 非空即通孔焊盘（U1.1 TH Pad 用 `getState_Hole` 判定为 through）。焊盘无位号 getter，按 `primitiveId` 前缀以器件 `pcb_PrimitiveComponent.getState_PrimitiveId()` 归属（器件有 `getState_Designator/X/Y/Layer/Rotation`）。
+- **板框读法**：`pcb_PrimitivePolyline.getAll()` 里 `getState_Layer() === 11` 的那条，`getState_Polygon()` 返回 `{polygon:['R',x,y,w,h,0,0]}`（矩形）或折线点列。
+- **铺铜创建 / 重建（beta）**：`pcb_PrimitivePour.create('GND', 2, poly, 'solid', false, 'BOT_GND', 0, 10, false)` 9 参数；`poly = eda.pcb_MathPolygon.createPolygon(['R', x, y, w, h, 0, 0])` 或点列 `[x0,y0,'L', x1,y1, x2,y2, ...]` 都能创建成功（返回对象）。创建后必须 `await eda.pcb_PrimitivePour.rebuildAllCopperRegions()`（返回按铺铜分组的数组，**长度 0 = 没生成铜区**）。
+  - **⚠ 铺铜是否填上取决于板框 layer 11 是否真的包住铺铜区域**：555 工程原板框 `['R',280,20,1120,1080,0,0]` 按 `'R'` 语义（y 为上边沿、向 −y 延伸）实际覆盖 `y∈[-1060,20]`，而器件/焊盘在 `y∈[344,950]` → 全部落在板框外；此时 `create` 照样返回成功、`rebuildAllCopperRegions()` 返回空、`getCopperRegion()` fills=0，飞线保持 3 条、DRC 报 5 条 `Connection Error (GND)`（焊盘/过孔与铺铜不连通），DRC/check 都只看到"铜不存在"。把板框改成 `['R',280,1100,1120,1080,0,0]`（覆盖 y 20..1100）后重建：`rebuildAllCopperRegions()` 长度 1、fills=5、飞线 0、DRC `[]`。
+  - 结论：**给板子铺铜前先用 `getCopperRegion().getState_PourFills()` 验证 fills>0**；铺铜不连通时先查板框方向，别急着怀疑网络/层号。
+- **删铜**：`pcb_PrimitiveLine.delete([ids])` / `pcb_PrimitiveVia.delete([ids])` / `pcb_PrimitivePour.delete([ids])` 传 id 数组，返回 `true`；`pcb_PrimitivePolyline.delete([id])` 可删板框重建（555 临时副本实测 38 线 + 4 过孔一次删除 → save → 重开 0 线 0 孔）。
+- **落盘屏障**：`await eda.pcb_Document.save()` 返回 `true`；磁盘侧以 `pcb/*.epcb2` 的 `(mtime, size)` 变化为证（本次路线 39 次成功动作 `disk.changed` 均为 `true`，文件大小逐步 179KB→188KB 级变化）。`--project` 打开的 headless 会话用完 `session close --session <S> --destroy`；`--session` 复用会话不关闭。
+- **DRC 返回**：无违规 `pcb_Drc.check(true,false,true)` 返回 `[]`；有违规返回数组（每项 `{errorType, ruleName, obj1:{typeName, suffix}, net, explanation:{str}, ...}`），本次铺铜未连通时 5 项全是 `Common | {obj1} is disconnected from other objects of the same network | SMD Pad(GND): C2_2 / TH Pad(GND): U1_1 / Via(GND): e8/e9/e10`。
+- **飞线**：`await eda.pcb_Document.startCalculatingRatline()` 后等待再 `getRatlines({limit: 1..1000})` → `{total, items, hasMore}`；改过板框/铺铜后必须重算再读，否则可能是旧缓存。
+- **铺铜/删铜后的 id**：本次真实落线 35 段 / 3 过孔 / 1 铺铜全程无交点切段（resplit 0、39↔39）；若同网 T 接会改写 id，以 `getAll()` 回读的 primitiveId 集合为准。

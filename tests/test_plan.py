@@ -589,12 +589,19 @@ class TestExampleBoards(unittest.TestCase):
         self.assertEqual(validate_plan(plan, rules, BOARD_LQ), [])
         self.assertEqual(validate_playbook(pb, plan, rules, BOARD_LQ), [])
 
-    def test_555_2layer_approx(self):
+    def test_555_2layer_real_geometry(self):
+        # 2027-01-01 W4：555 快照已升级为真实焊盘几何（含 x/y 与 pad 形状），不再按器件中心近似
         plan = build_plan(RULES_555, BOARD_555)
         self.assertEqual([l["name"] for l in plan["layer_plan"]["layers"]], ["Top", "Bottom"])
         self.assertEqual(plan["layer_plan"]["net_layers"]["VCC"]["route"], 1)
+        self.assertIsNone(plan["layer_plan"]["net_layers"]["GND"]["route"])   # 地走底层铺铜
+        self.assertEqual(plan["layer_plan"]["plane_map"], {"GND": 2})
         self.assertEqual(plan["keepouts"], [])
-        self.assertEqual([t["rule_id"] for t in plan["tips"] if t["severity"] == "WARN"], ["DATA-APPROX-01"])
+        # 坐标完整：不触发 DATA-APPROX-01，WARN 为 0
+        self.assertEqual([t["rule_id"] for t in plan["tips"] if t["severity"] == "WARN"], [])
+        self.assertEqual(plan["summary"]["tips_by_severity"], {"INFO": 3, "WARN": 0, "FAIL": 0})
+        # 3 个 SMD 地焊盘扇出（C1.2 / C2.2 / LED1.1；U1.1 为通孔免打孔）
+        self.assertEqual(plan["summary"]["steps_by_kind"], {"route": 6, "via": 3, "pour": 1, "finish": 1})
         self.assertEqual(validate_plan(plan, RULES_555, BOARD_555), [])
         pb = build_playbook(plan, RULES_555, BOARD_555)
         self.assertEqual(validate_playbook(pb, plan, RULES_555, BOARD_555), [])

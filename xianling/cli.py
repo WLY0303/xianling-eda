@@ -4,8 +4,8 @@
     rule  —— 阶段 2 (W2) 规则生成（已实现：网络类识别 + 叠层/载流/差分阻抗 → rules.json）
     annotate —— 原理图标注（已实现：功能分区名 + 差分阻抗/布线优先级/禁布区/电路提醒）
     plan  —— 阶段 3 (W3) 布线规划（已实现：phases/keepouts/tips/steps + playbook）
-    route —— 阶段 4 (W4) 辅助布线
-    check —— 阶段 4 (W4) 规则校验
+    route —— 阶段 4 (W4) 辅助布线（已实现：按 plan 逐段落笔 + 回读 + 账本 + 回退重试 + 续跑 + 收尾门禁）
+    check —— 阶段 4 (W4) 规则合规校验（已实现：四态 PASS/WARN/FAIL/UNKNOWN，缺数据报 UNKNOWN）
     mcp   —— 阶段 5 (W5) MCP 服务
 """
 from __future__ import annotations
@@ -71,20 +71,36 @@ def _build_parser() -> argparse.ArgumentParser:
     pl.set_defaults(phase="阶段 3 / W3")
 
     # route
-    rt = sub.add_parser("route", help="辅助布线：plan.json → 逐段落笔 + 回读 + 账本 + 校验")
+    rt = sub.add_parser("route", help="辅助布线：plan.json → 逐段落笔（每步回读/账本/回退重试/续跑）+ 收尾门禁")
     rt.add_argument("plan", help="plan.json")
-    rt.add_argument("--project", help=".eprj3 工程路径（提供则打开临时会话执行）")
-    rt.add_argument("--session", help="复用已打开的会话 id（与 --project 二选一）")
-    rt.add_argument("--apply-rules", metavar="RULES", help="落笔前先把 rules.json 写回工程")
-    rt.add_argument("--dry-run", action="store_true", help="只打印将执行的步骤，不落笔")
+    rt.add_argument("--rules", help="rules.json（按网络类取线宽/差分过孔；与 plan.rulesDigest 核对）")
+    rt.add_argument("--project", help=".eprj3 工程路径（打开 headless 会话执行；实验请用临时副本）")
+    rt.add_argument("--session", help="复用已打开的会话 id（与 --project 二选一；不关闭用户会话）")
+    rt.add_argument("--pcb", help="工程内 PCB 名称（默认第一块）")
+    rt.add_argument("--paths", metavar="PATH", help="落板级路径点覆盖 JSON（人工微调 waypoints/vias，按步序号）")
+    rt.add_argument("-o", "--out", default="journal.json", help="输出账本 journal.json")
+    rt.add_argument("--resume", action="store_true", help="从 --out 账本续跑（先核对画布与账本一致，再从下一步继续）")
+    rt.add_argument("--max-retries", type=int, default=2, help="单动作失败重试次数（默认 2）")
+    rt.add_argument("--on-error", choices=["stop", "continue"], default="stop", help="失败时停手或继续后续步骤（默认 stop）")
+    rt.add_argument("--stop-after", type=int, metavar="N", help="完成 N 步后停手（模拟中断，退出码 3），用于验证 --resume 续跑")
+    rt.add_argument("--dry-run", action="store_true", help="只打印将执行的动作，不落笔、不写账本")
+    rt.add_argument("--check-out", metavar="PATH", help="把收尾门禁里的离线合规检查报告写到该路径")
+    rt.add_argument("--apply-rules", metavar="RULES", help="落笔前先把 rules.json 写回工程（需 --project）")
+    rt.add_argument("--cli", help="lceda-pro 可执行文件路径（默认自动探测）")
     rt.set_defaults(phase="阶段 4 / W4")
 
     # check
-    ck = sub.add_parser("check", help="规则校验：对板快照做检查，四态输出 PASS/WARN/FAIL/UNKNOWN")
+    ck = sub.add_parser("check", help="规则合规校验：对板快照四态输出 PASS/WARN/FAIL/UNKNOWN（缺数据报 UNKNOWN，不算通过）")
     ck.add_argument("snapshot", help="板快照 board.json")
-    ck.add_argument("--rules", help="rules.json（校验供电线太细/差分/禁布区等规则合规项）")
-    ck.add_argument("--min-severity", default="WARN", choices=["INFO", "WARN", "FAIL", "UNKNOWN"])
+    ck.add_argument("--rules", help="rules.json（供电线太细/差分/禁布区/去耦等规则合规项）")
+    ck.add_argument("--drc", metavar="PATH", help="原生 DRC 结果 JSON（drc.json / pcb_Drc.check 原始返回 / route 账本 gates）")
+    ck.add_argument("--journal", metavar="PATH", help="route 账本 journal.json（取其中 gates 的原生 DRC 结果）")
+    ck.add_argument("--check-rules", help="校验规则表（默认 rules/check_rules.json）")
+    ck.add_argument("--plan-rules", help="规划规则表（默认 rules/plan_rules.json，用于禁布区/去耦阈值）")
+    ck.add_argument("--min-severity", default="WARN", choices=["PASS", "INFO", "WARN", "UNKNOWN", "FAIL"],
+                    help="终端明细打印门槛（默认 WARN；汇总行始终打印）")
     ck.add_argument("--json", action="store_true", help="输出 JSON")
+    ck.add_argument("-o", "--out", metavar="PATH", help="把校验报告写到该 JSON 文件")
     ck.set_defaults(phase="阶段 4 / W4")
 
     # mcp（独立协议适配层，转发到上面四个子命令）
@@ -312,6 +328,213 @@ def _cmd_plan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _write_text(path: str | Path, text: str) -> None:
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def _cmd_route(args: argparse.Namespace) -> int:
+    from .journal import dumps_journal, load_journal
+    from .plan import PlanError
+    from .route import (
+        EdaBackend,
+        RouteError,
+        SimBackend,
+        dumps_paths,
+        load_paths,
+        prepare_steps,
+        run_route,
+    )
+
+    try:
+        plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+        rules = json.loads(Path(args.rules).read_text(encoding="utf-8")) if args.rules else None
+        paths = None
+        if args.paths:
+            paths = load_paths(json.loads(Path(args.paths).read_text(encoding="utf-8")))
+        prepared = prepare_steps(plan, rules, paths)
+    except (RouteError, FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        print(f"xianling route: 错误：{e}", file=sys.stderr)
+        return 1
+
+    if args.dry_run:
+        print(f"route: dry-run（不落笔） plan {plan.get('planVersion')} / {len(prepared)} 步")
+        for prep in prepared:
+            if prep["kind"] == "route":
+                extra = ""
+                if prep["paths_overridden"]:
+                    extra += " [paths覆盖]"
+                if prep["detours"]:
+                    extra += f" [禁布绕行 {len(prep['detours'])} 处]"
+                if prep["diag_count"]:
+                    extra += f" [非45°斜段 {prep['diag_count']}]"
+                print(f"  step {prep['seq']:>2} {prep['kind']:<6} {prep['net']:<8} {prep['phase']:<3} "
+                      f"L{prep['layer']} W{prep['width']:g} -> {len(prep['ops'])} 段{extra}")
+            elif prep["kind"] == "via":
+                stub = "短桩+过孔" if prep["stub"] else "过孔"
+                print(f"  step {prep['seq']:>2} {prep['kind']:<6} {prep['net']:<8} {prep['phase']:<3} "
+                      f"{stub} -> ({prep['to'][0]:g},{prep['to'][1]:g}) {prep['via']['drill_mil']:g}/{prep['via']['diameter_mil']:g} L{prep['layer']}")
+            elif prep["kind"] == "pour":
+                b = prep["boundary"]
+                print(f"  step {prep['seq']:>2} {prep['kind']:<6} {prep['net']:<8} {prep['phase']:<3} "
+                      f"L{prep['layer']} {prep['name']} 范围 [{b[0]:g},{b[1]:g}]-[{b[2]:g},{b[3]:g}]")
+            else:
+                print(f"  step {prep['seq']:>2} {prep['kind']:<6} 收尾门禁（飞线/DRC/等长/回读/合规检查/目检）")
+        return 0
+
+    if args.project and args.session:
+        print("xianling route: --project 与 --session 只能二选一", file=sys.stderr)
+        return 2
+    if args.apply_rules and not args.project:
+        print("xianling route: --apply-rules 需要同时给 --project", file=sys.stderr)
+        return 2
+    if args.resume and not Path(args.out).exists():
+        print(f"xianling route: --resume 需要已有账本：{args.out}", file=sys.stderr)
+        return 2
+
+    session = None
+    backend = None
+    cli_path = args.cli
+    try:
+        if args.apply_rules:
+            from .writeback import WritebackError, apply_writeback, build_writeback_plan
+            rdoc = json.loads(Path(args.apply_rules).read_text(encoding="utf-8"))
+            wb_plan = build_writeback_plan(rdoc)
+            wb = apply_writeback(wb_plan, args.project, cli=args.cli)
+            if not wb.get("ok"):
+                print(f"xianling route: --apply-rules 写回失败：{wb.get('error')}", file=sys.stderr)
+                return 1
+            print(f"apply-rules: 已把 {args.apply_rules} 写回工程（回读校验通过）")
+
+        if args.project or args.session:
+            from .eda import Cli, EdaError, EdaSession, resolve_cli
+            exe = resolve_cli(cli_path)
+            if not exe:
+                print("xianling route: 找不到 lceda-pro 可执行文件，请用 --cli 指定", file=sys.stderr)
+                return 2
+            cli = Cli(exe)
+            try:
+                session = (EdaSession.open_project(cli, args.project, pcb=args.pcb) if args.project
+                           else EdaSession.attach(cli, args.session, pcb=args.pcb))
+            except EdaError as e:
+                print(f"xianling route: 打开工程/会话失败：{e}", file=sys.stderr)
+                return 1
+            backend = EdaBackend(session)
+            mode = "eda"
+            where = args.project or f"session:{args.session}"
+        else:
+            backend = SimBackend()
+            mode = "sim"
+            where = "sim（内存画布演练，未连接 EDA；真实落板请给 --project 或 --session）"
+
+        resume_journal = load_journal(args.out) if args.resume else None
+        journal = run_route(plan, rules, backend, paths=paths, max_retries=max(0, int(args.max_retries)),
+                            on_error=args.on_error, stop_after=args.stop_after,
+                            resume_journal=resume_journal, project=(args.project if args.project else None),
+                            mode=mode)
+    except (RouteError, PlanError, FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        print(f"xianling route: 错误：{e}", file=sys.stderr)
+        return 1
+    finally:
+        if session is not None:
+            try:
+                session.close()
+            except Exception:
+                pass
+
+    _write_text(args.out, dumps_journal(journal))
+    gates = journal.get("gates") or {}
+    if args.check_out and (gates.get("offline_check") or {}).get("report"):
+        _write_text(args.check_out, dumps_paths(gates["offline_check"]["report"]))
+
+    steps = journal["steps"]
+    done = [s for s in steps if s["status"] == "done"]
+    failed = [s for s in steps if s["status"] == "failed"]
+    rounds = journal["rounds"]
+    ok_rounds = [r for r in rounds if r["status"] == "ok"]
+    retries = sum(s["actions"]["retries"] for s in steps)
+    rollbacks = sum(s["actions"]["rollbacks"] for s in steps)
+    print(f"route: plan {len(prepared)} 步 -> {args.out}（backend={mode}，{where}）")
+    for s in steps:
+        a = s["actions"]
+        extra = f"，重试 {a['retries']}" if a["retries"] else ""
+        extra += f"，回退 {a['rollbacks']}" if a["rollbacks"] else ""
+        extra += f"，先删后画删 {a['deleted']}" if a["deleted"] else ""
+        if s["status"] == "done":
+            print(f"  step {s['seq']:>2} {s['kind']:<6} {s['net'] or '-':<8} {s['phase']:<3} 完成："
+                  f"线 {a['lines']} / 孔 {a['vias']} / 铜 {a['pours']}{extra}")
+        else:
+            print(f"  step {s['seq']:>2} {s['kind']:<6} {s['net'] or '-':<8} {s['phase']:<3} 失败：{s.get('error')}{extra}")
+    fin = journal.get("final") or {}
+    rec = fin.get("reconcile") or {}
+    print(f"rounds: {len(rounds)}（ok {len(ok_rounds)} / failed {len(rounds) - len(ok_rounds)}）；重试 {retries}；回退 {rollbacks}")
+    print(f"final: lines {fin.get('lineCount')} / vias {fin.get('viaCount')} / pours {fin.get('pourCount')}；"
+          f"对账 {'OK' if rec.get('ok') else 'FAIL'}（账本 {rec.get('ledgerIds')} id ↔ 画布 {rec.get('actualIds')} id，"
+          f"切段豁免 {rec.get('resplit_total')}，missing {len(rec.get('missing') or [])}，unexpected {len(rec.get('unexpected') or [])}）")
+    if gates:
+        gl = " | ".join(f"{k} {gates[k]['status']}" for k in
+                        ("ratlines", "drc", "net_length", "readback", "offline_check", "manual") if k in gates)
+        print("gates: " + gl)
+        ng = gates.get("net_length") or {}
+        for row in ng.get("pairs") or []:
+            print(f"  net_length {row['pair']}: P={row.get('p')} N={row.get('n')} Δ={row.get('delta_mil')}mil -> {row['status']}")
+        oc = gates.get("offline_check") or {}
+        if oc.get("status") in ("WARN", "FAIL", "UNKNOWN"):
+            for it in oc.get("items") or []:
+                print(f"  check [{it['status']}] {it['rule_id']}: {it['message']}")
+    print(f"result: {'OK' if journal['ok'] else ('INTERRUPTED（可 --resume 续跑）' if journal.get('interrupted') and not failed else 'FAILED')}"
+          f"（步骤 {len(done)}/{len(prepared)} 完成）")
+    if journal["ok"]:
+        return 0
+    if args.stop_after is not None and not failed:
+        return 3
+    return 1
+
+
+def _cmd_check(args: argparse.Namespace) -> int:
+    from .check import CheckError, load_check_rules, report_text, run_checks
+    from .plan import load_plan_rules
+
+    try:
+        snapshot = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+        rules = json.loads(Path(args.rules).read_text(encoding="utf-8")) if args.rules else None
+        drc = None
+        if args.drc:
+            drc = json.loads(Path(args.drc).read_text(encoding="utf-8"))
+            if isinstance(drc, dict) and "groups" not in drc and "violations" not in drc and "leaves" not in drc:
+                drc = drc.get("drc", drc)
+        if args.journal and drc is None:
+            jr = json.loads(Path(args.journal).read_text(encoding="utf-8"))
+            g = (jr.get("gates") or {}).get("drc")
+            if g is not None:
+                drc = {"violations": g.get("violations") if g.get("violations") is not None else -1,
+                       "details": g.get("leaves") or []}
+                if g.get("status") == "UNKNOWN":
+                    drc = None
+        cr = load_check_rules(args.check_rules)
+        pr = load_plan_rules(args.plan_rules) if args.plan_rules else None
+        report = run_checks(snapshot, rules=rules, drc=drc, check_rules=cr, plan_rules=pr)
+    except (CheckError, FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        print(f"xianling check: 错误：{e}", file=sys.stderr)
+        return 2
+
+    if args.out:
+        _write_text(args.out, json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+    else:
+        print(report_text(report, args.min_severity))
+    if args.out and not args.json:
+        print(f"report: {args.out}")
+    if report["overall"] == "FAIL":
+        return 1
+    if report["overall"] == "UNKNOWN":
+        return 3
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -324,6 +547,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_annotate(args)
     if args.command == "plan":
         return _cmd_plan(args)
+    if args.command == "route":
+        return _cmd_route(args)
+    if args.command == "check":
+        return _cmd_check(args)
     print(f"xianling {args.command}: " + _STUB.format(phase=args.phase), file=sys.stderr)
     return 2
 

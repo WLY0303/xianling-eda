@@ -1,0 +1,283 @@
+{
+ "evidence": "W4 check four-state verification (PASS / WARN / FAIL / UNKNOWN) + real board negatives",
+ "date": "2027-01-01",
+ "rules": "docs/evidence/rule-555-2026-12-30.json",
+ "checkRules": "rules/check_rules.json",
+ "cases": [
+  {
+   "name": "final_real_board",
+   "description": "真实 route 落笔后的最终板快照",
+   "command": "python -m xianling check docs/evidence/route-555-final-board-2027-01-01.json --rules docs/evidence/rule-555-2026-12-30.json --drc out/drc_empty.json --json -o examples/555/check.json",
+   "exitCode": 0,
+   "overall": "PASS",
+   "counts": {
+    "PASS": 9,
+    "WARN": 0,
+    "FAIL": 0,
+    "UNKNOWN": 0
+   }
+  },
+  {
+   "name": "neg_thin_vcc",
+   "description": "最终快照上把 VCC 8 段走线由 12mil 改 6mil",
+   "command": "python -m xianling check out/neg_thin.json --rules ... --drc out/drc_empty.json --json",
+   "exitCode": 1,
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 7,
+    "WARN": 0,
+    "FAIL": 2,
+    "UNKNOWN": 0
+   },
+   "items": [
+    {
+     "rule_id": "WIDTH-CURRENT-01",
+     "status": "FAIL",
+     "message": "VCC（1A）有 8/8 段走线宽 6mil < 规则要求 12mil（IPC-2221-W-EXT, PROC-MIN-W, PROC-MIN-S, PROC-VIA）",
+     "fix": "把 VCC 走线加宽到 ≥12mil（按 1A/外层 IPC-2221 ΔT10 计算）；或换 2oz 铜 / 多根并行分流后重生成规则"
+    },
+    {
+     "rule_id": "WIDTH-RULE-01",
+     "status": "FAIL",
+     "message": "VCC（power）有 8/8 段走线宽 6mil < 规则 width_mil 12mil",
+     "fix": "把 VCC 走线加宽到 12mil（规则来源：IPC-2221-W-EXT, PROC-MIN-W, PROC-MIN-S, PROC-VIA）"
+    }
+   ]
+  },
+  {
+   "name": "neg_right_angle",
+   "description": "最终快照上把 LEDA 45° 斜段改成 90° 直角折线（两个正交段）",
+   "command": "python -m xianling check out/neg_right_angle.json --rules ... --drc out/drc_empty.json --json",
+   "exitCode": 0,
+   "overall": "WARN",
+   "counts": {
+    "PASS": 8,
+    "WARN": 1,
+    "FAIL": 0,
+    "UNKNOWN": 0
+   },
+   "items": [
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "LEDA 在 (1029.7,440) 直角/近直角转弯 90.0°（line:neg-ra-a×line:neg-ra-b，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    }
+   ]
+  },
+  {
+   "name": "neg_native_drc",
+   "description": "最终快照 + 原生 DRC 报 1 条 VCC 间距违规（--drc out/drc_bad.json）",
+   "command": "python -m xianling check docs/evidence/route-555-final-board-2027-01-01.json --rules ... --drc out/drc_bad.json --json",
+   "exitCode": 1,
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 8,
+    "WARN": 0,
+    "FAIL": 1,
+    "UNKNOWN": 0
+   },
+   "items": [
+    {
+     "rule_id": "DRC-NATIVE-01",
+     "status": "FAIL",
+     "message": "原生 DRC 违规：Clearance Error | Clearance Error: Track to Track 4mil < 6mil | Track(VCC): neg",
+     "fix": "按 DRC 报告定位到对象后修正（先删后画，见 docs/pcb-routing-sop.md §6）"
+    }
+   ]
+  },
+  {
+   "name": "neg_missing_drc",
+   "description": "未提供 --drc（缺数据必须报 UNKNOWN，不静默通过）",
+   "command": "python -m xianling check docs/evidence/route-555-final-board-2027-01-01.json --rules ... --json",
+   "exitCode": 3,
+   "overall": "UNKNOWN",
+   "counts": {
+    "PASS": 8,
+    "WARN": 0,
+    "FAIL": 0,
+    "UNKNOWN": 1
+   },
+   "items": [
+    {
+     "rule_id": "DRC-NATIVE-01",
+     "status": "UNKNOWN",
+     "message": "未提供原生 DRC 结果（pcb_Drc.check），不能把“没查到”当成通过",
+     "fix": "先重算飞线（startCalculatingRatline）再 pcb_Drc.check(true,false,true)，结果用 --drc 传入或由 route 账本 gates 带入"
+    }
+   ]
+  },
+  {
+   "name": "real_old_555_board",
+   "description": "未重布的 555 原快照（38 线 / 4 孔旧布线）",
+   "command": "python -m xianling check examples/555/board.json --rules ... --drc out/drc_empty.json --json",
+   "exitCode": 0,
+   "overall": "WARN",
+   "counts": {
+    "PASS": 8,
+    "WARN": 26,
+    "FAIL": 0,
+    "UNKNOWN": 0
+   },
+   "items": [
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "CONT 在 (1022.4,655.5) 直角/近直角转弯 90.0°（line:4f351cee60b98bfd×line:9cd0346968b69801，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "DIS 在 (629.7,800) 直角/近直角转弯 90.0°（line:b5cce3bc867fb5d7×line:66911bf656511a6b，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "DIS 在 (629.7,950) 直角/近直角转弯 90.0°（line:66911bf656511a6b×line:4875b3dd85106202，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "DIS 在 (650,800) 直角/近直角转弯 90.0°（line:d29e3b1bf3b9f38c×line:b5cce3bc867fb5d7，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "GND 在 (1110,80) 直角/近直角转弯 90.0°（line:60cdb292d196b69a×line:d3e0dc1aef345c3c，层 2）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "GND 在 (1110,80) 直角/近直角转弯 90.0°（line:60cdb292d196b69a×line:df51b91cd2b6c2ae，层 2）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "GND 在 (1240,80) 直角/近直角转弯 90.0°（line:a5cc0298fe478678×line:df51b91cd2b6c2ae，层 2）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "GND 在 (480,80) 直角/近直角转弯 90.0°（line:0c5ec5b6259d2346×line:64f81162a655983c，层 2）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "GND 在 (550,80) 直角/近直角转弯 90.0°（line:394f6c518189b777×line:64f81162a655983c，层 2）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "GND 在 (550,80) 直角/近直角转弯 90.0°（line:394f6c518189b777×line:d3e0dc1aef345c3c，层 2）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "LEDA 在 (1029.7,420) 直角/近直角转弯 90.0°（line:957d55af58b30f4e×line:c6f5a81ef3a52df8，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "LEDA 在 (1329.5,420) 直角/近直角转弯 90.0°（line:c6f5a81ef3a52df8×line:6f3130922114225a，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "OUT 在 (750,250) 直角/近直角转弯 90.0°（line:4624ca99f53fd6d9×line:7b8408fa7e148311，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "OUT 在 (970.3,250) 直角/近直角转弯 90.0°（line:7b8408fa7e148311×line:74c44ff67bc9dbbd，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (360,1000) 直角/近直角转弯 90.0°（line:7f917f06ffe08dbf×line:c7c430e586a0aeaa，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (360,250) 直角/近直角转弯 90.0°（line:9937a0873f894225×line:3b600abed5337d59，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (360,500) 直角/近直角转弯 90.0°（line:a5c3094f128e8efa×line:3b600abed5337d59，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (360,500) 直角/近直角转弯 90.0°（line:a5c3094f128e8efa×line:c7c430e586a0aeaa，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (650,250) 直角/近直角转弯 90.0°（line:ac7b49a64f6715c3×line:9937a0873f894225，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (750,1000) 直角/近直角转弯 90.0°（line:7f917f06ffe08dbf×line:0564651ca983924c，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (750,950) 直角/近直角转弯 90.0°（line:3635fc9dd352bc5c×line:88a144e5fd81d75d，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "THRES 在 (750,950) 直角/近直角转弯 90.0°（line:88a144e5fd81d75d×line:0564651ca983924c，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "VCC 在 (550,600) 直角/近直角转弯 90.0°（line:3c1961403529dc33×line:399a86b06a6faacc，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "VCC 在 (550,800) 直角/近直角转弯 90.0°（line:d73ff6ded10b77b6×line:77c2258bb40185f0，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "VCC 在 (900,344.5) 直角/近直角转弯 90.0°（line:60c3b5fe63304d9f×line:9042879a78793064，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    },
+    {
+     "rule_id": "ANGLE-01",
+     "status": "WARN",
+     "message": "VCC 在 (900,600) 直角/近直角转弯 90.0°（line:399a86b06a6faacc×line:60c3b5fe63304d9f，层 1）",
+     "fix": "折点切 45° 倒角（如 10–15mil 倒角）或改 45° 折线"
+    }
+   ],
+   "note": "26 条 ANGLE-01 WARN 全部是旧布线的 90° 直角（逐条带 fix）"
+  }
+ ]
+}

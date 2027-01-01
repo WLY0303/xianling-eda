@@ -1,0 +1,3131 @@
+{
+ "journalVersion": "journal/0.2",
+ "tool": "xianling route",
+ "planVersion": "plan/0.2",
+ "planDigest": "sha256:f6bbc39c98ba8d2c",
+ "rulesDigest": "sha256:b5467c21e3f0710b",
+ "boardDigest": "sha256:d1cd80407621b6a8",
+ "project": "C:/Users/WLY/AppData/Local/Temp/w4probe/proj555/线灵555练习板.eprj3",
+ "mode": "eda",
+ "options": {
+  "pathsDigest": "sha256:9463ea1e56d89d33",
+  "max_retries": 2,
+  "on_error": "stop"
+ },
+ "baseline": {
+  "nets": {},
+  "lineCount": 0,
+  "viaCount": 0,
+  "pourCount": 0,
+  "state": {
+   "lines": {},
+   "vias": {},
+   "pours": {}
+  }
+ },
+ "steps": [
+  {
+   "seq": 1,
+   "kind": "route",
+   "net": "VCC",
+   "class": "power",
+   "phase": "P0",
+   "status": "done",
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "detours": [],
+   "paths_overridden": true,
+   "actions": {
+    "segments": 8,
+    "lines": 8,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 2,
+   "kind": "route",
+   "net": "CONT",
+   "class": "signal",
+   "phase": "P4",
+   "status": "done",
+   "rounds": [
+    9,
+    10
+   ],
+   "detours": [],
+   "paths_overridden": true,
+   "actions": {
+    "segments": 2,
+    "lines": 2,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 3,
+   "kind": "route",
+   "net": "DIS",
+   "class": "signal",
+   "phase": "P4",
+   "status": "done",
+   "rounds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "detours": [],
+   "paths_overridden": true,
+   "actions": {
+    "segments": 5,
+    "lines": 5,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 4,
+   "kind": "route",
+   "net": "LEDA",
+   "class": "signal",
+   "phase": "P4",
+   "status": "done",
+   "rounds": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "detours": [],
+   "paths_overridden": true,
+   "actions": {
+    "segments": 5,
+    "lines": 5,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 5,
+   "kind": "route",
+   "net": "OUT",
+   "class": "signal",
+   "phase": "P4",
+   "status": "done",
+   "rounds": [
+    21,
+    22,
+    23
+   ],
+   "detours": [],
+   "paths_overridden": true,
+   "actions": {
+    "segments": 3,
+    "lines": 3,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 6,
+   "kind": "route",
+   "net": "THRES",
+   "class": "signal",
+   "phase": "P4",
+   "status": "done",
+   "rounds": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "detours": [],
+   "paths_overridden": true,
+   "actions": {
+    "segments": 9,
+    "lines": 9,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 7,
+   "kind": "via",
+   "net": "GND",
+   "class": "ground",
+   "phase": "P5",
+   "status": "done",
+   "rounds": [
+    33,
+    34
+   ],
+   "detours": [],
+   "paths_overridden": false,
+   "actions": {
+    "segments": 0,
+    "lines": 1,
+    "vias": 1,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 8,
+   "kind": "via",
+   "net": "GND",
+   "class": "ground",
+   "phase": "P5",
+   "status": "done",
+   "rounds": [
+    35,
+    36
+   ],
+   "detours": [],
+   "paths_overridden": false,
+   "actions": {
+    "segments": 0,
+    "lines": 1,
+    "vias": 1,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 9,
+   "kind": "via",
+   "net": "GND",
+   "class": "ground",
+   "phase": "P5",
+   "status": "done",
+   "rounds": [
+    37,
+    38
+   ],
+   "detours": [],
+   "paths_overridden": false,
+   "actions": {
+    "segments": 0,
+    "lines": 1,
+    "vias": 1,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 10,
+   "kind": "pour",
+   "net": "GND",
+   "class": "ground",
+   "phase": "P5",
+   "status": "done",
+   "rounds": [
+    39
+   ],
+   "detours": [],
+   "paths_overridden": false,
+   "actions": {
+    "segments": 0,
+    "lines": 0,
+    "vias": 0,
+    "pours": 1,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 11,
+   "kind": "finish",
+   "net": "",
+   "class": "",
+   "phase": "P5",
+   "status": "done",
+   "rounds": [],
+   "detours": [],
+   "paths_overridden": false,
+   "actions": {
+    "segments": 0,
+    "lines": 0,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   },
+   "gates_ok": true,
+   "gates": {
+    "ratlines": "PASS",
+    "drc": "PASS",
+    "net_length": "NA",
+    "readback": "PASS",
+    "offline_check": "PASS",
+    "manual": "TODO"
+   }
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 850.0,
+    "y1": 344.5,
+    "x2": 850.0,
+    "y2": 219.0,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "06903b5eb70702e1"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 125.5,
+    "total_mil": 125.5,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 125.5,
+    "delta_net_mil": 125.5,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 1,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805072.233117,
+      179926
+     ]
+    }
+   }
+  },
+  {
+   "round": 2,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 850.0,
+    "y1": 219.0,
+    "x2": 825.5,
+    "y2": 194.5,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "0a875888b2f67e31"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 34.648,
+    "total_mil": 34.648,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 34.648,
+    "delta_net_mil": 34.648,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 2,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805074.3174462,
+      180131
+     ]
+    }
+   }
+  },
+  {
+   "round": 3,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 825.5,
+    "y1": 194.5,
+    "x2": 504.5,
+    "y2": 194.5,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "be73283d116c6f26"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 321.0,
+    "total_mil": 321.0,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 321.0,
+    "delta_net_mil": 321.0,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 3,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805076.4434297,
+      180340
+     ]
+    }
+   }
+  },
+  {
+   "round": 4,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 504.5,
+    "y1": 194.5,
+    "x2": 480.0,
+    "y2": 219.0,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "489b3512aeb3693c"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 34.648,
+    "total_mil": 34.648,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 34.648,
+    "delta_net_mil": 34.648,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 4,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805078.3776488,
+      180545
+     ]
+    }
+   }
+  },
+  {
+   "round": 5,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 480.0,
+    "y1": 219.0,
+    "x2": 480.0,
+    "y2": 585.5,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "f96afb4d73c81e29"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 366.5,
+    "total_mil": 366.5,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 366.5,
+    "delta_net_mil": 366.5,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 5,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805080.3147125,
+      180748
+     ]
+    }
+   }
+  },
+  {
+   "round": 6,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 480.0,
+    "y1": 585.5,
+    "x2": 550.0,
+    "y2": 655.5,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "d0a7e48ba5c38d8e"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 98.995,
+    "total_mil": 98.995,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 98.995,
+    "delta_net_mil": 98.995,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 6,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805082.3377476,
+      180953
+     ]
+    }
+   }
+  },
+  {
+   "round": 7,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 550.0,
+    "y1": 655.5,
+    "x2": 550.0,
+    "y2": 779.7,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "bee2232a44186c55"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 124.2,
+    "total_mil": 124.2,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 124.2,
+    "delta_net_mil": 124.2,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 7,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805084.2847292,
+      181158
+     ]
+    }
+   }
+  },
+  {
+   "round": 8,
+   "step": 1,
+   "phase": "P0",
+   "net": "VCC",
+   "op": "line",
+   "params": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 550.0,
+    "y1": 779.7,
+    "x2": 570.3,
+    "y2": 800.0,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "8029728e29d048a9"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 28.709,
+    "total_mil": 28.709,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 28.709,
+    "delta_net_mil": 28.709,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 8,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805086.2866518,
+      181363
+     ]
+    }
+   }
+  },
+  {
+   "round": 9,
+   "step": 2,
+   "phase": "P4",
+   "net": "CONT",
+   "op": "line",
+   "params": {
+    "net": "CONT",
+    "layer": 1,
+    "x1": 850.0,
+    "y1": 655.5,
+    "x2": 977.9,
+    "y2": 655.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "a31f021146149a8b"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 127.9,
+    "total_mil": 127.9,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 127.9,
+    "delta_net_mil": 127.9,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 9,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805089.8742447,
+      181571
+     ]
+    }
+   }
+  },
+  {
+   "round": 10,
+   "step": 2,
+   "phase": "P4",
+   "net": "CONT",
+   "op": "line",
+   "params": {
+    "net": "CONT",
+    "layer": 1,
+    "x1": 977.9,
+    "y1": 655.5,
+    "x2": 1022.4,
+    "y2": 700.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "b712006124ff4fef"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 62.933,
+    "total_mil": 62.933,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 62.933,
+    "delta_net_mil": 62.933,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 10,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805091.7705271,
+      181780
+     ]
+    }
+   }
+  },
+  {
+   "round": 11,
+   "step": 3,
+   "phase": "P4",
+   "net": "DIS",
+   "op": "line",
+   "params": {
+    "net": "DIS",
+    "layer": 1,
+    "x1": 650.0,
+    "y1": 655.5,
+    "x2": 650.0,
+    "y2": 779.7,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "ae93b2f4fb13e710"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 124.2,
+    "total_mil": 124.2,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 124.2,
+    "delta_net_mil": 124.2,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 11,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805095.185125,
+      181985
+     ]
+    }
+   }
+  },
+  {
+   "round": 12,
+   "step": 3,
+   "phase": "P4",
+   "net": "DIS",
+   "op": "line",
+   "params": {
+    "net": "DIS",
+    "layer": 1,
+    "x1": 650.0,
+    "y1": 779.7,
+    "x2": 629.7,
+    "y2": 800.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "7a11aac81f650a03"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 28.709,
+    "total_mil": 28.709,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 28.709,
+    "delta_net_mil": 28.709,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 12,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805097.1803246,
+      182190
+     ]
+    }
+   }
+  },
+  {
+   "round": 13,
+   "step": 3,
+   "phase": "P4",
+   "net": "DIS",
+   "op": "line",
+   "params": {
+    "net": "DIS",
+    "layer": 1,
+    "x1": 629.7,
+    "y1": 800.0,
+    "x2": 629.7,
+    "y2": 928.3,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "e7b004735f179fe9"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 128.3,
+    "total_mil": 128.3,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 128.3,
+    "delta_net_mil": 128.3,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 13,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805099.0532217,
+      182397
+     ]
+    }
+   }
+  },
+  {
+   "round": 14,
+   "step": 3,
+   "phase": "P4",
+   "net": "DIS",
+   "op": "line",
+   "params": {
+    "net": "DIS",
+    "layer": 1,
+    "x1": 629.7,
+    "y1": 928.3,
+    "x2": 651.4,
+    "y2": 950.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "5d7c5aa0b208a8ba"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 30.688,
+    "total_mil": 30.688,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 30.688,
+    "delta_net_mil": 30.688,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 14,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805101.0413396,
+      182604
+     ]
+    }
+   }
+  },
+  {
+   "round": 15,
+   "step": 3,
+   "phase": "P4",
+   "net": "DIS",
+   "op": "line",
+   "params": {
+    "net": "DIS",
+    "layer": 1,
+    "x1": 651.4,
+    "y1": 950.0,
+    "x2": 690.3,
+    "y2": 950.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "bed98732a0b38227"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 38.9,
+    "total_mil": 38.9,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 38.9,
+    "delta_net_mil": 38.9,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 15,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805102.9252007,
+      182809
+     ]
+    }
+   }
+  },
+  {
+   "round": 16,
+   "step": 4,
+   "phase": "P4",
+   "net": "LEDA",
+   "op": "line",
+   "params": {
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1029.7,
+    "y1": 344.5,
+    "x2": 1029.7,
+    "y2": 415.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "ac2cf19b58aa0bbf"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.5,
+    "total_mil": 70.5,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.5,
+    "delta_net_mil": 70.5,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 16,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805106.2318916,
+      183019
+     ]
+    }
+   }
+  },
+  {
+   "round": 17,
+   "step": 4,
+   "phase": "P4",
+   "net": "LEDA",
+   "op": "line",
+   "params": {
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1029.7,
+    "y1": 415.0,
+    "x2": 1054.7,
+    "y2": 440.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "81d306caf75b8a37"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 35.355,
+    "total_mil": 35.355,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 35.355,
+    "delta_net_mil": 35.355,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 17,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805108.208762,
+      183227
+     ]
+    }
+   }
+  },
+  {
+   "round": 18,
+   "step": 4,
+   "phase": "P4",
+   "net": "LEDA",
+   "op": "line",
+   "params": {
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1054.7,
+    "y1": 440.0,
+    "x2": 1304.5,
+    "y2": 440.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "1e85e1f78d8e8299"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 249.8,
+    "total_mil": 249.8,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 249.8,
+    "delta_net_mil": 249.8,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 18,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805110.1116438,
+      183435
+     ]
+    }
+   }
+  },
+  {
+   "round": 19,
+   "step": 4,
+   "phase": "P4",
+   "net": "LEDA",
+   "op": "line",
+   "params": {
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1304.5,
+    "y1": 440.0,
+    "x2": 1329.5,
+    "y2": 415.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "16612e52b6964ac4"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 35.355,
+    "total_mil": 35.355,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 35.355,
+    "delta_net_mil": 35.355,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 19,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805111.993935,
+      183643
+     ]
+    }
+   }
+  },
+  {
+   "round": 20,
+   "step": 4,
+   "phase": "P4",
+   "net": "LEDA",
+   "op": "line",
+   "params": {
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1329.5,
+    "y1": 415.0,
+    "x2": 1329.5,
+    "y2": 344.6,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "82d1e8a212968792"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.4,
+    "total_mil": 70.4,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.4,
+    "delta_net_mil": 70.4,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 20,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805113.9330344,
+      183853
+     ]
+    }
+   }
+  },
+  {
+   "round": 21,
+   "step": 5,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "line",
+   "params": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 344.5,
+    "x2": 800.0,
+    "y2": 394.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "3a2b3ba866b3bf7f"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.711,
+    "total_mil": 70.711,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.711,
+    "delta_net_mil": 70.711,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 21,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805143.475772,
+      184058
+     ]
+    }
+   }
+  },
+  {
+   "round": 22,
+   "step": 5,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "line",
+   "params": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 800.0,
+    "y1": 394.5,
+    "x2": 920.3,
+    "y2": 394.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "b59263f7688513df"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 120.3,
+    "total_mil": 120.3,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 120.3,
+    "delta_net_mil": 120.3,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 22,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805145.371537,
+      184265
+     ]
+    }
+   }
+  },
+  {
+   "round": 23,
+   "step": 5,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "line",
+   "params": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 920.3,
+    "y1": 394.5,
+    "x2": 970.3,
+    "y2": 344.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "7e8ff6bb7270b610"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.711,
+    "total_mil": 70.711,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.711,
+    "delta_net_mil": 70.711,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 23,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805147.2411234,
+      184474
+     ]
+    }
+   }
+  },
+  {
+   "round": 24,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 320.6,
+    "y1": 500.0,
+    "x2": 300.0,
+    "y2": 520.6,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "28711bb46acd14d1"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 29.133,
+    "total_mil": 29.133,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 29.133,
+    "delta_net_mil": 29.133,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 24,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805150.6406293,
+      184681
+     ]
+    }
+   }
+  },
+  {
+   "round": 25,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 300.0,
+    "y1": 520.6,
+    "x2": 300.0,
+    "y2": 700.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "629ddb108da29dd4"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 179.4,
+    "total_mil": 179.4,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 179.4,
+    "delta_net_mil": 179.4,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 25,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805152.5971844,
+      184886
+     ]
+    }
+   }
+  },
+  {
+   "round": 26,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 300.0,
+    "y1": 700.0,
+    "x2": 600.0,
+    "y2": 1000.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "6befed90c9af8cef"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 424.264,
+    "total_mil": 424.264,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 424.264,
+    "delta_net_mil": 424.264,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 26,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805154.5214787,
+      185090
+     ]
+    }
+   }
+  },
+  {
+   "round": 27,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 600.0,
+    "y1": 1000.0,
+    "x2": 699.7,
+    "y2": 1000.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "9b083f60e254c2f9"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 99.7,
+    "total_mil": 99.7,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 99.7,
+    "delta_net_mil": 99.7,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 27,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805156.5418282,
+      185297
+     ]
+    }
+   }
+  },
+  {
+   "round": 28,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 699.7,
+    "y1": 1000.0,
+    "x2": 749.7,
+    "y2": 950.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "df0276c1af9bfcb7"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.711,
+    "total_mil": 70.711,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.711,
+    "delta_net_mil": 70.711,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 28,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805158.4250872,
+      185505
+     ]
+    }
+   }
+  },
+  {
+   "round": 29,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 749.7,
+    "y1": 950.0,
+    "x2": 750.0,
+    "y2": 655.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "84fb20e1f2c98641"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 294.5,
+    "total_mil": 294.5,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 294.5,
+    "delta_net_mil": 294.5,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 29,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805160.4929235,
+      185712
+     ]
+    }
+   }
+  },
+  {
+   "round": 30,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 655.5,
+    "x2": 700.0,
+    "y2": 605.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "094276265961733b"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.711,
+    "total_mil": 70.711,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.711,
+    "delta_net_mil": 70.711,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 30,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805162.4359288,
+      185919
+     ]
+    }
+   }
+  },
+  {
+   "round": 31,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 700.0,
+    "y1": 605.5,
+    "x2": 700.0,
+    "y2": 394.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "2aed0d2bb581cbab"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 211.0,
+    "total_mil": 211.0,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 211.0,
+    "delta_net_mil": 211.0,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 31,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805164.496097,
+      186126
+     ]
+    }
+   }
+  },
+  {
+   "round": 32,
+   "step": 6,
+   "phase": "P4",
+   "net": "THRES",
+   "op": "line",
+   "params": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 700.0,
+    "y1": 394.5,
+    "x2": 650.0,
+    "y2": 344.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "28763847aee4a996"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.711,
+    "total_mil": 70.711,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.711,
+    "delta_net_mil": 70.711,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 32,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805166.500904,
+      186333
+     ]
+    }
+   }
+  },
+  {
+   "round": 33,
+   "step": 7,
+   "phase": "P5",
+   "net": "GND",
+   "op": "line",
+   "params": {
+    "net": "GND",
+    "layer": 1,
+    "x1": 399.4,
+    "y1": 500.0,
+    "x2": 429.4,
+    "y2": 500.0,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "31630cc795d200ae"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 30.0,
+    "total_mil": 30.0,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 30.0,
+    "delta_net_mil": 30.0,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 33,
+     "vias": 0,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805169.24924,
+      186538
+     ]
+    }
+   }
+  },
+  {
+   "round": 34,
+   "step": 7,
+   "phase": "P5",
+   "net": "GND",
+   "op": "via",
+   "params": {
+    "net": "GND",
+    "x": 429.4,
+    "y": 500.0,
+    "hole": 12.0,
+    "diameter": 24.0
+   },
+   "attempt": 1,
+   "add": [
+    "3217e26c9087b2e6"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "via_at_target": true,
+    "via_id": "3217e26c9087b2e6",
+    "created": null
+   },
+   "status": "ok",
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 33,
+     "vias": 1,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805171.291896,
+      186852
+     ]
+    }
+   }
+  },
+  {
+   "round": 35,
+   "step": 8,
+   "phase": "P5",
+   "net": "GND",
+   "op": "line",
+   "params": {
+    "net": "GND",
+    "layer": 1,
+    "x1": 1077.6,
+    "y1": 700.0,
+    "x2": 1107.6,
+    "y2": 700.0,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "20f0f5123ccfca5f"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 30.0,
+    "total_mil": 30.0,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 30.0,
+    "delta_net_mil": 30.0,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 34,
+     "vias": 1,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805174.1639073,
+      187059
+     ]
+    }
+   }
+  },
+  {
+   "round": 36,
+   "step": 8,
+   "phase": "P5",
+   "net": "GND",
+   "op": "via",
+   "params": {
+    "net": "GND",
+    "x": 1107.6,
+    "y": 700.0,
+    "hole": 12.0,
+    "diameter": 24.0
+   },
+   "attempt": 1,
+   "add": [
+    "a212f0b98126c3b8"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "via_at_target": true,
+    "via_id": "a212f0b98126c3b8",
+    "created": null
+   },
+   "status": "ok",
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 34,
+     "vias": 2,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805176.1931174,
+      187374
+     ]
+    }
+   }
+  },
+  {
+   "round": 37,
+   "step": 9,
+   "phase": "P5",
+   "net": "GND",
+   "op": "line",
+   "params": {
+    "net": "GND",
+    "layer": 1,
+    "x1": 1270.5,
+    "y1": 344.4,
+    "x2": 1240.5,
+    "y2": 344.4,
+    "width": 12.0
+   },
+   "attempt": 1,
+   "add": [
+    "2b350ea2f6f0df96"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 30.0,
+    "total_mil": 30.0,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 30.0,
+    "delta_net_mil": 30.0,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 35,
+     "vias": 2,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805178.8254614,
+      187585
+     ]
+    }
+   }
+  },
+  {
+   "round": 38,
+   "step": 9,
+   "phase": "P5",
+   "net": "GND",
+   "op": "via",
+   "params": {
+    "net": "GND",
+    "x": 1240.5,
+    "y": 344.4,
+    "hole": 12.0,
+    "diameter": 24.0
+   },
+   "attempt": 1,
+   "add": [
+    "28c3e2883b308c26"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "via_at_target": true,
+    "via_id": "28c3e2883b308c26",
+    "created": null
+   },
+   "status": "ok",
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 35,
+     "vias": 3,
+     "pours": 0
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805180.7467544,
+      187902
+     ]
+    }
+   }
+  },
+  {
+   "round": 39,
+   "step": 10,
+   "phase": "P5",
+   "net": "GND",
+   "op": "pour",
+   "params": {
+    "net": "GND",
+    "layer": 2,
+    "name": "BOT_GND"
+   },
+   "attempt": 1,
+   "add": [
+    "137b4d23e474ac9d"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "pour_found": true,
+    "pour_id": "137b4d23e474ac9d",
+    "created": null
+   },
+   "status": "ok",
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 35,
+     "vias": 3,
+     "pours": 1
+    },
+    "waitedMs": 0,
+    "disk": {
+     "files": [
+      "PCB1.epcb2"
+     ],
+     "changed": true,
+     "sig": [
+      1798805184.4744434,
+      189497
+     ]
+    }
+   }
+  }
+ ],
+ "gates": {
+  "ratlines": {
+   "status": "PASS",
+   "value": 0,
+   "sample": []
+  },
+  "drc": {
+   "status": "PASS",
+   "violations": 0,
+   "leaves": []
+  },
+  "net_length": {
+   "status": "NA",
+   "note": "rules.json 无差分对，跳过官方等长门禁"
+  },
+  "readback": {
+   "status": "PASS",
+   "reconcile": {
+    "ledgerIds": 39,
+    "actualIds": 39,
+    "missing": [],
+    "unexpected": [],
+    "resplit_total": 0
+   }
+  },
+  "offline_check": {
+   "status": "PASS",
+   "counts": {
+    "PASS": 9,
+    "WARN": 0,
+    "FAIL": 0,
+    "UNKNOWN": 0
+   },
+   "items": [],
+   "rulesChecked": [
+    "ANGLE-01",
+    "DANGLING-01",
+    "DATA-GEOM-01",
+    "DRC-NATIVE-01",
+    "OVERLAP-01",
+    "PLACE-DECAP-01",
+    "SPACING-01",
+    "WIDTH-CURRENT-01",
+    "WIDTH-RULE-01"
+   ],
+   "report": {
+    "checkVersion": "check/0.1",
+    "snapshot": {
+     "lines": 35,
+     "vias": 3,
+     "components": 7,
+     "pads": 20,
+     "padsWithGeometry": 20,
+     "nets": 7,
+     "boardDigest": "sha256:61d1f1c6af457718"
+    },
+    "rulesDigest": "sha256:b5467c21e3f0710b",
+    "nativeDrc": {
+     "provided": true,
+     "violations": 0
+    },
+    "overall": "PASS",
+    "counts": {
+     "PASS": 9,
+     "WARN": 0,
+     "FAIL": 0,
+     "UNKNOWN": 0
+    },
+    "rulesChecked": [
+     "ANGLE-01",
+     "DANGLING-01",
+     "DATA-GEOM-01",
+     "DRC-NATIVE-01",
+     "OVERLAP-01",
+     "PLACE-DECAP-01",
+     "SPACING-01",
+     "WIDTH-CURRENT-01",
+     "WIDTH-RULE-01"
+    ],
+    "items": [
+     {
+      "rule_id": "ANGLE-01",
+      "status": "PASS",
+      "title": "ANGLE-01",
+      "message": "走线折点全部 45°/135° 或直线（35 段）"
+     },
+     {
+      "rule_id": "DANGLING-01",
+      "status": "PASS",
+      "title": "DANGLING-01",
+      "message": "35 段走线的端点全部接在同网焊盘/过孔/走线上"
+     },
+     {
+      "rule_id": "DATA-GEOM-01",
+      "status": "PASS",
+      "title": "DATA-GEOM-01",
+      "message": "快照完整：走线 35 段 / 过孔 3 个 / 焊盘 20 个（含坐标）"
+     },
+     {
+      "rule_id": "DRC-NATIVE-01",
+      "status": "PASS",
+      "title": "DRC-NATIVE-01",
+      "message": "原生 DRC 0 违规"
+     },
+     {
+      "rule_id": "OVERLAP-01",
+      "status": "PASS",
+      "title": "OVERLAP-01",
+      "message": "无共线重叠、无零长走线"
+     },
+     {
+      "rule_id": "PLACE-DECAP-01",
+      "status": "PASS",
+      "title": "PLACE-DECAP-01",
+      "message": "未发现同时接电源与地的去耦电容，跳过"
+     },
+     {
+      "rule_id": "SPACING-01",
+      "status": "PASS",
+      "title": "SPACING-01",
+      "message": "线-线/线-过孔/过孔-过孔 间距全部 ≥ max(6mil, 双方 spacing_mil)（35 段 / 3 孔）"
+     },
+     {
+      "rule_id": "WIDTH-CURRENT-01",
+      "status": "PASS",
+      "title": "WIDTH-CURRENT-01",
+      "message": "1 个供电网络线宽 ≥ 规则要求（按 current_a 计算）"
+     },
+     {
+      "rule_id": "WIDTH-RULE-01",
+      "status": "PASS",
+      "title": "WIDTH-RULE-01",
+      "message": "7 个网络的走线宽度 ≥ 规则 width_mil"
+     }
+    ]
+   }
+  },
+  "manual": {
+   "status": "TODO",
+   "note": "人工目检（SOP §5 G6）：整板+局部放大看差分并行/无直角/缝合孔成网/过孔不贴焊盘"
+  },
+  "ok": true
+ },
+ "interrupted": false,
+ "final": {
+  "nets": {
+   "VCC": [
+    "06903b5eb70702e1",
+    "0a875888b2f67e31",
+    "489b3512aeb3693c",
+    "8029728e29d048a9",
+    "be73283d116c6f26",
+    "bee2232a44186c55",
+    "d0a7e48ba5c38d8e",
+    "f96afb4d73c81e29"
+   ],
+   "THRES": [
+    "094276265961733b",
+    "28711bb46acd14d1",
+    "28763847aee4a996",
+    "2aed0d2bb581cbab",
+    "629ddb108da29dd4",
+    "6befed90c9af8cef",
+    "84fb20e1f2c98641",
+    "9b083f60e254c2f9",
+    "df0276c1af9bfcb7"
+   ],
+   "LEDA": [
+    "16612e52b6964ac4",
+    "1e85e1f78d8e8299",
+    "81d306caf75b8a37",
+    "82d1e8a212968792",
+    "ac2cf19b58aa0bbf"
+   ],
+   "GND": [
+    "20f0f5123ccfca5f",
+    "2b350ea2f6f0df96",
+    "31630cc795d200ae"
+   ],
+   "OUT": [
+    "3a2b3ba866b3bf7f",
+    "7e8ff6bb7270b610",
+    "b59263f7688513df"
+   ],
+   "DIS": [
+    "5d7c5aa0b208a8ba",
+    "7a11aac81f650a03",
+    "ae93b2f4fb13e710",
+    "bed98732a0b38227",
+    "e7b004735f179fe9"
+   ],
+   "CONT": [
+    "a31f021146149a8b",
+    "b712006124ff4fef"
+   ]
+  },
+  "lineCount": 35,
+  "viaCount": 3,
+  "pourCount": 1,
+  "reconcile": {
+   "by_primitiveId": true,
+   "ledgerIds": 39,
+   "actualIds": 39,
+   "missing": [],
+   "unexpected": [],
+   "resplit_total": 0,
+   "netsConsistent": true,
+   "ok": true
+  },
+  "state": {
+   "lines": {
+    "06903b5eb70702e1": {
+     "id": "06903b5eb70702e1",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 850.0,
+     "y1": 344.5,
+     "x2": 850.0,
+     "y2": 219.0,
+     "w": 12.0
+    },
+    "0a875888b2f67e31": {
+     "id": "0a875888b2f67e31",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 850.0,
+     "y1": 219.0,
+     "x2": 825.5,
+     "y2": 194.5,
+     "w": 12.0
+    },
+    "be73283d116c6f26": {
+     "id": "be73283d116c6f26",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 825.5,
+     "y1": 194.5,
+     "x2": 504.5,
+     "y2": 194.5,
+     "w": 12.0
+    },
+    "489b3512aeb3693c": {
+     "id": "489b3512aeb3693c",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 504.5,
+     "y1": 194.5,
+     "x2": 480.0,
+     "y2": 219.0,
+     "w": 12.0
+    },
+    "f96afb4d73c81e29": {
+     "id": "f96afb4d73c81e29",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 480.0,
+     "y1": 219.0,
+     "x2": 480.0,
+     "y2": 585.5,
+     "w": 12.0
+    },
+    "d0a7e48ba5c38d8e": {
+     "id": "d0a7e48ba5c38d8e",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 480.0,
+     "y1": 585.5,
+     "x2": 550.0,
+     "y2": 655.5,
+     "w": 12.0
+    },
+    "bee2232a44186c55": {
+     "id": "bee2232a44186c55",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 550.0,
+     "y1": 655.5,
+     "x2": 550.0,
+     "y2": 779.7,
+     "w": 12.0
+    },
+    "8029728e29d048a9": {
+     "id": "8029728e29d048a9",
+     "net": "VCC",
+     "layer": 1,
+     "x1": 550.0,
+     "y1": 779.7,
+     "x2": 570.3,
+     "y2": 800.0,
+     "w": 12.0
+    },
+    "a31f021146149a8b": {
+     "id": "a31f021146149a8b",
+     "net": "CONT",
+     "layer": 1,
+     "x1": 850.0,
+     "y1": 655.5,
+     "x2": 977.8999999999999,
+     "y2": 655.5,
+     "w": 10.0
+    },
+    "b712006124ff4fef": {
+     "id": "b712006124ff4fef",
+     "net": "CONT",
+     "layer": 1,
+     "x1": 977.8999999999999,
+     "y1": 655.5,
+     "x2": 1022.4,
+     "y2": 700.0,
+     "w": 10.0
+    },
+    "ae93b2f4fb13e710": {
+     "id": "ae93b2f4fb13e710",
+     "net": "DIS",
+     "layer": 1,
+     "x1": 650.0,
+     "y1": 655.5,
+     "x2": 650.0,
+     "y2": 779.7,
+     "w": 10.0
+    },
+    "7a11aac81f650a03": {
+     "id": "7a11aac81f650a03",
+     "net": "DIS",
+     "layer": 1,
+     "x1": 650.0,
+     "y1": 779.7,
+     "x2": 629.7,
+     "y2": 800.0,
+     "w": 10.0
+    },
+    "e7b004735f179fe9": {
+     "id": "e7b004735f179fe9",
+     "net": "DIS",
+     "layer": 1,
+     "x1": 629.7,
+     "y1": 800.0,
+     "x2": 629.7,
+     "y2": 928.3,
+     "w": 10.0
+    },
+    "5d7c5aa0b208a8ba": {
+     "id": "5d7c5aa0b208a8ba",
+     "net": "DIS",
+     "layer": 1,
+     "x1": 629.7,
+     "y1": 928.3,
+     "x2": 651.4,
+     "y2": 950.0,
+     "w": 10.0
+    },
+    "bed98732a0b38227": {
+     "id": "bed98732a0b38227",
+     "net": "DIS",
+     "layer": 1,
+     "x1": 651.4,
+     "y1": 950.0,
+     "x2": 690.3,
+     "y2": 950.0,
+     "w": 10.0
+    },
+    "ac2cf19b58aa0bbf": {
+     "id": "ac2cf19b58aa0bbf",
+     "net": "LEDA",
+     "layer": 1,
+     "x1": 1029.7,
+     "y1": 344.5,
+     "x2": 1029.7,
+     "y2": 415.0,
+     "w": 10.0
+    },
+    "81d306caf75b8a37": {
+     "id": "81d306caf75b8a37",
+     "net": "LEDA",
+     "layer": 1,
+     "x1": 1029.7,
+     "y1": 415.0,
+     "x2": 1054.7,
+     "y2": 440.0,
+     "w": 10.0
+    },
+    "1e85e1f78d8e8299": {
+     "id": "1e85e1f78d8e8299",
+     "net": "LEDA",
+     "layer": 1,
+     "x1": 1054.7,
+     "y1": 440.0,
+     "x2": 1304.5,
+     "y2": 440.0,
+     "w": 10.0
+    },
+    "16612e52b6964ac4": {
+     "id": "16612e52b6964ac4",
+     "net": "LEDA",
+     "layer": 1,
+     "x1": 1304.5,
+     "y1": 440.0,
+     "x2": 1329.5,
+     "y2": 415.0,
+     "w": 10.0
+    },
+    "82d1e8a212968792": {
+     "id": "82d1e8a212968792",
+     "net": "LEDA",
+     "layer": 1,
+     "x1": 1329.5,
+     "y1": 415.0,
+     "x2": 1329.5,
+     "y2": 344.6,
+     "w": 10.0
+    },
+    "3a2b3ba866b3bf7f": {
+     "id": "3a2b3ba866b3bf7f",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 750.0,
+     "y1": 344.5,
+     "x2": 800.0,
+     "y2": 394.5,
+     "w": 10.0
+    },
+    "b59263f7688513df": {
+     "id": "b59263f7688513df",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 800.0,
+     "y1": 394.5,
+     "x2": 920.3,
+     "y2": 394.5,
+     "w": 10.0
+    },
+    "7e8ff6bb7270b610": {
+     "id": "7e8ff6bb7270b610",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 920.3,
+     "y1": 394.5,
+     "x2": 970.3,
+     "y2": 344.5,
+     "w": 10.0
+    },
+    "28711bb46acd14d1": {
+     "id": "28711bb46acd14d1",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 320.6,
+     "y1": 500.0,
+     "x2": 300.0,
+     "y2": 520.6,
+     "w": 10.0
+    },
+    "629ddb108da29dd4": {
+     "id": "629ddb108da29dd4",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 300.0,
+     "y1": 520.6,
+     "x2": 300.0,
+     "y2": 700.0,
+     "w": 10.0
+    },
+    "6befed90c9af8cef": {
+     "id": "6befed90c9af8cef",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 300.0,
+     "y1": 700.0,
+     "x2": 600.0,
+     "y2": 1000.0,
+     "w": 10.0
+    },
+    "9b083f60e254c2f9": {
+     "id": "9b083f60e254c2f9",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 600.0,
+     "y1": 1000.0,
+     "x2": 699.7,
+     "y2": 1000.0,
+     "w": 10.0
+    },
+    "df0276c1af9bfcb7": {
+     "id": "df0276c1af9bfcb7",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 699.7,
+     "y1": 1000.0,
+     "x2": 749.7,
+     "y2": 950.0,
+     "w": 10.0
+    },
+    "84fb20e1f2c98641": {
+     "id": "84fb20e1f2c98641",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 749.7,
+     "y1": 950.0,
+     "x2": 750.0,
+     "y2": 655.5,
+     "w": 10.0
+    },
+    "094276265961733b": {
+     "id": "094276265961733b",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 750.0,
+     "y1": 655.5,
+     "x2": 700.0,
+     "y2": 605.5,
+     "w": 10.0
+    },
+    "2aed0d2bb581cbab": {
+     "id": "2aed0d2bb581cbab",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 700.0,
+     "y1": 605.5,
+     "x2": 700.0,
+     "y2": 394.5,
+     "w": 10.0
+    },
+    "28763847aee4a996": {
+     "id": "28763847aee4a996",
+     "net": "THRES",
+     "layer": 1,
+     "x1": 700.0,
+     "y1": 394.5,
+     "x2": 650.0,
+     "y2": 344.5,
+     "w": 10.0
+    },
+    "31630cc795d200ae": {
+     "id": "31630cc795d200ae",
+     "net": "GND",
+     "layer": 1,
+     "x1": 399.4,
+     "y1": 500.0,
+     "x2": 429.4,
+     "y2": 500.0,
+     "w": 12.0
+    },
+    "20f0f5123ccfca5f": {
+     "id": "20f0f5123ccfca5f",
+     "net": "GND",
+     "layer": 1,
+     "x1": 1077.6,
+     "y1": 700.0,
+     "x2": 1107.6,
+     "y2": 700.0,
+     "w": 12.0
+    },
+    "2b350ea2f6f0df96": {
+     "id": "2b350ea2f6f0df96",
+     "net": "GND",
+     "layer": 1,
+     "x1": 1270.5,
+     "y1": 344.4,
+     "x2": 1240.5,
+     "y2": 344.4,
+     "w": 12.0
+    }
+   },
+   "vias": {
+    "3217e26c9087b2e6": {
+     "id": "3217e26c9087b2e6",
+     "net": "GND",
+     "x": 429.4,
+     "y": 500.0,
+     "hole": 12.0,
+     "dia": 24.0
+    },
+    "a212f0b98126c3b8": {
+     "id": "a212f0b98126c3b8",
+     "net": "GND",
+     "x": 1107.6,
+     "y": 700.0,
+     "hole": 12.0,
+     "dia": 24.0
+    },
+    "28c3e2883b308c26": {
+     "id": "28c3e2883b308c26",
+     "net": "GND",
+     "x": 1240.5,
+     "y": 344.4,
+     "hole": 12.0,
+     "dia": 24.0
+    }
+   },
+   "pours": {
+    "137b4d23e474ac9d": {
+     "id": "137b4d23e474ac9d",
+     "net": "GND",
+     "layer": 2,
+     "name": "BOT_GND"
+    }
+   }
+  }
+ },
+ "ok": true
+}

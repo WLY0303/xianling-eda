@@ -1,0 +1,80 @@
+{
+ "schemaVersion": "check-rules/0.1",
+ "note": "xianling check 的合规规则表：每个 rule_id 带判定阈值与出处（source）；缺数据时报 UNKNOWN，不报 PASS。数字来自 constraints.json / stackups.json / plan_rules.json / docs 规范，不在此处另起新数。",
+ "rules": {
+  "DATA-GEOM-01": {
+   "severity": "UNKNOWN",
+   "reason": "快照缺焊盘坐标/器件 bbox 时，依赖几何的判定（间距、悬空、禁布距离）只能报 UNKNOWN",
+   "source": "schemas/board.schema.json（pads.x/y/bbox 为可选扩展）；docs/能力分配.md §6 四态输出"
+  },
+  "DRC-NATIVE-01": {
+   "severity": "FAIL",
+   "reason": "原生 pcb_Drc.check 有违规即 FAIL；未提供 DRC 结果报 UNKNOWN（不许当 PASS）",
+   "source": "docs/pcb-routing-sop.md §5 G4：先 startCalculatingRatline 再 pcb_Drc.check(true,false,true)"
+  },
+  "WIDTH-CURRENT-01": {
+   "severity": "FAIL",
+   "reason": "供电网络走线线宽不得小于规则表按电流算出的 width_mil；规则缺 current_a 报 UNKNOWN",
+   "width_tol_mil": 0.05,
+   "source": "rules/constraints.json IPC-2221-W-EXT + docs/规则依据.md §3（电流→线宽）；rules.json 的 current_a/width_mil"
+  },
+  "WIDTH-RULE-01": {
+   "severity": "FAIL",
+   "reason": "任意网络的走线线宽不得小于规则表 width_mil（按网络类/工艺下限）",
+   "width_tol_mil": 0.05,
+   "source": "rules/*.json 每网络 width_mil（xianling rule 产物）"
+  },
+  "SPACING-01": {
+   "severity": "FAIL",
+   "reason": "异网铜间距（线-线/线-孔/孔-孔）不得小于 max(6mil, 双方 spacing_mil)",
+   "min_mil_fallback": 6.0,
+   "tol_mil": 0.1,
+   "source": "docs/pcb-routing-sop.md §3 异网间距取 max(6.0, 双方 spacing)；rules.json spacing_mil；process.min_spacing_mil"
+  },
+  "ANGLE-01": {
+   "severity": "WARN",
+   "reason": "走线折点只许 45°/135°；90° 直角 WARN、锐角回折 FAIL",
+   "right_angle_max_turn_deg": 100.0,
+   "acute_max_turn_deg": 88.0,
+   "source": "docs/pcb-routing-sop.md §3 折点只用 45°/135°，禁直角；docs/cli-notes.md §12 TY-6.5.6-12 判据（≤95° 报错）"
+  },
+  "DANGLING-01": {
+   "severity": "FAIL",
+   "reason": "走线端点必须落在同网焊盘/过孔/走线上；悬空端点 = 未连通铜（焊盘缺几何时报 UNKNOWN）",
+   "tol_mil": 0.5,
+   "source": "docs/pcb-routing-sop.md §5 G2 连通性；§6.4 端点必须精确"
+  },
+  "OVERLAP-01": {
+   "severity": "FAIL",
+   "reason": "同网同层共线重叠/重复段会被 EDA 合并，逐段求和会虚增线长（等长假平衡）；零长线同样禁止",
+   "min_overlap_mil": 0.5,
+   "zero_len_mil": 0.01,
+   "source": "docs/pcb-routing-sop.md §6.1 共线重叠段；§5 G3 共线重叠检测 0"
+  },
+  "DIFF-IMP-01": {
+   "severity": "FAIL",
+   "reason": "差分对必须成对、同层、按 differential.width_mil/gap_mil 画、等长 ≤ 容差；缺叠层报 UNKNOWN",
+   "width_tol_mil": 0.05,
+   "gap_tol_mil": 0.15,
+   "loose_factor": 2.5,
+   "length_tolerance_mil": 10.0,
+   "impedance_tol_pct": 10.0,
+   "source": "docs/pcb-routing-sop.md §3 差分对（W 5.8 / 铜距 ≥6.0 / 等长 ≤10mil / 同层成对）；rules.json differential"
+  },
+  "KEEPOUT-XTAL-01": {
+   "severity": "FAIL",
+   "reason": "晶振（X*/Y* 或名称含晶振/XTAL/CRYSTAL）下方禁走异网（仅允许器件自身网络与地）",
+   "source": "rules/plan_rules.json KEEPOUT-XTAL-01；docs/能力分配.md §4.3"
+  },
+  "KEEPOUT-IND-01": {
+   "severity": "FAIL",
+   "reason": "功率电感（L* 或名称含电感/INDUCTOR）下方去铜（no_copper）：任何网络走线/过孔不得进入其 bbox",
+   "source": "rules/plan_rules.json KEEPOUT-IND-01；docs/能力分配.md §4.3"
+  },
+  "PLACE-DECAP-01": {
+   "severity": "WARN",
+   "reason": "去耦电容（同时接电源与地的 C*）到最近同电源网络 IC（U*）焊盘的距离 ≤ 150mil（推荐 ≤100mil）",
+   "source": "rules/plan_rules.json PLACE-DECAP-01；docs/能力分配.md §4.3"
+  }
+ }
+}

@@ -1,0 +1,635 @@
+{
+ "evidence": "W4 route real-EDA closed loop on 555 practice board (temp copy)",
+ "date": "2027-01-01",
+ "workspace": "D:/王利烨/嘉立创/AI生态热身赛/xianling-eda",
+ "env": {
+  "cli": "lceda-pro",
+  "doctor": {
+   "endpoint": "JLCEDAProc17f862a",
+   "connected": true,
+   "bridgeVersion": "4.1.148.7025a4ca",
+   "versionMatch": true,
+   "resultChannel": true
+  }
+ },
+ "board": {
+  "projectFile": "线灵555练习板.eprj3",
+  "tempCopy": "C:/Users/WLY/AppData/Local/Temp/w4probe/proj555/线灵555练习板.eprj3",
+  "note": "临时副本；真实工程本体未改动"
+ },
+ "baselinePrep": {
+  "why": "555 旧布线（38 线 / 4 过孔）与新路径冲突（异网交叉），且项目板框 ['R',280,20,1120,1080,0,0] 按 EasyEDA 语义向上延伸覆盖 y∈[-1060,20]（器件在 y∈[20,1100] 之外），铺铜被板框裁空为 0 填充。落笔前在临时副本上做两步基线整理：①拆旧铜 ②修板框方向为 ['R',280,1100,1120,1080,0,0]。",
+  "deletedLines": 38,
+  "deletedVias": 4,
+  "outlineBefore": [
+   "{\"polygon\":[\"R\",280,20,1120,1080,0,0]}"
+  ],
+  "outlineAfter": "{\"polygon\":[\"R\",280,1100,1120,1080,0,0]}",
+  "saved": true,
+  "after": {
+   "lines": 0,
+   "vias": 0,
+   "pours": 0,
+   "outline": [
+    "R",
+    280,
+    1100,
+    1120,
+    1080,
+    0,
+    0
+   ]
+  },
+  "disk": {
+   "file": "PCB1.epcb2",
+   "before": [
+    1798805035.5153987,
+    186285
+   ],
+   "after": [
+    1798805052.4806967,
+    179723
+   ],
+   "changed": true
+  },
+  "record": "out/prep_555.json（含被删 38 线 / 4 孔 primitiveId 清单）"
+ },
+ "legs": [
+  {
+   "name": "leg1 --stop-after 4",
+   "command": "python -m xianling route examples/555/plan.json --rules docs/evidence/rule-555-2026-12-30.json --paths out/paths_555.json --project <temp eprj3> --stop-after 4 -o out/journal_real_555.json",
+   "exitCode": 3,
+   "stdout": [
+    "route: plan 11 步 -> out/journal_real_555.json（backend=eda，C:/Users/WLY/AppData/Local/Temp/w4probe/proj555/线灵555练习板.eprj3）",
+    "  step  1 route  VCC      P0  完成：线 8 / 孔 0 / 铜 0",
+    "  step  2 route  CONT     P4  完成：线 2 / 孔 0 / 铜 0",
+    "  step  3 route  DIS      P4  完成：线 5 / 孔 0 / 铜 0",
+    "  step  4 route  LEDA     P4  完成：线 5 / 孔 0 / 铜 0",
+    "rounds: 20（ok 20 / failed 0）；重试 0；回退 0",
+    "final: lines 20 / vias 0 / pours 0；对账 OK（账本 20 id ↔ 画布 20 id，切段豁免 0，missing 0，unexpected 0）",
+    "result: INTERRUPTED（可 --resume 续跑）（步骤 4/11 完成）"
+   ],
+   "journal": {
+    "journalVersion": "journal/0.2",
+    "tool": "xianling route",
+    "mode": "eda",
+    "project": "C:/Users/WLY/AppData/Local/Temp/w4probe/proj555/线灵555练习板.eprj3",
+    "interrupted": true,
+    "ok": false,
+    "steps": [
+     {
+      "seq": 1,
+      "kind": "route",
+      "net": "VCC",
+      "status": "done",
+      "rounds": 8,
+      "actions": {
+       "segments": 8,
+       "lines": 8,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 2,
+      "kind": "route",
+      "net": "CONT",
+      "status": "done",
+      "rounds": 2,
+      "actions": {
+       "segments": 2,
+       "lines": 2,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 3,
+      "kind": "route",
+      "net": "DIS",
+      "status": "done",
+      "rounds": 5,
+      "actions": {
+       "segments": 5,
+       "lines": 5,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 4,
+      "kind": "route",
+      "net": "LEDA",
+      "status": "done",
+      "rounds": 5,
+      "actions": {
+       "segments": 5,
+       "lines": 5,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     }
+    ],
+    "rounds": 20,
+    "roundsByOp": {
+     "line": 20,
+     "via": 0,
+     "pour": 0,
+     "delete": 0
+    },
+    "roundsOk": 20,
+    "roundsFailed": 0,
+    "saves": 20,
+    "diskChanged": 20,
+    "final": {
+     "lineCount": 20,
+     "viaCount": 0,
+     "pourCount": 0,
+     "nets": {
+      "VCC": [
+       "06903b5eb70702e1",
+       "0a875888b2f67e31",
+       "489b3512aeb3693c",
+       "8029728e29d048a9",
+       "be73283d116c6f26",
+       "bee2232a44186c55",
+       "d0a7e48ba5c38d8e",
+       "f96afb4d73c81e29"
+      ],
+      "LEDA": [
+       "16612e52b6964ac4",
+       "1e85e1f78d8e8299",
+       "81d306caf75b8a37",
+       "82d1e8a212968792",
+       "ac2cf19b58aa0bbf"
+      ],
+      "DIS": [
+       "5d7c5aa0b208a8ba",
+       "7a11aac81f650a03",
+       "ae93b2f4fb13e710",
+       "bed98732a0b38227",
+       "e7b004735f179fe9"
+      ],
+      "CONT": [
+       "a31f021146149a8b",
+       "b712006124ff4fef"
+      ]
+     },
+     "reconcile": {
+      "by_primitiveId": true,
+      "ledgerIds": 20,
+      "actualIds": 20,
+      "missing": [],
+      "unexpected": [],
+      "resplit_total": 0,
+      "netsConsistent": true,
+      "ok": true
+     }
+    },
+    "gates": {},
+    "gatesDetail": null
+   },
+   "artifact": "docs/evidence/route-555-partial-journal-2027-01-01.json"
+  },
+  {
+   "name": "leg2 --resume",
+   "command": "python -m xianling route examples/555/plan.json --rules docs/evidence/rule-555-2026-12-30.json --paths out/paths_555.json --project <temp eprj3> --resume -o out/journal_real_555.json --check-out out/check_real_555.json",
+   "exitCode": 0,
+   "stdout": [
+    "route: plan 11 步 -> out/journal_real_555.json（backend=eda，C:/Users/WLY/AppData/Local/Temp/w4probe/proj555/线灵555练习板.eprj3）",
+    "  step  1 route  VCC      P0  完成：线 8 / 孔 0 / 铜 0",
+    "  step  2 route  CONT     P4  完成：线 2 / 孔 0 / 铜 0",
+    "  step  3 route  DIS      P4  完成：线 5 / 孔 0 / 铜 0",
+    "  step  4 route  LEDA     P4  完成：线 5 / 孔 0 / 铜 0",
+    "  step  5 route  OUT      P4  完成：线 3 / 孔 0 / 铜 0",
+    "  step  6 route  THRES    P4  完成：线 9 / 孔 0 / 铜 0",
+    "  step  7 via    GND      P5  完成：线 1 / 孔 1 / 铜 0",
+    "  step  8 via    GND      P5  完成：线 1 / 孔 1 / 铜 0",
+    "  step  9 via    GND      P5  完成：线 1 / 孔 1 / 铜 0",
+    "  step 10 pour   GND      P5  完成：线 0 / 孔 0 / 铜 1",
+    "  step 11 finish -        P5  完成：线 0 / 孔 0 / 铜 0",
+    "rounds: 39（ok 39 / failed 0）；重试 0；回退 0",
+    "final: lines 35 / vias 3 / pours 1；对账 OK（账本 39 id ↔ 画布 39 id，切段豁免 0，missing 0，unexpected 0）",
+    "gates: ratlines PASS | drc PASS | net_length NA | readback PASS | offline_check PASS | manual TODO",
+    "result: OK（步骤 11/11 完成）"
+   ],
+   "journal": {
+    "journalVersion": "journal/0.2",
+    "tool": "xianling route",
+    "mode": "eda",
+    "project": "C:/Users/WLY/AppData/Local/Temp/w4probe/proj555/线灵555练习板.eprj3",
+    "interrupted": false,
+    "ok": true,
+    "steps": [
+     {
+      "seq": 1,
+      "kind": "route",
+      "net": "VCC",
+      "status": "done",
+      "rounds": 8,
+      "actions": {
+       "segments": 8,
+       "lines": 8,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 2,
+      "kind": "route",
+      "net": "CONT",
+      "status": "done",
+      "rounds": 2,
+      "actions": {
+       "segments": 2,
+       "lines": 2,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 3,
+      "kind": "route",
+      "net": "DIS",
+      "status": "done",
+      "rounds": 5,
+      "actions": {
+       "segments": 5,
+       "lines": 5,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 4,
+      "kind": "route",
+      "net": "LEDA",
+      "status": "done",
+      "rounds": 5,
+      "actions": {
+       "segments": 5,
+       "lines": 5,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 5,
+      "kind": "route",
+      "net": "OUT",
+      "status": "done",
+      "rounds": 3,
+      "actions": {
+       "segments": 3,
+       "lines": 3,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 6,
+      "kind": "route",
+      "net": "THRES",
+      "status": "done",
+      "rounds": 9,
+      "actions": {
+       "segments": 9,
+       "lines": 9,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 7,
+      "kind": "via",
+      "net": "GND",
+      "status": "done",
+      "rounds": 2,
+      "actions": {
+       "segments": 0,
+       "lines": 1,
+       "vias": 1,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 8,
+      "kind": "via",
+      "net": "GND",
+      "status": "done",
+      "rounds": 2,
+      "actions": {
+       "segments": 0,
+       "lines": 1,
+       "vias": 1,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 9,
+      "kind": "via",
+      "net": "GND",
+      "status": "done",
+      "rounds": 2,
+      "actions": {
+       "segments": 0,
+       "lines": 1,
+       "vias": 1,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 10,
+      "kind": "pour",
+      "net": "GND",
+      "status": "done",
+      "rounds": 1,
+      "actions": {
+       "segments": 0,
+       "lines": 0,
+       "vias": 0,
+       "pours": 1,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     },
+     {
+      "seq": 11,
+      "kind": "finish",
+      "net": "",
+      "status": "done",
+      "rounds": 0,
+      "actions": {
+       "segments": 0,
+       "lines": 0,
+       "vias": 0,
+       "pours": 0,
+       "deleted": 0,
+       "retries": 0,
+       "rollbacks": 0
+      }
+     }
+    ],
+    "rounds": 39,
+    "roundsByOp": {
+     "line": 35,
+     "via": 3,
+     "pour": 1,
+     "delete": 0
+    },
+    "roundsOk": 39,
+    "roundsFailed": 0,
+    "saves": 39,
+    "diskChanged": 39,
+    "final": {
+     "lineCount": 35,
+     "viaCount": 3,
+     "pourCount": 1,
+     "nets": {
+      "VCC": [
+       "06903b5eb70702e1",
+       "0a875888b2f67e31",
+       "489b3512aeb3693c",
+       "8029728e29d048a9",
+       "be73283d116c6f26",
+       "bee2232a44186c55",
+       "d0a7e48ba5c38d8e",
+       "f96afb4d73c81e29"
+      ],
+      "THRES": [
+       "094276265961733b",
+       "28711bb46acd14d1",
+       "28763847aee4a996",
+       "2aed0d2bb581cbab",
+       "629ddb108da29dd4",
+       "6befed90c9af8cef",
+       "84fb20e1f2c98641",
+       "9b083f60e254c2f9",
+       "df0276c1af9bfcb7"
+      ],
+      "LEDA": [
+       "16612e52b6964ac4",
+       "1e85e1f78d8e8299",
+       "81d306caf75b8a37",
+       "82d1e8a212968792",
+       "ac2cf19b58aa0bbf"
+      ],
+      "GND": [
+       "20f0f5123ccfca5f",
+       "2b350ea2f6f0df96",
+       "31630cc795d200ae"
+      ],
+      "OUT": [
+       "3a2b3ba866b3bf7f",
+       "7e8ff6bb7270b610",
+       "b59263f7688513df"
+      ],
+      "DIS": [
+       "5d7c5aa0b208a8ba",
+       "7a11aac81f650a03",
+       "ae93b2f4fb13e710",
+       "bed98732a0b38227",
+       "e7b004735f179fe9"
+      ],
+      "CONT": [
+       "a31f021146149a8b",
+       "b712006124ff4fef"
+      ]
+     },
+     "reconcile": {
+      "by_primitiveId": true,
+      "ledgerIds": 39,
+      "actualIds": 39,
+      "missing": [],
+      "unexpected": [],
+      "resplit_total": 0,
+      "netsConsistent": true,
+      "ok": true
+     }
+    },
+    "gates": {
+     "ratlines": "PASS",
+     "drc": "PASS",
+     "net_length": "NA",
+     "readback": "PASS",
+     "offline_check": "PASS",
+     "manual": "TODO",
+     "ok": true
+    },
+    "gatesDetail": {
+     "ratlines": {
+      "status": "PASS",
+      "value": 0,
+      "sample": []
+     },
+     "drc": {
+      "status": "PASS",
+      "violations": 0
+     },
+     "net_length": {
+      "status": "NA",
+      "note": "rules.json 无差分对，跳过官方等长门禁"
+     },
+     "readback": {
+      "status": "PASS",
+      "reconcile": {
+       "ledgerIds": 39,
+       "actualIds": 39,
+       "missing": [],
+       "unexpected": [],
+       "resplit_total": 0
+      }
+     },
+     "offline_check": {
+      "status": "PASS",
+      "counts": {
+       "PASS": 9,
+       "WARN": 0,
+       "FAIL": 0,
+       "UNKNOWN": 0
+      },
+      "items": [],
+      "rulesChecked": [
+       "ANGLE-01",
+       "DANGLING-01",
+       "DATA-GEOM-01",
+       "DRC-NATIVE-01",
+       "OVERLAP-01",
+       "PLACE-DECAP-01",
+       "SPACING-01",
+       "WIDTH-CURRENT-01",
+       "WIDTH-RULE-01"
+      ]
+     },
+     "manual": {
+      "status": "TODO",
+      "note": "人工目检（SOP §5 G6）：整板+局部放大看差分并行/无直角/缝合孔成网/过孔不贴焊盘"
+     },
+     "ok": true
+    }
+   },
+   "artifact": "docs/evidence/route-555-journal-2027-01-01.json"
+  }
+ ],
+ "otherRuns": [
+  {
+   "name": "check CLI on final snapshot",
+   "command": "python -m xianling check docs/evidence/route-555-final-board-2027-01-01.json --rules docs/evidence/rule-555-2026-12-30.json --drc out/drc_empty.json --json -o examples/555/check.json",
+   "exitCode": 0,
+   "overall": "PASS",
+   "counts": {
+    "PASS": 9,
+    "WARN": 0,
+    "FAIL": 0,
+    "UNKNOWN": 0
+   },
+   "rulesChecked": [
+    "ANGLE-01",
+    "DANGLING-01",
+    "DATA-GEOM-01",
+    "DRC-NATIVE-01",
+    "OVERLAP-01",
+    "PLACE-DECAP-01",
+    "SPACING-01",
+    "WIDTH-CURRENT-01",
+    "WIDTH-RULE-01"
+   ]
+  },
+  {
+   "name": "first attempt before baseline prep (kept as root-cause record)",
+   "result": "FAIL",
+   "detail": "旧板框方向下铺铜 0 填充（getCopperRegion fills=0）：飞线 3（GND 3 段）、原生 DRC 5 条 GND Connection Error、离线 check FAIL（DRC-NATIVE-01 ×5 + KEEPOUT-IND-01 ×2）；修板框后铺铜 fills=5、飞线 0、DRC 0。"
+  }
+ ],
+ "finalBoard": {
+  "lines": 35,
+  "vias": 3,
+  "pours": 1,
+  "components": 7,
+  "pads": 20,
+  "outlines": [
+   {
+    "id": "d1d184b10f314949",
+    "layer": 11,
+    "width": 10,
+    "polygon": [
+     "R",
+     280,
+     1100,
+     1120,
+     1080,
+     0,
+     0
+    ]
+   }
+  ],
+  "nets": [
+   "CONT",
+   "DIS",
+   "GND",
+   "LEDA",
+   "OUT",
+   "THRES",
+   "VCC"
+  ]
+ },
+ "fixesFoundInRealRun": [
+  "check.py KEEPOUT-IND-01：LED1 位号以 L 开头被误判为功率电感（已收紧为 ^L\\d，LED/LED1 不再命中）",
+  "route.py first_outline_ok：接受 EasyEDA 矩形板框 ['R',x,y,w,h,0,0]（7 项），铺铜多边形直接用板框",
+  "项目板框方向 bug：R 的 y 是上边沿向 −y 延伸，555 工程原 y=20 时板框落在 y∈[-1060,20]（临时副本修正为 y=1100）"
+ ],
+ "files": [
+  "examples/555/journal.json",
+  "examples/555/check.json",
+  "docs/evidence/route-555-journal-2027-01-01.json",
+  "docs/evidence/route-555-partial-journal-2027-01-01.json",
+  "docs/evidence/route-555-final-board-2027-01-01.json",
+  "docs/evidence/check-555-2027-01-01.json",
+  "docs/evidence/check-555-negative-2027-01-01.json"
+ ],
+ "paths": {
+  "file": "examples/555/paths.json",
+  "digest": "sha256:9463ea1e56d89d33",
+  "note": "落笔实跑命令用 out/paths_555.json（digest 同上，与 examples/555/paths.json 内容逐字节一致；out/ 被 .gitignore 忽略，仓库留档用 examples/555/paths.json）"
+ }
+}

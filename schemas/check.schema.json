@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WLY0303/xianling-eda/schemas/check.schema.json",
+  "title": "线灵 · 规则合规校验报告 (check.json)",
+  "description": "xianling check 的四态报告：PASS / WARN / FAIL / UNKNOWN。缺数据（焊盘坐标、DRC、rules、叠层）报 UNKNOWN，不算通过。规则与阈值见 rules/check_rules.json。",
+  "type": "object",
+  "required": ["checkVersion", "snapshot", "nativeDrc", "overall", "counts", "rulesChecked", "items"],
+  "properties": {
+    "checkVersion": { "const": "check/0.1" },
+    "snapshot": {
+      "type": "object",
+      "required": ["lines", "vias", "components", "pads", "padsWithGeometry", "nets", "boardDigest"],
+      "properties": {
+        "lines": { "type": "integer", "minimum": 0 },
+        "vias": { "type": "integer", "minimum": 0 },
+        "components": { "type": "integer", "minimum": 0 },
+        "pads": { "type": "integer", "minimum": 0 },
+        "padsWithGeometry": { "type": "integer", "minimum": 0 },
+        "nets": { "type": "integer", "minimum": 0 },
+        "boardDigest": { "type": "string" }
+      }
+    },
+    "rulesDigest": { "type": ["string", "null"] },
+    "nativeDrc": {
+      "type": "object",
+      "required": ["provided", "violations"],
+      "properties": {
+        "provided": { "type": "boolean" },
+        "violations": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "overall": { "enum": ["PASS", "WARN", "FAIL", "UNKNOWN"] },
+    "counts": {
+      "type": "object",
+      "required": ["PASS", "WARN", "FAIL", "UNKNOWN"],
+      "properties": {
+        "PASS": { "type": "integer", "minimum": 0 },
+        "WARN": { "type": "integer", "minimum": 0 },
+        "FAIL": { "type": "integer", "minimum": 0 },
+        "UNKNOWN": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rulesChecked": { "type": "array", "items": { "type": "string" } },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "status", "title", "message"],
+        "properties": {
+          "rule_id": { "type": "string" },
+          "status": { "enum": ["PASS", "WARN", "FAIL", "UNKNOWN", "INFO"] },
+          "title": { "type": "string" },
+          "message": { "type": "string" },
+          "objects": { "type": "array", "items": { "type": "string" } },
+          "fix": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

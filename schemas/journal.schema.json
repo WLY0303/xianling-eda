@@ -2,50 +2,143 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/WLY0303/xianling-eda/schemas/journal.schema.json",
   "title": "线灵 · 布线账本 (journal.json)",
-  "description": "记录布线前基线、每轮增删与收尾对账依据。对账按 primitiveId 集合，不按段数（交点会被原生切段）。",
+  "description": "记录布线前基线、每轮增删、回读/落盘结果与收尾对账依据。对账按 primitiveId 集合，不按段数（交点会被原生切段）。journal/0.2 = W4 route 执行器输出。",
   "type": "object",
-  "required": ["baseline", "rounds"],
+  "required": ["journalVersion", "tool", "planDigest", "baseline", "steps", "rounds", "ok"],
   "properties": {
-    "journalVersion": { "const": "journal/0.1" },
-    "capturedAt": { "type": "string" },
-    "baseline": {
+    "journalVersion": { "const": "journal/0.2" },
+    "tool": { "type": "string" },
+    "planVersion": { "type": "string" },
+    "planDigest": { "type": "string" },
+    "rulesDigest": { "type": ["string", "null"] },
+    "boardDigest": { "type": ["string", "null"] },
+    "project": { "type": ["string", "null"] },
+    "mode": { "enum": ["sim", "eda"] },
+    "options": {
       "type": "object",
-      "required": ["nets"],
       "properties": {
-        "nets": {
-          "type": "object",
-          "description": "网络名 → 布线前该网络的走线 primitiveId 列表",
-          "additionalProperties": {
-            "type": "array",
-            "items": { "type": "string" }
+        "pathsDigest": { "type": ["string", "null"] },
+        "max_retries": { "type": "integer", "minimum": 0 },
+        "on_error": { "enum": ["stop", "continue"] }
+      }
+    },
+    "baseline": { "$ref": "#/$defs/stateBlock" },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seq", "kind", "phase", "status", "actions"],
+        "properties": {
+          "seq": { "type": "integer", "minimum": 1 },
+          "kind": { "enum": ["route", "via", "pour", "finish"] },
+          "net": { "type": "string" },
+          "class": { "type": "string" },
+          "phase": { "type": "string" },
+          "status": { "enum": ["pending", "done", "failed"] },
+          "error": { "type": ["string", "null"] },
+          "rounds": { "type": "array", "items": { "type": "integer" } },
+          "detours": { "type": "array", "items": { "type": "object" } },
+          "paths_overridden": { "type": "boolean" },
+          "gates_ok": { "type": "boolean" },
+          "gates": { "type": "object" },
+          "actions": {
+            "type": "object",
+            "required": ["segments", "lines", "vias", "pours", "deleted", "retries", "rollbacks"],
+            "properties": {
+              "segments": { "type": "integer", "minimum": 0 },
+              "lines": { "type": "integer", "minimum": 0 },
+              "vias": { "type": "integer", "minimum": 0 },
+              "pours": { "type": "integer", "minimum": 0 },
+              "deleted": { "type": "integer", "minimum": 0 },
+              "retries": { "type": "integer", "minimum": 0 },
+              "rollbacks": { "type": "integer", "minimum": 0 }
+            }
           }
-        },
-        "lineCount": { "type": "integer", "minimum": 0 }
+        }
       }
     },
     "rounds": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["round", "net", "add", "delete"],
+        "required": ["round", "step", "op", "add", "removed", "status"],
         "properties": {
           "round": { "type": "integer", "minimum": 1 },
-          "op": { "enum": ["create", "delete", "rework"] },
+          "step": { "type": "integer", "minimum": 1 },
+          "phase": { "type": "string" },
           "net": { "type": "string" },
-          "add": { "type": "array", "items": { "type": "string" }, "description": "新增的 primitiveId" },
-          "delete": { "type": "array", "items": { "type": "string" }, "description": "声明删除的 primitiveId" },
-          "reason": { "type": "string" }
+          "op": { "enum": ["line", "via", "pour", "delete"] },
+          "params": { "type": "object" },
+          "attempt": { "type": "integer", "minimum": 1 },
+          "add": { "type": "array", "items": { "type": "string" } },
+          "delete": { "type": "array", "items": { "type": "string" } },
+          "removed": { "type": "array", "items": { "type": "string" } },
+          "resplit": { "type": "array", "items": { "type": "string" } },
+          "collision": { "type": "array", "items": { "type": "object" } },
+          "readback": { "type": "object" },
+          "length_check": { "type": "object" },
+          "persist": { "type": "object" },
+          "status": { "enum": ["ok", "failed"] },
+          "error": { "type": ["string", "null"] },
+          "note": { "type": "string" }
         }
       }
     },
+    "gates": {
+      "type": ["object", "null"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "ratlines": { "type": "object" },
+        "drc": { "type": "object" },
+        "net_length": { "type": "object" },
+        "readback": { "type": "object" },
+        "offline_check": { "type": "object" },
+        "manual": { "type": "object" }
+      }
+    },
+    "interrupted": { "type": "boolean" },
     "final": {
+      "type": ["object", "null"],
+      "properties": {
+        "nets": { "type": ["object", "null"], "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+        "lineCount": { "type": "integer", "minimum": 0 },
+        "viaCount": { "type": "integer", "minimum": 0 },
+        "pourCount": { "type": "integer", "minimum": 0 },
+        "reconcile": {
+          "type": "object",
+          "properties": {
+            "by_primitiveId": { "const": true },
+            "ledgerIds": { "type": "integer", "minimum": 0 },
+            "actualIds": { "type": "integer", "minimum": 0 },
+            "missing": { "type": "array", "items": { "type": "string" } },
+            "unexpected": { "type": "array", "items": { "type": "string" } },
+            "resplit_total": { "type": "integer", "minimum": 0 },
+            "ok": { "type": "boolean" }
+          }
+        },
+        "state": { "$ref": "#/$defs/state" }
+      }
+    },
+    "ok": { "type": "boolean" }
+  },
+  "$defs": {
+    "state": {
       "type": "object",
       "properties": {
-        "nets": {
-          "type": "object",
-          "additionalProperties": { "type": "array", "items": { "type": "string" } }
-        },
-        "lineCount": { "type": "integer", "minimum": 0 }
+        "lines": { "type": "object", "additionalProperties": { "type": "object" } },
+        "vias": { "type": "object", "additionalProperties": { "type": "object" } },
+        "pours": { "type": "object", "additionalProperties": { "type": "object" } }
+      }
+    },
+    "stateBlock": {
+      "type": "object",
+      "required": ["nets", "lineCount", "state"],
+      "properties": {
+        "nets": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+        "lineCount": { "type": "integer", "minimum": 0 },
+        "viaCount": { "type": "integer", "minimum": 0 },
+        "pourCount": { "type": "integer", "minimum": 0 },
+        "state": { "$ref": "#/$defs/state" }
       }
     }
   }

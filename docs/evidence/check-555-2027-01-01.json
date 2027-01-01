@@ -1,0 +1,91 @@
+{
+ "checkVersion": "check/0.1",
+ "snapshot": {
+  "lines": 35,
+  "vias": 3,
+  "components": 7,
+  "pads": 20,
+  "padsWithGeometry": 20,
+  "nets": 7,
+  "boardDigest": "sha256:270729a56174aad7"
+ },
+ "rulesDigest": "sha256:b5467c21e3f0710b",
+ "nativeDrc": {
+  "provided": true,
+  "violations": 0
+ },
+ "overall": "PASS",
+ "counts": {
+  "PASS": 9,
+  "WARN": 0,
+  "FAIL": 0,
+  "UNKNOWN": 0
+ },
+ "rulesChecked": [
+  "ANGLE-01",
+  "DANGLING-01",
+  "DATA-GEOM-01",
+  "DRC-NATIVE-01",
+  "OVERLAP-01",
+  "PLACE-DECAP-01",
+  "SPACING-01",
+  "WIDTH-CURRENT-01",
+  "WIDTH-RULE-01"
+ ],
+ "items": [
+  {
+   "rule_id": "ANGLE-01",
+   "status": "PASS",
+   "title": "ANGLE-01",
+   "message": "走线折点全部 45°/135° 或直线（35 段）"
+  },
+  {
+   "rule_id": "DANGLING-01",
+   "status": "PASS",
+   "title": "DANGLING-01",
+   "message": "35 段走线的端点全部接在同网焊盘/过孔/走线上"
+  },
+  {
+   "rule_id": "DATA-GEOM-01",
+   "status": "PASS",
+   "title": "DATA-GEOM-01",
+   "message": "快照完整：走线 35 段 / 过孔 3 个 / 焊盘 20 个（含坐标）"
+  },
+  {
+   "rule_id": "DRC-NATIVE-01",
+   "status": "PASS",
+   "title": "DRC-NATIVE-01",
+   "message": "原生 DRC 0 违规"
+  },
+  {
+   "rule_id": "OVERLAP-01",
+   "status": "PASS",
+   "title": "OVERLAP-01",
+   "message": "无共线重叠、无零长走线"
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "status": "PASS",
+   "title": "PLACE-DECAP-01",
+   "message": "未发现同时接电源与地的去耦电容，跳过"
+  },
+  {
+   "rule_id": "SPACING-01",
+   "status": "PASS",
+   "title": "SPACING-01",
+   "message": "线-线/线-过孔/过孔-过孔 间距全部 ≥ max(6mil, 双方 spacing_mil)（35 段 / 3 孔）"
+  },
+  {
+   "rule_id": "WIDTH-CURRENT-01",
+   "status": "PASS",
+   "title": "WIDTH-CURRENT-01",
+   "message": "1 个供电网络线宽 ≥ 规则要求（按 current_a 计算）"
+  },
+  {
+   "rule_id": "WIDTH-RULE-01",
+   "status": "PASS",
+   "title": "WIDTH-RULE-01",
+   "message": "7 个网络的走线宽度 ≥ 规则 width_mil"
+  }
+ ]
+}
