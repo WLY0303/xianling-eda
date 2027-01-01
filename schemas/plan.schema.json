@@ -1,23 +1,611 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://github.com/WLY0303/xianling-eda/schemas/plan.schema.json",
- "title": "线灵 · 布线计划 (plan.json)",
- "description": "xianling plan 的输出：显式的、可审查的施工规划图——优先级 phases、禁布区 keepouts、避坑提示 tips 与步骤序列 steps。同输入两次运行必须逐字节一致（禁随机/时间戳）。",
+ "title": "线灵 · 布线计划 (plan.json / plan/0.2)",
+ "description": "xianling plan 的输出：显式的、可审查的施工规划图——图层分配 layer_plan、优先级 phases、禁布区 keepouts、避坑提示 tips、通道容量粗判 channels、过孔预算 via_budget、换层点 layer_changes 与步骤序列 steps（含 class / keepout_refs）。同输入两次运行必须逐字节一致（禁随机/时间戳）。",
  "type": "object",
  "required": [
   "planVersion",
+  "rulesDigest",
+  "boardDigest",
+  "phaseOrder",
+  "summary",
+  "layer_plan",
+  "phases",
+  "keepouts",
+  "tips",
+  "channels",
+  "via_budget",
   "steps"
  ],
  "properties": {
   "planVersion": {
-   "const": "plan/0.1"
+   "const": "plan/0.2"
   },
   "project": {
    "type": "string"
   },
   "rulesDigest": {
    "type": "string",
-   "description": "输入 rules.json 的内容摘要，便于追溯"
+   "description": "输入 rules.json 的内容摘要 sha256:16位十六进制，便于追溯"
+  },
+  "boardDigest": {
+   "type": "string",
+   "description": "输入板快照 board 部分的内容摘要 sha256:16位"
+  },
+  "phaseOrder": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "本次使用的阶段顺序（默认 power,clock,diff,analog,signal,ground，可 --phase-order 覆盖）"
+  },
+  "summary": {
+   "type": "object",
+   "description": "计数摘要（nets/phases/steps/keepouts/tips/channels/via_budget_total/layer_changes）"
+  },
+  "layer_plan": {
+   "type": "object",
+   "required": [
+    "layers",
+    "net_layers",
+    "pours"
+   ],
+   "properties": {
+    "layers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "layer",
+       "name",
+       "role"
+      ],
+      "properties": {
+       "layer": {
+        "type": "integer"
+       },
+       "name": {
+        "type": "string"
+       },
+       "role": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "net_layers": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "class"
+      ],
+      "properties": {
+       "class": {
+        "type": "string"
+       },
+       "route": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "plane": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "plane_name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "plane_map": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "pours": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "net",
+       "layer",
+       "name",
+       "role"
+      ],
+      "properties": {
+       "net": {
+        "type": "string"
+       },
+       "layer": {
+        "type": "integer"
+       },
+       "name": {
+        "type": "string"
+       },
+       "role": {
+        "enum": [
+         "plane",
+         "pour"
+        ]
+       }
+      }
+     }
+    },
+    "reference_note": {
+     "type": "string"
+    },
+    "diff_layer_policy": {
+     "type": "string"
+    },
+    "rule_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "source": {
+     "type": "string"
+    }
+   }
+  },
+  "phases": {
+   "type": "array",
+   "minItems": 1,
+   "description": "布线优先级清单（默认 P0 大电流功率 → P1 时钟 → P2 差分 → P3 模拟 → P4 普通 IO → P5 地/测试点/铺铜）",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "order",
+     "nets"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "order": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "classes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "nets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "keepouts": {
+   "type": "array",
+   "description": "禁布区 / 摆放约束：KEEPOUT-XTAL-01 晶振下方禁走异网、KEEPOUT-IND-01 电感下方去铜、PLACE-DECAP-01 去耦电容紧贴 IC 电源脚、ROUTE-DIFF-01 差分同层等长",
+   "items": {
+    "type": "object",
+    "required": [
+     "rule_id",
+     "kind",
+     "action",
+     "reason"
+    ],
+    "properties": {
+     "rule_id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "rect",
+       "circle",
+       "component",
+       "net_pair"
+      ]
+     },
+     "rect": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+       "type": "number"
+      },
+      "description": "[x, y, w, h] mil"
+     },
+     "layer": {
+      "type": "integer",
+      "description": "0=全部层"
+     },
+     "action": {
+      "enum": [
+       "no_route",
+       "no_copper",
+       "keep_short",
+       "same_layer_equal_length"
+      ]
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "nets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "net_pair 类型时的差分对（P/N 顺序）"
+     },
+     "allow_nets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "允许进入禁布区的本网络（如晶振自身引脚网络）"
+     },
+     "measured": {
+      "type": "object",
+      "description": "实测/计算依据（距离、阻抗、bbox 来源等）"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "tips": {
+   "type": "array",
+   "description": "避坑提示",
+   "items": {
+    "type": "object",
+    "required": [
+     "rule_id",
+     "severity",
+     "text"
+    ],
+    "properties": {
+     "rule_id": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "INFO",
+       "WARN",
+       "FAIL"
+      ]
+     },
+     "text": {
+      "type": "string"
+     },
+     "related_nets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "channels": {
+   "type": "object",
+   "required": [
+    "summary",
+    "items"
+   ],
+   "properties": {
+    "summary": {
+     "type": "object",
+     "required": [
+      "checked",
+      "ok",
+      "tight",
+      "crowded"
+     ],
+     "properties": {
+      "checked": {
+       "type": "integer"
+      },
+      "ok": {
+       "type": "integer"
+      },
+      "tight": {
+       "type": "integer"
+      },
+      "crowded": {
+       "type": "integer"
+      },
+      "grid_mil": {
+       "type": "number"
+      },
+      "safety_spacing_mil": {
+       "type": "number"
+      },
+      "board_extent_mil": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "grid_cells": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       }
+      },
+      "method": {
+       "type": "string"
+      },
+      "rule_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "net",
+       "status",
+       "demand_mil",
+       "free_width_mil",
+       "utilization"
+      ],
+      "properties": {
+       "net": {
+        "type": "string"
+       },
+       "class": {
+        "type": "string"
+       },
+       "bbox": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+         "type": "number"
+        }
+       },
+       "scan": {
+        "type": "object",
+        "required": [
+         "axis",
+         "at_mil",
+         "span_mil",
+         "bounded_by"
+        ],
+        "properties": {
+         "axis": {
+          "enum": [
+           "v",
+           "h"
+          ]
+         },
+         "at_mil": {
+          "type": "number"
+         },
+         "span_mil": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "bounded_by": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "free_width_mil": {
+        "type": "number"
+       },
+       "lane_pitch_mil": {
+        "type": "number"
+       },
+       "capacity_lanes": {
+        "type": "integer"
+       },
+       "demand_nets": {
+        "type": "integer"
+       },
+       "demand_mil": {
+        "type": "number"
+       },
+       "utilization": {
+        "type": "number"
+       },
+       "status": {
+        "enum": [
+         "ok",
+         "tight",
+         "crowded"
+        ]
+       },
+       "crossing_nets": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "suggestions": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "action",
+          "detail"
+         ],
+         "properties": {
+          "action": {
+           "enum": [
+            "换层",
+            "绕行",
+            "加宽间距"
+           ]
+          },
+          "detail": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "via_budget": {
+   "type": "object",
+   "required": [
+    "total",
+    "by_net"
+   ],
+   "properties": {
+    "total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "by_net": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "budget",
+       "via"
+      ],
+      "properties": {
+       "class": {
+        "type": "string"
+       },
+       "budget": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "pads": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "via": {
+        "type": "object",
+        "required": [
+         "drill_mil",
+         "diameter_mil"
+        ],
+        "properties": {
+         "drill_mil": {
+          "type": "number"
+         },
+         "diameter_mil": {
+          "type": "number"
+         }
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "rule_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "layer_changes": {
+   "type": "array",
+   "description": "换层点：SMD 焊盘短桩扇出后打孔到平面层的具体坐标与过孔尺寸",
+   "items": {
+    "type": "object",
+    "required": [
+     "net",
+     "at",
+     "from_layer",
+     "to_layer"
+    ],
+    "properties": {
+     "net": {
+      "type": "string"
+     },
+     "ref": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "pin": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "from_layer": {
+      "type": "integer"
+     },
+     "to_layer": {
+      "type": "integer"
+     },
+     "at": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "number"
+      }
+     },
+     "via": {
+      "type": "object"
+     },
+     "step": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
   },
   "steps": {
    "type": "array",
@@ -29,9 +617,6 @@
      "net",
      "kind",
      "layer",
-     "from",
-     "to",
-     "width_mil",
      "reason"
     ],
     "properties": {
@@ -71,6 +656,18 @@
       },
       "description": "[x, y] mil"
      },
+     "waypoints": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number"
+       }
+      },
+      "description": "route 步骤的建议路径点（最近邻串联焊盘点的 polyline）"
+     },
      "width_mil": {
       "type": "number",
       "exclusiveMinimum": 0
@@ -79,6 +676,17 @@
       "type": "integer",
       "minimum": 0,
       "default": 0
+     },
+     "via": {
+      "type": "object",
+      "properties": {
+       "drill_mil": {
+        "type": "number"
+       },
+       "diameter_mil": {
+        "type": "number"
+       }
+      }
      },
      "depends_on": {
       "type": "array",
@@ -115,121 +723,42 @@
        "type": "string"
       },
       "description": "本步需要避让/满足的 keepout rule_id"
-     }
-    }
-   }
-  },
-  "phases": {
-   "type": "array",
-   "description": "布线优先级清单（默认：P0 机械/大功率 → P1 时钟 → P2 差分 → P3 模拟 → P4 普通 IO → P5 地/测试点/铺铜）",
-   "items": {
-    "type": "object",
-    "required": [
-     "id",
-     "label",
-     "order",
-     "nets"
-    ],
-    "properties": {
-     "id": {
-      "type": "string"
      },
-     "label": {
-      "type": "string"
+     "phase": {
+      "type": "string",
+      "description": "所属阶段 id（P0..）"
      },
-     "order": {
+     "pin_count": {
       "type": "integer",
       "minimum": 0
      },
-     "nets": {
+     "estimated_length_mil": {
+      "type": "number",
+      "minimum": 0
+     },
+     "ref": {
+      "type": "string",
+      "description": "via 扇出步骤对应的器件位号"
+     },
+     "pin": {
+      "type": "string",
+      "description": "via 扇出步骤对应的焊盘号"
+     },
+     "pour_name": {
+      "type": "string"
+     },
+     "pour_role": {
+      "enum": [
+       "plane",
+       "pour"
+      ]
+     },
+     "gates": {
       "type": "array",
       "items": {
        "type": "string"
-      }
-     },
-     "reason": {
-      "type": "string"
-     }
-    }
-   }
-  },
-  "keepouts": {
-   "type": "array",
-   "description": "禁布区 / 摆放约束（如晶振下方禁走异网、电感下方去铜、去耦电容紧贴电源脚）",
-   "items": {
-    "type": "object",
-    "required": [
-     "rule_id",
-     "kind",
-     "action",
-     "reason"
-    ],
-    "properties": {
-     "rule_id": {
-      "type": "string"
-     },
-     "kind": {
-      "enum": [
-       "rect",
-       "circle",
-       "component"
-      ]
-     },
-     "rect": {
-      "type": "array",
-      "minItems": 4,
-      "maxItems": 4,
-      "items": {
-       "type": "number"
       },
-      "description": "[x, y, w, h] mil"
-     },
-     "layer": {
-      "type": "integer",
-      "description": "0=全部层"
-     },
-     "action": {
-      "enum": [
-       "no_route",
-       "no_copper",
-       "keep_short"
-      ]
-     },
-     "reason": {
-      "type": "string"
-     }
-    }
-   }
-  },
-  "tips": {
-   "type": "array",
-   "description": "避坑提示",
-   "items": {
-    "type": "object",
-    "required": [
-     "rule_id",
-     "severity",
-     "text"
-    ],
-    "properties": {
-     "rule_id": {
-      "type": "string"
-     },
-     "severity": {
-      "enum": [
-       "INFO",
-       "WARN",
-       "FAIL"
-      ]
-     },
-     "text": {
-      "type": "string"
-     },
-     "related_nets": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
+      "description": "finish 步骤的收尾门禁清单"
      }
     }
    }

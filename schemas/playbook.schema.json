@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/WLY0303/xianling-eda/schemas/playbook.schema.json",
+ "title": "线灵 · 规划命令清单 (playbook.json / playbook/0.1)",
+ "description": "xianling plan --emit-playbook 的输出：把 plan.steps 展开成可 dry-run 校验的命令序列（pcb_PrimitiveLine.create / pcb_PrimitiveVia.create / pcb_PrimitivePour.create / pcb_Document.save）。只描述计划、不执行；真正落笔由 W4 xianling route 执行。同输入两次运行逐字节一致。",
+ "type": "object",
+ "required": [
+  "playbookVersion",
+  "planVersion",
+  "rulesDigest",
+  "boardDigest",
+  "ops",
+  "gates"
+ ],
+ "properties": {
+  "playbookVersion": {
+   "const": "playbook/0.1"
+  },
+  "planVersion": {
+   "const": "plan/0.2"
+  },
+  "project": {
+   "type": "string"
+  },
+  "rulesDigest": {
+   "type": "string"
+  },
+  "boardDigest": {
+   "type": "string"
+  },
+  "phaseOrder": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dryRun": {
+   "type": "object",
+   "properties": {
+    "executed": {
+     "const": false
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "ops": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "seq",
+     "step",
+     "command",
+     "args"
+    ],
+    "properties": {
+     "seq": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "step": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "对应 plan.steps[].seq"
+     },
+     "phase": {
+      "type": "string"
+     },
+     "command": {
+      "enum": [
+       "pcb_PrimitiveLine.create",
+       "pcb_PrimitiveVia.create",
+       "pcb_PrimitivePour.create",
+       "pcb_Document.save"
+      ]
+     },
+     "args": {
+      "type": "object"
+     },
+     "expect": {
+      "type": "object"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "gates": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   },
+   "description": "收尾验证门禁（重算飞线 0 / 原生 DRC 0 / 官方等长 ≤10mil / 回读复核 0 违规 / 目检）"
+  }
+ }
+}

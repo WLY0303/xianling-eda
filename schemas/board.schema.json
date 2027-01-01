@@ -4,50 +4,158 @@
   "title": "线灵 · 板快照 (board.json)",
   "description": "由 scripts/collect_sample.py 通过嘉立创EDA CLI 只读回读得到；是 rule / plan / check 的共同输入。坐标单位 mil，y 向上。",
   "type": "object",
-  "required": ["board"],
+  "required": [
+    "board"
+  ],
   "properties": {
     "source": {
       "type": "object",
       "properties": {
-        "projectFile": { "type": "string" },
-        "collectedAt": { "type": "string" }
+        "projectFile": {
+          "type": "string"
+        },
+        "collectedAt": {
+          "type": "string"
+        }
       }
     },
-    "note": { "type": "string" },
+    "note": {
+      "type": "string"
+    },
     "board": {
       "type": "object",
-      "required": ["project", "pcbs", "pcb", "components", "lines", "vias", "outlines", "nets"],
+      "required": [
+        "project",
+        "pcbs",
+        "pcb",
+        "components",
+        "lines",
+        "vias",
+        "outlines",
+        "nets"
+      ],
       "additionalProperties": false,
       "properties": {
-        "project": { "$ref": "#/$defs/idName" },
-        "pcbs": { "type": "array", "items": { "$ref": "#/$defs/idName" } },
-        "pcb": { "$ref": "#/$defs/idName" },
+        "project": {
+          "$ref": "#/$defs/idName"
+        },
+        "pcbs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idName"
+          }
+        },
+        "pcb": {
+          "$ref": "#/$defs/idName"
+        },
         "components": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["designator", "x", "y", "rotation", "layer", "pads"],
+            "required": [
+              "designator",
+              "x",
+              "y",
+              "rotation",
+              "layer",
+              "pads"
+            ],
             "properties": {
-              "designator": { "type": "string", "minLength": 1 },
-              "name": { "type": "string" },
-              "footprint": { "type": ["string", "null"] },
-              "footprintUuid": { "type": ["string", "null"] },
-              "x": { "type": "number" },
-              "y": { "type": "number" },
-              "rotation": { "type": "number" },
-              "layer": { "type": "integer" },
-              "supplierId": { "type": "string" },
+              "designator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string"
+              },
+              "footprint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "footprintUuid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "rotation": {
+                "type": "number"
+              },
+              "layer": {
+                "type": "integer"
+              },
+              "supplierId": {
+                "type": "string"
+              },
               "pads": {
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": ["padNumber", "net"],
+                  "required": [
+                    "padNumber",
+                    "net"
+                  ],
                   "properties": {
-                    "padNumber": { "type": "string" },
-                    "net": { "type": ["string", "null"] },
-                    "primitiveId": { "type": "string" }
+                    "padNumber": {
+                      "type": "string"
+                    },
+                    "net": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "primitiveId": {
+                      "type": "string"
+                    },
+                    "x": {
+                      "type": "number",
+                      "description": "可选：焊盘中心 x（真实几何）"
+                    },
+                    "y": {
+                      "type": "number",
+                      "description": "可选：焊盘中心 y"
+                    },
+                    "w": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "可选：焊盘宽 mil"
+                    },
+                    "h": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "可选：焊盘高 mil"
+                    },
+                    "shape": {
+                      "type": "string",
+                      "description": "可选：焊盘形状 RECT/OVAL/ELLIPSE/POLYGON"
+                    },
+                    "through": {
+                      "type": "boolean",
+                      "description": "可选：是否通孔/槽孔焊盘（true 则无需扇出过孔）"
+                    }
                   }
                 }
+              },
+              "bbox": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                },
+                "description": "可选：器件包围盒 [x0,y0,x1,y1] mil（真实焊盘/丝印范围；plan 的通道/禁区/去耦计算用，缺省按中心±名义半宽兜底）"
               }
             }
           }
@@ -56,16 +164,47 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "net", "layer", "x1", "y1", "x2", "y2", "width"],
+            "required": [
+              "id",
+              "net",
+              "layer",
+              "x1",
+              "y1",
+              "x2",
+              "y2",
+              "width"
+            ],
             "properties": {
-              "id": { "type": "string", "description": "primitiveId；账本按它做集合对账" },
-              "net": { "type": ["string", "null"] },
-              "layer": { "type": "integer", "description": "1=顶层 2=底层 15-44=内层" },
-              "x1": { "type": "number" },
-              "y1": { "type": "number" },
-              "x2": { "type": "number" },
-              "y2": { "type": "number" },
-              "width": { "type": "number", "exclusiveMinimum": 0 }
+              "id": {
+                "type": "string",
+                "description": "primitiveId；账本按它做集合对账"
+              },
+              "net": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "layer": {
+                "type": "integer",
+                "description": "1=顶层 2=底层 15-44=内层"
+              },
+              "x1": {
+                "type": "number"
+              },
+              "y1": {
+                "type": "number"
+              },
+              "x2": {
+                "type": "number"
+              },
+              "y2": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
             }
           }
         },
@@ -73,15 +212,42 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "net", "x", "y", "hole", "diameter", "type"],
+            "required": [
+              "id",
+              "net",
+              "x",
+              "y",
+              "hole",
+              "diameter",
+              "type"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "net": { "type": ["string", "null"] },
-              "x": { "type": "number" },
-              "y": { "type": "number" },
-              "hole": { "type": "number", "exclusiveMinimum": 0 },
-              "diameter": { "type": "number", "exclusiveMinimum": 0 },
-              "type": { "type": "integer" }
+              "id": {
+                "type": "string"
+              },
+              "net": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hole": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "diameter": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "type": {
+                "type": "integer"
+              }
             }
           }
         },
@@ -90,19 +256,37 @@
           "description": "板框折线（layer=11 为 BOARD_OUTLINE）",
           "items": {
             "type": "object",
-            "required": ["id", "layer", "width", "polygon"],
+            "required": [
+              "id",
+              "layer",
+              "width",
+              "polygon"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "net": { "type": ["string", "null"] },
-              "layer": { "type": "integer" },
-              "width": { "type": "number" },
+              "id": {
+                "type": "string"
+              },
+              "net": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "layer": {
+                "type": "integer"
+              },
+              "width": {
+                "type": "number"
+              },
               "polygon": {}
             }
           }
         },
         "nets": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         }
       }
     }
@@ -110,10 +294,17 @@
   "$defs": {
     "idName": {
       "type": "object",
-      "required": ["name", "uuid"],
+      "required": [
+        "name",
+        "uuid"
+      ],
       "properties": {
-        "name": { "type": "string" },
-        "uuid": { "type": "string" }
+        "name": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
       }
     }
   }

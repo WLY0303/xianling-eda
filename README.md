@@ -2,7 +2,7 @@
 
 > **嘉立创EDA 的「布线决策层」**：把网表 + 布局 + 电流/工艺约束，变成**可审查的布线规则表**、**可执行的布线计划**与**逐段落笔指令**，并自带回读校验、账本对账与失败回退。
 
-`#嘉立创EDA AI生态热身赛` · 参赛赛道：**工具生态赛道** · 状态：**阶段 2（W2）完成：`xianling rule` + `annotate` 已可用，并通过四层 USB 拓展坞实操验收**
+`#嘉立创EDA AI生态热身赛` · 参赛赛道：**工具生态赛道** · 状态：**阶段 3（W3）完成：`xianling rule` + `annotate` + `plan` 已可用（W2 已通过四层 USB 拓展坞实操验收；W3 施工规划图在 USB 拓展坞 / 蓝桥杯 / 555 三块板上跑通）**
 
 ---
 
@@ -43,7 +43,7 @@
 |---|---|---|---|---|
 | A1 | 规则生成 | `xianling rule` 对示例网表输出每个网络的线宽/间距/过孔/层约束，每条带 `rule_id` 与 `source`，无来源的数字不得进表 | ☑ 已实现 | `docs/规则依据.md`、`docs/evidence/rule-555-2026-12-30.json`、`docs/evidence/rule-lanqiao-2026-12-30.json`；`tests/test_rule.py::test_rule_ids_all_sourced` |
 | A2 | 规则可验证 | 电流 0.5A → 1A → 3A 时线宽单调变化；输入低于工艺下限（如 0.1mm）时必须报错而非静默通过 | ☑ 已实现 | `tests/test_rule.py::test_monotonic_0p5_1_3`（6→12→54mil）、`test_below_process_min_raises`；`docs/evidence/rule-negative-2026-12-30.json`（exit 1） |
-| A3 | 布线规划 | `xianling plan` 输出布线顺序、层分配、过孔预算与可 `--dry-run` 的 playbook；同一输入两次运行结果完全一致 | ☐ 待实现 | |
+| A3 | 布线规划 | `xianling plan` 输出布线顺序、层分配、过孔预算与可 `--dry-run` 的 playbook；同一输入两次运行结果完全一致 | ☑ 已实现 | `docs/evidence/plan-usbhub-2027-01-01.json`、`examples/usbhub/plan.json` + `examples/usbhub/playbook.json`（20 网络 / 6 阶段 / 63 步 / 86 条指令；两跑逐字节一致、`--dry-run` 不写文件）；`tests/test_plan.py`（27 项） |
 | A4 | 辅助布线 | `xianling route` 逐段落笔真实画布，每步回读；账本按 `primitiveId` 集合对账（不按段数） | ☐ 待实现 | |
 | A5 | 校验与回退 | 跑 `drc-check` + 自有规则；四态输出且 UNKNOWN 不计为通过；单段失败可回退重试，中断后能续跑 | ☐ 待实现 | |
 | A6 | 可运行案例 | ≥3 个案例：正例（全流程）、反例（故意违规必须报 FAIL）、改线（先删后画 + 账本对账）；README 写明运行命令与预期结果 | ☐ 待实现 | |
@@ -51,7 +51,7 @@
 | A8 | 文档与复现 | 中文 README、规则依据、已知限制、安装与复现步骤齐全；陌生人照 README 可从零跑通 3 个案例 | ☐ 待实现 | |
 | A9 | 网络类自动识别 | `xianling rule` 自动识别电源/地/时钟/差分/模拟/普通网络，每条带 `class_reason` 与置信度；`--override` 可人工覆盖 | ☑ 已实现 | 555 板：VCC→power/GND→ground/5 信号；蓝桥杯板：USB_DP/DN→diff（成对）、OSC_IN/OUT→clock、+5V0/VDD/VBUS/VBAT/4G_PWR/GPS_PWR→power；`tests/test_rule.py::TestNetClass` |
 | A10 | 叠层 / 线宽 / 阻抗计算 | 内置 2 层与 4 层 3313/7628 叠层表（带出处）；0.5/1/3A 线宽单调；USB 90Ω / 以太网 100Ω 输出线宽线距并与板厂计算器对照记录误差 | ☑ 已实现 | `rules/stackups.json`（3 档 verified）、`docs/规则依据.md` §2/§5/§5.1（板厂对照：3 组抽样，线宽偏差 +5.8%~+14.7%，系统性偏宽）、`rules/impedance_refs.json`、`scripts/compare_impedance.py`、`docs/evidence/a10-impedance-compare-2026-12-30.json`、`tests/test_rule.py::TestBoardHouseCompare` |
-| A11 | 施工规划图 | `xianling plan` 输出 `phases / keepouts / tips`（优先级、禁布区、避坑提示）；同输入两次运行逐字节一致 | ☐ 待实现 | |
+| A11 | 施工规划图 | `xianling plan` 输出 `phases / keepouts / tips`（优先级、禁布区、避坑提示）；同输入两次运行逐字节一致 | ☑ 已实现 | `docs/evidence/plan-usbhub-2027-01-01.json`（phases P0–P5、keepouts 4 类 18 条、tips 23 条 INFO 13 / WARN 10 / FAIL 0、channels 18 项、via_budget 61）；蓝桥杯 `examples/plan.json`（67 网络，含 KEEPOUT-IND-01 L1/L2 与 KEEPOUT-XTAL-01 X1）；`tests/test_plan.py::TestProtoPlan` / `TestCliAndSchema` |
 | A12 | MCP 服务（对话改板） | `xianling-mcp` 暴露 ≥7 个 tools；在 Claude Code / Cursor 中用一句自然语言完成“配规则 → 设 90Ω → 查供电细线”并留实测证据 | ☐ 待实现 | |
 | A13 | 原理图标注（W2 附属） | 每次画完原理图后：①每个功能块画一个方框并标名称（框内左上角标题）；②面板含 W2 算的差分阻抗、布线优先级（先→后）、禁布区提醒、电路特殊提醒；同输入两次运行逐字节一致 | ☑ 已实现 | `xianling/annotate.py`、`tests/test_annotate.py`（19 项）；USB 拓展坞原理图按 11 个方框重排 29 个器件、逐引脚重建 118 条导线（Protel2 网表与重排前逐字节一致、原理图 DRC 0），再写 11 个分区方框 + 1 个面板框 + 41 条文本并保存，证据 `docs/evidence/pcb-usbhub-sch-2026-12-31.png`、`examples/usbhub/annotations.json` |
 | A14 | PCB 布线整改（四层差分 / 等长 / 缝合孔） | 按 `easyeda-cli-skill` 与 `lceda-pro-skill` 标准改掉 6 张截图错线：差分同层 5.8/6.2mil 紧耦合 pitch 12、45° 折点、每对等长 ≤10mil；GND 缝合孔 12/24mil 板边一圈 + 4mm 网格 + 就近回流；原生 DRC 0、飞线 0、回读复核 0 违规 | ☑ 已实现 | `docs/pcb-routing-sop.md`、`examples/usbhub/tools/route_v3/`（route_v3.py + hub.py + stitching.py）、`examples/usbhub/route_v3.json`（237 段 / 159 过孔 / 110 缝合孔）；五对差 0.006/1.922/0.053/0.053/0.053mil，`pcb_Drc.check` passed:true details:[]，证据 `docs/evidence/pcb-usbhub-route-v3-2027-01-01.json`、`docs/evidence/pcb-usbhub-route-v3-2027-01-01.png`、`docs/evidence/pcb-usbhub-route-v3-zoom-2027-01-01.png` |
@@ -73,7 +73,7 @@
 
 ## 安装与运行
 
-当前进度：**阶段 2（W2）完成**——`xianling rule` 已实现（网络类识别 / 叠层载流 / 差分阻抗 / `--write-back` 写回工程），`xianling annotate` 已实现（原理图功能分区名 + 差分阻抗 / 布线优先级 / 禁布区 / 电路提醒标注）；`plan / route / check / mcp` 尚未实现（返回退出码 2）。
+当前进度：**阶段 3（W3）完成**——`xianling rule`（网络类识别 / 叠层载流 / 差分阻抗 / `--write-back` 写回工程）、`xianling annotate`（原理图功能分区方框 + 差分阻抗 / 布线优先级 / 禁布区 / 电路提醒标注）、`xianling plan`（施工规划图：phases / layer_plan / keepouts / tips / channels / via_budget / steps + playbook）已实现；`route / check / mcp` 尚未实现（返回退出码 2）。
 
 ```bash
 # 1) 看 CLI 骨架（Python ≥3.11，无第三方依赖）
@@ -91,8 +91,9 @@ python scripts/validate_samples.py
 
 # 4) rule 已可用（示例）
 python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' -o out/rules.json
-python -m xianling rule examples/netlist.json --stackup jlc-4l-7628 --currents '{"VDD":1.0,"+5V0":2.0}' -o out/rules-lanqiao.json
-python -m unittest discover -s tests -v          # 36 项单测
+python -m xianling rule examples/netlist.json --stackup jlc-4l-7628 \
+  --currents '{"VDD":1.0,"+5V0":2.0,"4G_PWR":1.5,"GPS_PWR":0.5,"VBAT":1.0,"VBUS":1.5}' -o out/rules-lanqiao.json
+python -m unittest discover -s tests -v          # 82 项单测（含 W3 tests/test_plan.py 27 项）
 
 # 4b) 把规则写回工程（先 --dry-run 预览，再写回；写前快照、失败回滚、写后回读校验）
 python -m xianling rule examples/555/netlist.json --stackup jlc-2l-1.6 --currents '{"VCC":1.0}' \
@@ -111,8 +112,21 @@ python -m xianling annotate examples/usbhub/rules.json --spec examples/usbhub/an
 # 4c) A10 板厂阻抗计算器抽样对照（复现 docs/规则依据.md §5.1）
 python scripts/compare_impedance.py --report out/a10-compare.json
 
-# 5) 规划中的用法（实现后替换为真实命令）
-python -m xianling plan  out/rules.json --board examples/board.json -o out/plan.json --emit-playbook out/playbook.json
+# 4d) plan 施工规划图（W3 已可用；示例产物在 examples/usbhub/plan.json 与 examples/plan.json）
+python -m xianling plan examples/usbhub/rules.json --board examples/usbhub/board.json \
+  -o examples/usbhub/plan.json --emit-playbook examples/usbhub/playbook.json
+python -m xianling plan examples/usbhub/rules.json --board examples/usbhub/board.json \
+  -o out/plan.json --emit-playbook out/playbook.json --dry-run        # 只校验不写文件
+python -m xianling plan examples/usbhub/rules.json --board examples/usbhub/board.json \
+  -o out/plan_custom.json --phase-order clock,power,diff,analog,signal,ground
+python -m xianling plan docs/evidence/rule-lanqiao-2026-12-30.json --board examples/board.json \
+  -o examples/plan.json --emit-playbook examples/playbook.json
+# 预期（usbhub）：plan: 20 nets / playbook: 86 ops / phases P0 power 4个 | P1 clock 2个 | P2 diff 10个 | P3 analog 0个 | P4 signal 3个 | P5 ground 1个
+#   keepouts: KEEPOUT-XTAL-01=1, PLACE-DECAP-01=12, ROUTE-DIFF-01=5 / tips: 23 (INFO 13 / WARN 10 / FAIL 0)
+#   channels: checked 18 (ok 18 / tight 0 / crowded 0) / via budget: 61 vias; layer changes: 41
+#   steps: 63 (route 18 / via 41 / pour 3 / finish 1)
+
+# 5) 后续子命令（route / check / mcp 尚未实现，返回退出码 2）
 python -m xianling route out/plan.json --project <工程.eprj3> --dry-run
 python -m xianling check examples/board.json --rules out/rules.json --min-severity WARN
 python -m xianling mcp --transport stdio      # 或独立入口 xianling-mcp（需可选依赖 mcp）
@@ -144,14 +158,14 @@ xianling-eda/
 │  ├─ pcb-routing-sop.md    # PCB 布线 SOP：四层差分 / 等长 / GND 缝合孔 / 验证门禁 / 踩坑
 │  ├─ devlog.md              # 开发日志（每日追加）
 │  └─ evidence/              # 实跑证据（smoke 报告等）
-├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）
-├─ schemas/                  # 数据契约：board / netlist / rules / plan / journal
-├─ tests/                    # 单测（W2：test_rule.py 规则生成 / test_writeback.py 写回 / test_annotate.py 原理图标注）
+├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）/ plan_rules.json（W3 规划规则与常量，每条带 rule_id + source）
+├─ schemas/                  # 数据契约：board / netlist / rules / plan（plan/0.2）/ playbook（playbook/0.1）/ journal
+├─ tests/                    # 单测（test_rule.py 规则生成 / test_writeback.py 写回 / test_annotate.py 原理图标注 / test_plan.py 施工规划，82 项）
 ├─ examples/                 # 真实板样本
-│  ├─ *.json                 # 蓝桥杯板：board / netlist / drc
+│  ├─ *.json                 # 蓝桥杯板：board / netlist / drc + W3 plan.json / playbook.json
 │  ├─ 555/                   # 官方 555 练习板（自建）：样本 + project/ 工程本体
-│  └─ usbhub/                # W2 验收：四层 USB2.0 拓展坞（网表/规则/布线产物/参考布线器/原理图标注）
-├─ xianling/                 # 源码包：cli / rulegen / netclass / writeback（已实现）/ plan·route·check（后续）
+│  └─ usbhub/                # W2/W3 验收：四层 USB2.0 拓展坞（网表/规则/板快照/plan/playbook/布线产物/参考布线器/原理图标注）
+├─ xianling/                 # 源码包：cli / rulegen / netclass / writeback / annotate / plan（已实现）；route·check（后续）
 └─ scripts/
    ├─ smoke_minlink.py       # 最小链路冒烟（open→读→写→回读→save→删）
    ├─ collect_sample.py      # 只读回读真实工程为 JSON 样本
@@ -168,6 +182,7 @@ xianling-eda/
 - 2026-12-30：**W2 收尾**：①`--write-back` 写回工程（网络类 / Track·Via·Spacing 规则条目 / 差分对与全局差分规则；`--dry-run` 预览、写前快照、失败快照回滚、写后回读校验；555 副本实跑 13/13 通过、重开持久化、幂等重跑、失败回滚四份证据）；②A10 板厂计算器抽样对照 3 组（线宽偏差 +5.8%~+14.7%，系统性偏宽，原因与使用口径写入 `docs/规则依据.md` §5.1）；单测 36 项全过。详见 `docs/cli-notes.md` §15。
 - 2026-12-31：**W2 实操验收**：新建四层 USB2.0 拓展坞工程（原理图 29 器件/20 网络），用 `xianling rule` 规则（`jlc-4l-3313`，USB 90Ω、`+5V` 1A）驱动自写参考布线器（非 EDA 自动布线）完成布线，再用 `--write-back` 把 6 网络类/5 差分对/8 条规则写回工程（回读 32/32）；原生 DRC **0 违规**、飞线 **0**、差分对长度差 ≤7.5mil（重开工程复检一致）。产物与复现见 `examples/usbhub/README.md`、证据见 `docs/evidence/pcb-usbhub-route-2026-12-31.json`。
 - 2027-01-01：**USB 拓展坞 PCB 重布线 v3**：按两份 skill 规范改掉 6 张截图错线 —— 5 对差分同层 5.8/6.2mil 紧耦合（pitch 12、45° 收拢/展开）、7 处 45° 蛇形等长（五对差 0.006~1.922mil）、GND 缝合孔 110 个（板边环 + 4mm 网格 + 回流孔）、VBUS_IN 绕开 USB1 定位槽孔（2 过孔 + Bottom 短跳）；`pcb_Drc.check` passed:true details:[]、飞线 0、回读 245 线/159 过孔/3 铺铜复核 0 违规。沉淀 `docs/pcb-routing-sop.md` 并写入 `AGENTS.md`；证据 `docs/evidence/pcb-usbhub-route-v3-2027-01-01.json` + 两张 PNG。
+- 2027-01-01：**W3 `xianling plan` 施工规划图**：新增 `xianling/plan.py` + `rules/plan_rules.json`（PHASE-ORDER / LAYER-PLAN / KEEPOUT-XTAL / KEEPOUT-IND / PLACE-DECAP / ROUTE-DIFF / FANOUT / CHANNEL-EST / VIA-BUDGET / DATA-APPROX / CHECK-GATE，每条带 rule_id + source）、`schemas/plan.schema.json` 升到 `plan/0.2`、新增 `schemas/playbook.schema.json`；`build_plan` 输出 phases / layer_plan / keepouts / tips / channels / via_budget / layer_changes / steps，`build_playbook` 展开为 4 条命令白名单的可 dry-run 指令。USB 拓展坞实跑：20 网络、63 步（route 18 / via 41 / pour 3 / finish 1）、86 条 playbook 指令、keepouts 18 条（XTAL 1 / DECAP 12 / DIFF 5）、tips 23 条（INFO 13 / WARN 10 / FAIL 0）、channels 18 项全 ok、via_budget 61；两跑逐字节一致（LF）、`--dry-run` 不写文件、`--phase-order` 自定义生效、非法顺序 exit 1。人工审阅迭代 6 轮并回写规则（换层建议不再挑电源网络；平面主电源不拉跨板顶层长线，改由 IN2 平面 + 逐焊盘扇出；GND 扇出补齐；去耦 WARN 附注；DATA-APPROX-01 标出旧快照名义坐标；文案数值全部取自规则表）。示例板同步：`examples/usbhub/plan.json`、`examples/plan.json`（蓝桥杯 67 网络，L1/L2 去铜 + X1 禁走异网）与 playbook；`validate_samples.py` 9/9；单测 82 项（新增 `tests/test_plan.py` 27 项）全过。证据 `docs/evidence/plan-usbhub-2027-01-01.json`。
 - 后续进度见 `docs/devlog.md`（每日追加）。
 
 ## 许可证

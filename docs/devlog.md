@@ -202,3 +202,34 @@
 3. `clearRouting()` 后飞线缓存不刷新：`getRatlines()` 仍返 6 条旧飞线、DRC 报 10 条 `Connection Error`；调 `startCalculatingRatline()` 等 3 秒重算 → 飞线 0、DRC `[]`。
 
 **沉淀**：`docs/pcb-routing-sop.md`（四层差分/等长/缝合孔/验证门禁/踩坑）；`AGENTS.md` 加「PCB 布线硬规则」第 7 条与 SOP 索引；README 验收表加 A14；`examples/usbhub/README.md` 补 v3 文件与复现命令（旧 `route_out.json` 留档注明已被 v3 取代）。
+
+## 2027-01-01（补）W3 施工规划 `xianling plan`：phases / layer_plan / keepouts / tips / channels / via_budget / playbook
+
+**需求**：完成 W3 —— 施工规划图（优先级 + 层分配 + 通道估算 + 过孔预算 + 禁布区 + 避坑提示 + 可 dry-run 的 playbook），同输入两跑逐字节一致，用示例板跑一遍人工审阅改到合理并反哺规则。
+
+**做了什么**：
+- 新增 `rules/plan_rules.json`（`plan-rules/0.1`，与 `constraints.json` 同纪律：每个数字带 `rule_id` + `source`）：`PHASE-ORDER-01`（默认 power→clock→diff→analog→signal→ground，类别映射 + 标签 + 理由）、`LAYER-PLAN-01`（4 层 Top/IN1 GND/IN2 主电源/Bottom 铺铜；2 层 Top + Bottom GND 铺铜；主电源按优先级选 +5V/+5V0/VCC/VDD…）、`KEEPOUT-XTAL-01`、`KEEPOUT-IND-01`、`PLACE-DECAP-01`（150mil / 推荐 100mil + note）、`ROUTE-DIFF-01`（同层等长 ≤10mil、每对 ≤2 孔、间距 ≥6mil）、`FANOUT-01`（30mil 短桩）、`CHANNEL-EST-01`（25mil 网格、6mil 安全间距、0.75/1.0 阈值）、`VIA-BUDGET-01`、`DATA-APPROX-01`、`CHECK-GATE-01`。
+- 新增 `xianling/plan.py`（`plan/0.2` + `playbook/0.1`）：
+  - `build_plan`：phases 按类别+线宽/差分 P→N 排序；层分配（平面网络 route=None，靠扇出过孔 + 内层整板平面）；keepouts（晶振/电感 bbox 禁布区、去耦到最近 IC 电源脚距离 ok/超限/未评估、差分对约束）；steps（route 最近邻路径点 + via 逐 SMD 焊盘扇出 + pour 铺铜 + finish 门禁，串行依赖 + 差分 N 侧依赖 P 侧，带 `class`/`keepout_refs`/`rule_ids`/`reason`/`phase`）；channels（引脚 bbox 中线竖/横截面取较小空档，需求=穿截面各网络 lane 之和，crowded 给换层/绕行/加宽间距三条降级建议）；via_budget；layer_changes；tips（差分/时钟/电源/GND/禁布/去耦/通道/近似度/门禁）。
+  - `build_playbook`：把 steps 展开为 `pcb_PrimitiveLine.create` / `pcb_PrimitiveVia.create` / `pcb_PrimitivePour.create` / `pcb_Document.save` 白名单指令，带 `expect` 与 `dryRun.executed=false`。
+  - `validate_plan` / `validate_playbook` 自检（覆盖、seq 连续、依赖更早、层/线宽/过孔/铺铜/坐标范围、rule_id 均已定义、拥挤建议完整、ops 与 step 展开数量一致），CLI 出错 exit 1；`--dry-run` 只校验不写文件；`--phase-order` 非全排列报错；写出固定 LF。
+- CLI：`xianling plan` 接入 `--phase-order` / `--emit-playbook` / `--dry-run`，打印 phases/keepouts/tips/channels/via_budget/steps/digests。
+- schema：`schemas/plan.schema.json` 重写为 `plan/0.2`（新增 layer_plan / channels / via_budget / layer_changes / waypoints / via / phase / gates 等），新增 `schemas/playbook.schema.json`；`board.schema.json` 可选 `bbox` 与焊盘 `x/y/w/h/shape/through`；`validate_samples.py` 增加 5 个样本，9/9 通过。
+- 板快照：新增 `examples/usbhub/board.json`（29 器件 / 118 焊盘带坐标几何 / 245 线 / 159 过孔 / 1 板框 / 20 网络）。
+
+**实跑与数字**：
+- USB 拓展坞：20 网络 / 6 阶段（4,2,10,0,3,1）/ keepouts 18（XTAL 1 + DECAP 12 + DIFF 5）/ tips 23（INFO 13 / WARN 10 / FAIL 0）/ channels 18 全 ok / via_budget 61 / steps 63（route 18 / via 41 / pour 3 / finish 1）/ playbook 86 条；digests rules `sha256:4b4cd1048bef958a`、board `sha256:824ccb193fca8c0e`；两跑逐字节一致。
+- 蓝桥杯板（`examples/board.json` + `docs/evidence/rule-lanqiao-2026-12-30.json`）：67 网络 / route 65 / via 66 / pour 3 / finish 1 / playbook 192；keepouts：KEEPOUT-IND-01=2（L1/L2 去铜）、KEEPOUT-XTAL-01=1（X1）、PLACE-DECAP-01=18、ROUTE-DIFF-01=1（USB_DP/DN）；channels 65 项 4 crowded（均为名义坐标下的窄通道估算，DATA-APPROX-01 WARN 已标注 253/253 焊盘缺坐标）。
+- 555 板：2 层 Top + BOT_GND 铺铜、VCC 仍走 Top 12mil、GND 4 个扇出过孔（名义值，DATA-APPROX-01 WARN 18/18）。
+
+**人工审阅 6 轮（记录改动 → 反哺规则）**：
+1. 拥挤通道「换层」在无单端信号可让时回退去挑 power 网络（CC2 建议把 +5V 改走 Bottom；蓝桥杯把 +5V0/VDD 当"非关键"）→ 只允许 signal/other 借层，其余明确写"没有可让的单端信号"。
+2. 已分配内层平面的主电源还按最近邻串 22 个焊盘点（+5V 6169mil 蛇形，与"主干短直"矛盾；实板 v3 顶层 +5V 仅 956.7mil/21 段）→ 平面网络 route=None，只出扇出过孔 + 平面铺铜；通道需求不再计平面电源（CC2 拥挤解除）。
+3. GND 预算 23 个但 0 个 via 步骤（fanout 条件要求 route 非空）→ 所有平面网络都生成 SMD 扇出过孔（usbhub 41 = GND 23 + +5V 18）。
+4. 去耦 9 条 WARN 里 C1 是 F1 后级大电容、C5–C12 是端口入口电容 → 不放松阈值，加 `note` 并在 INFO 汇总附注"结合电容用途看 WARN"。
+5. 旧快照（蓝桥杯/555）全按器件中心 ±50mil 名义占位却无提示 → 新增 `DATA-APPROX-01`（缺焊盘坐标 WARN，含 253/253、18/18 计数）。
+6. 时钟 tips 的 3W 写死、平面电源 tips 仍说"就近打孔接平面"、CLI 默认换行在 Windows 出 CRLF → 3W 由 spacing≈2×width 条件输出、平面电源文案引用 FANOUT-01 stub、写出固定 LF。
+
+**踩坑**：plan_rules 的 `rules` 是 dict 不是 list（规则键=rule_id）；旧板快照焊盘无 x/y、器件无 bbox，`_comp_bbox` 名义占位会同时影响禁布区/通道/扇出，必须用 DATA-APPROX-01 明说；通道截面取"引脚 bbox 中线"，合成夹具里引脚 y 不跨过扫描线中心就会漏计（扫描线取网格行中心）。
+
+**沉淀**：README（状态、A3/A11 勾选、plan 命令、仓库结构、开发记录）、`examples/usbhub/README.md`（board/plan/playbook 文件 + 复现 + 已知限制）、`docs/能力分配.md` §4/§9 实现状态、`docs/evidence/plan-usbhub-2027-01-01.json`（含 `review_iterations` 与 `cross_check_route_v3`）、`tests/test_plan.py` 27 项；全量 82 项单测通过、`validate_samples.py` 9/9。

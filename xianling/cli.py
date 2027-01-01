@@ -3,7 +3,7 @@
 子命令按里程碑逐步落地：
     rule  —— 阶段 2 (W2) 规则生成（已实现：网络类识别 + 叠层/载流/差分阻抗 → rules.json）
     annotate —— 原理图标注（已实现：功能分区名 + 差分阻抗/布线优先级/禁布区/电路提醒）
-    plan  —— 阶段 3 (W3) 布线规划
+    plan  —— 阶段 3 (W3) 布线规划（已实现：phases/keepouts/tips/steps + playbook）
     route —— 阶段 4 (W4) 辅助布线
     check —— 阶段 4 (W4) 规则校验
     mcp   —— 阶段 5 (W5) MCP 服务
@@ -60,12 +60,14 @@ def _build_parser() -> argparse.ArgumentParser:
     an.set_defaults(phase="阶段 2 / W2（附属：原理图标注）")
 
     # plan
-    pl = sub.add_parser("plan", help="智能规划：rules.json + 板快照 → plan.json + playbook")
+    pl = sub.add_parser("plan", help="智能规划：rules.json + 板快照 → plan.json（phases/keepouts/tips/steps）+ playbook")
     pl.add_argument("rules", help="rules.json")
     pl.add_argument("--board", required=True, help="板快照 board.json")
     pl.add_argument("-o", "--out", default="plan.json", help="输出 plan.json 路径")
-    pl.add_argument("--emit-playbook", metavar="PATH", help="同时输出可 --dry-run 的 playbook")
-    pl.add_argument("--dry-run", action="store_true", help="只校验输入，不写文件")
+    pl.add_argument("--emit-playbook", metavar="PATH", help="同时输出可 --dry-run 的 playbook（命令序列）")
+    pl.add_argument("--phase-order", metavar="KEYS",
+                    help="覆盖默认优先级顺序（逗号分隔，须为全排列）：默认 power,clock,diff,analog,signal,ground")
+    pl.add_argument("--dry-run", action="store_true", help="只校验输入、plan 自检与 playbook dry-run，不写文件")
     pl.set_defaults(phase="阶段 3 / W3")
 
     # route
@@ -256,6 +258,60 @@ def _cmd_annotate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_plan(args: argparse.Namespace) -> int:
+    from .plan import (
+        PlanError,
+        build_plan,
+        build_playbook,
+        dumps_plan,
+        load_plan_rules,
+        validate_plan,
+        validate_playbook,
+    )
+
+    try:
+        rules = json.loads(Path(args.rules).read_text(encoding="utf-8"))
+        board = json.loads(Path(args.board).read_text(encoding="utf-8"))
+        plan = build_plan(rules, board, phase_order=args.phase_order)
+        playbook = build_playbook(plan, rules, board)
+        errs = validate_plan(plan, rules, board) + validate_playbook(playbook, plan, rules, board)
+        if errs:
+            raise PlanError("自检未通过：" + "；".join(errs[:6]) + (f"（共 {len(errs)} 条）" if len(errs) > 6 else ""))
+    except (PlanError, FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        print(f"xianling plan: 错误：{e}", file=sys.stderr)
+        return 1
+
+    sm = plan["summary"]
+    tag = "[dry-run] " if args.dry_run else ""
+    if args.dry_run:
+        print(f"xianling plan: {tag}校验通过（不写文件）")
+    else:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(dumps_plan(plan))
+        print(f"plan: {sm['nets']} nets -> {out_path}")
+        if args.emit_playbook:
+            pp = Path(args.emit_playbook)
+            pp.parent.mkdir(parents=True, exist_ok=True)
+            with open(pp, "w", encoding="utf-8", newline="\n") as f:
+                f.write(dumps_plan(playbook))
+            print(f"playbook: {len(playbook['ops'])} ops -> {pp}")
+
+    print("phases: " + " | ".join(f"{p['id']} {p['key']} {p['count']}个" for p in plan["phases"]))
+    print("keepouts: " + (", ".join(f"{k}={v}" for k, v in sm["keepouts_by_rule"].items()) or "0"))
+    print("tips: {} (INFO {} / WARN {} / FAIL {})".format(
+        sm["tips"], sm["tips_by_severity"]["INFO"], sm["tips_by_severity"]["WARN"], sm["tips_by_severity"]["FAIL"]))
+    ch = sm["channels"]
+    print(f"channels: checked {ch['checked']} (ok {ch['ok']} / tight {ch['tight']} / crowded {ch['crowded']})")
+    print(f"via budget: {sm['via_budget_total']} vias; layer changes: {sm['layer_changes']}")
+    print("steps: {} (route {} / via {} / pour {} / finish {}); playbook ops: {}".format(
+        sm["steps"], sm["steps_by_kind"]["route"], sm["steps_by_kind"]["via"],
+        sm["steps_by_kind"]["pour"], sm["steps_by_kind"]["finish"], len(playbook["ops"])))
+    print(f"digests: rules {plan['rulesDigest']} / board {plan['boardDigest']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -266,6 +322,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_rule(args)
     if args.command == "annotate":
         return _cmd_annotate(args)
+    if args.command == "plan":
+        return _cmd_plan(args)
     print(f"xianling {args.command}: " + _STUB.format(phase=args.phase), file=sys.stderr)
     return 2
 

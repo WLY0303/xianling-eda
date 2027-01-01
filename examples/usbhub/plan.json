@@ -1,0 +1,5082 @@
+{
+ "planVersion": "plan/0.2",
+ "project": "线灵USB拓展坞",
+ "rulesDigest": "sha256:4b4cd1048bef958a",
+ "boardDigest": "sha256:824ccb193fca8c0e",
+ "phaseOrder": [
+  "power",
+  "clock",
+  "diff",
+  "analog",
+  "signal",
+  "ground"
+ ],
+ "summary": {
+  "nets": 20,
+  "phases": 6,
+  "steps": 63,
+  "steps_by_kind": {
+   "route": 18,
+   "via": 41,
+   "pour": 3,
+   "finish": 1
+  },
+  "keepouts": 18,
+  "keepouts_by_rule": {
+   "KEEPOUT-XTAL-01": 1,
+   "PLACE-DECAP-01": 12,
+   "ROUTE-DIFF-01": 5
+  },
+  "tips": 23,
+  "tips_by_severity": {
+   "INFO": 13,
+   "WARN": 10,
+   "FAIL": 0
+  },
+  "channels": {
+   "checked": 18,
+   "ok": 18,
+   "tight": 0,
+   "crowded": 0
+  },
+  "via_budget_total": 61,
+  "layer_changes": 41
+ },
+ "layer_plan": {
+  "layers": [
+   {
+    "layer": 1,
+    "name": "Top",
+    "role": "route: 差分 / 时钟 / 信号 / 非平面电源主干与扇出（外层微带，差分阻抗按外层算）；已分配内层平面的主电源只留短桩+过孔扇出"
+   },
+   {
+    "layer": 15,
+    "name": "IN1",
+    "role": "plane: GND 整板平面（IN1_GND），差分/高速的完整参考平面，不分割"
+   },
+   {
+    "layer": 16,
+    "name": "IN2",
+    "role": "plane: 主电源整板平面（IN2_5V0），不分割"
+   },
+   {
+    "layer": 2,
+    "name": "Bottom",
+    "role": "pour: GND 底铺铜（BOT_GND） + 借层短跳（差分换层 ≤1 段 / 电源绕槽区）"
+   }
+  ],
+  "net_layers": {
+   "+5V": {
+    "class": "power",
+    "route": null,
+    "plane": 16,
+    "plane_name": "IN2_5V0"
+   },
+   "CC1": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "CC2": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "GND": {
+    "class": "ground",
+    "route": null,
+    "plane": 15,
+    "plane_name": "IN1_GND"
+   },
+   "OSC_IN": {
+    "class": "clock",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "OSC_OUT": {
+    "class": "clock",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "PWR_LED": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB1_DN": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB1_DP": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB2_DN": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB2_DP": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB3_DN": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB3_DP": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB4_DN": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB4_DP": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB_DN": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "USB_DP": {
+    "class": "diff",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "VBUS_IN": {
+    "class": "power",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "VDD18": {
+    "class": "power",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "VDD33": {
+    "class": "power",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   }
+  },
+  "plane_map": {
+   "+5V": 16,
+   "GND": 15
+  },
+  "pours": [
+   {
+    "net": "GND",
+    "layer": 15,
+    "name": "IN1_GND",
+    "role": "plane"
+   },
+   {
+    "net": "+5V",
+    "layer": 16,
+    "name": "IN2_5V0",
+    "role": "plane"
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "name": "BOT_GND",
+    "role": "pour"
+   }
+  ],
+  "reference_note": "4 层：Top 走全部差分/信号/非平面电源主干与扇出；IN1 整板 GND 平面、IN2 主电源（+5V）整板平面，内层不分割；主电源主干由内层平面配送（外层仅短桩扇出+过孔），Bottom 走 GND 铺铜并只借层短跳。",
+  "diff_layer_policy": "差分对同层（外层微带）；换层只用 Bottom(2) 短跳，每对 ≤2 孔，换层孔旁补 GND 回流缝合孔",
+  "rule_ids": [
+   "LAYER-PLAN-01"
+  ],
+  "source": "docs/pcb-routing-sop.md §1（Top–IN1 GND–IN2 +5V–Bottom；内层整板平面不分割）；EDA 层号约定 1=Top、2=Bottom、15=IN1、16=IN2（docs/cli-notes.md）"
+ },
+ "phases": [
+  {
+   "id": "P0",
+   "key": "power",
+   "label": "P0 大电流功率 / 电源回路",
+   "order": 0,
+   "classes": [
+    "power"
+   ],
+   "count": 4,
+   "nets": [
+    "+5V",
+    "VBUS_IN",
+    "VDD18",
+    "VDD33"
+   ],
+   "reason": "大电流/电源主干线宽最大、最先占通道，避免被细线堵死"
+  },
+  {
+   "id": "P1",
+   "key": "clock",
+   "label": "P1 时钟 / 晶振",
+   "order": 1,
+   "classes": [
+    "clock"
+   ],
+   "count": 2,
+   "nets": [
+    "OSC_IN",
+    "OSC_OUT"
+   ],
+   "reason": "时钟/晶振走最短最直，先于普通信号锁定路径"
+  },
+  {
+   "id": "P2",
+   "key": "diff",
+   "label": "P2 高速差分 / 高速信号",
+   "order": 2,
+   "classes": [
+    "diff",
+    "highspeed"
+   ],
+   "count": 10,
+   "nets": [
+    "USB_DP",
+    "USB_DN",
+    "USB1_DP",
+    "USB1_DN",
+    "USB2_DP",
+    "USB2_DN",
+    "USB3_DP",
+    "USB3_DN",
+    "USB4_DP",
+    "USB4_DN"
+   ],
+   "reason": "差分对同层并行紧耦合、等长，优先于单端信号"
+  },
+  {
+   "id": "P3",
+   "key": "analog",
+   "label": "P3 模拟敏感",
+   "order": 3,
+   "classes": [
+    "analog"
+   ],
+   "count": 0,
+   "nets": [],
+   "reason": "模拟敏感线远离数字/功率干扰源，优先独占通道"
+  },
+  {
+   "id": "P4",
+   "key": "signal",
+   "label": "P4 普通 IO / 控制",
+   "order": 4,
+   "classes": [
+    "signal",
+    "other"
+   ],
+   "count": 3,
+   "nets": [
+    "CC1",
+    "CC2",
+    "PWR_LED"
+   ],
+   "reason": "普通 IO / 控制线最后布，可换层或绕行"
+  },
+  {
+   "id": "P5",
+   "key": "ground",
+   "label": "P5 地 / 测试点 / 铺铜",
+   "order": 5,
+   "classes": [
+    "ground"
+   ],
+   "count": 1,
+   "nets": [
+    "GND"
+   ],
+   "reason": "地以整板铺铜 + 扇出过孔收尾，不参与抢通道"
+  }
+ ],
+ "keepouts": [
+  {
+   "rule_id": "KEEPOUT-XTAL-01",
+   "kind": "component",
+   "action": "no_route",
+   "rect": [
+    909.15,
+    942.9,
+    141.7,
+    114.2
+   ],
+   "layer": 0,
+   "refs": [
+    "Y1"
+   ],
+   "reason": "晶振下方走异网会引入时钟噪声耦合（时钟回路要短、下方净空）",
+   "measured": {
+    "bbox_source": "bbox"
+   },
+   "source": "docs/能力分配.md §4.3 KEEPOUT-XTAL-01",
+   "allow_nets": [
+    "GND",
+    "OSC_IN",
+    "OSC_OUT"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    2206.65,
+    1092.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C1",
+    "U2"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C1（+5V/GND）距 IC U2.5（+5V 脚）443.7mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U2",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 443.7,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    696.65,
+    462.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C10",
+    "U5"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C10（+5V/GND）距 IC U5.5（+5V 脚）229.0mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U5",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 229.0,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    96.65,
+    392.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C11",
+    "U6"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C11（+5V/GND）距 IC U6.5（+5V 脚）232.0mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U6",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 232.0,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    96.65,
+    462.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C12",
+    "U6"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C12（+5V/GND）距 IC U6.5（+5V 脚）229.0mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U6",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 229.0,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    1341.65,
+    982.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C2",
+    "U1"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C2（+5V/GND）距 IC U1.11（+5V 脚）128.9mil，满足 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U1",
+    "ic_pin": "11",
+    "ic_net": "+5V",
+    "distance_mil": 128.9,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": true,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    1216.65,
+    982.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C3",
+    "U1"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C3（VDD33/GND）距 IC U1.13（VDD33 脚）126.9mil，满足 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "VDD33",
+    "ground_net": "GND",
+    "ic_ref": "U1",
+    "ic_pin": "13",
+    "ic_net": "VDD33",
+    "distance_mil": 126.9,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": true,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    1091.65,
+    982.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C4",
+    "U1"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C4（VDD18/GND）距 IC U1.14（VDD18 脚）148.7mil，满足 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "VDD18",
+    "ground_net": "GND",
+    "ic_ref": "U1",
+    "ic_pin": "14",
+    "ic_net": "VDD18",
+    "distance_mil": 148.7,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": true,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    1896.65,
+    392.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C5",
+    "U3"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C5（+5V/GND）距 IC U3.5（+5V 脚）188.2mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U3",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 188.2,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    1896.65,
+    462.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C6",
+    "U3"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C6（+5V/GND）距 IC U3.5（+5V 脚）206.0mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U3",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 206.0,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    1296.65,
+    392.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C7",
+    "U4"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C7（+5V/GND）距 IC U4.5（+5V 脚）232.0mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U4",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 232.0,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    1296.65,
+    462.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C8",
+    "U4"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C8（+5V/GND）距 IC U4.5（+5V 脚）229.0mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U4",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 229.0,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "kind": "component",
+   "action": "keep_short",
+   "rect": [
+    696.65,
+    392.3,
+    86.7,
+    35.4
+   ],
+   "layer": 0,
+   "refs": [
+    "C9",
+    "U5"
+   ],
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01",
+   "reason": "去耦电容 C9（+5V/GND）距 IC U5.5（+5V 脚）232.0mil，超过 ≤150mil（推荐 ≤100mil）",
+   "measured": {
+    "power_net": "+5V",
+    "ground_net": "GND",
+    "ic_ref": "U5",
+    "ic_pin": "5",
+    "ic_net": "+5V",
+    "distance_mil": 232.0,
+    "limit_mil": 150.0,
+    "recommended_max_mil": 100.0,
+    "ok": false,
+    "bbox_source": "bbox",
+    "approx": false
+   }
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "kind": "net_pair",
+   "action": "same_layer_equal_length",
+   "layer": 1,
+   "nets": [
+    "USB1_DP",
+    "USB1_DN"
+   ],
+   "reason": "USB1 差分对：差分对同层走线、间距 ≥6.0mil、P/N 折点对齐、等长 ≤10mil、每对 0~2 个换层孔（禁直角）",
+   "measured": {
+    "pair": "USB1",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "length_tolerance_mil": 10.0,
+    "max_vias_per_pair": 2,
+    "min_gap_mil": 6.0
+   },
+   "source": "docs/能力分配.md §4.3 ROUTE-DIFF-01；docs/pcb-routing-sop.md §3；EDA 差分规则 differentailPairLenTolerMax=0.254mm（≈10mil）"
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "kind": "net_pair",
+   "action": "same_layer_equal_length",
+   "layer": 1,
+   "nets": [
+    "USB2_DP",
+    "USB2_DN"
+   ],
+   "reason": "USB2 差分对：差分对同层走线、间距 ≥6.0mil、P/N 折点对齐、等长 ≤10mil、每对 0~2 个换层孔（禁直角）",
+   "measured": {
+    "pair": "USB2",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "length_tolerance_mil": 10.0,
+    "max_vias_per_pair": 2,
+    "min_gap_mil": 6.0
+   },
+   "source": "docs/能力分配.md §4.3 ROUTE-DIFF-01；docs/pcb-routing-sop.md §3；EDA 差分规则 differentailPairLenTolerMax=0.254mm（≈10mil）"
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "kind": "net_pair",
+   "action": "same_layer_equal_length",
+   "layer": 1,
+   "nets": [
+    "USB3_DP",
+    "USB3_DN"
+   ],
+   "reason": "USB3 差分对：差分对同层走线、间距 ≥6.0mil、P/N 折点对齐、等长 ≤10mil、每对 0~2 个换层孔（禁直角）",
+   "measured": {
+    "pair": "USB3",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "length_tolerance_mil": 10.0,
+    "max_vias_per_pair": 2,
+    "min_gap_mil": 6.0
+   },
+   "source": "docs/能力分配.md §4.3 ROUTE-DIFF-01；docs/pcb-routing-sop.md §3；EDA 差分规则 differentailPairLenTolerMax=0.254mm（≈10mil）"
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "kind": "net_pair",
+   "action": "same_layer_equal_length",
+   "layer": 1,
+   "nets": [
+    "USB4_DP",
+    "USB4_DN"
+   ],
+   "reason": "USB4 差分对：差分对同层走线、间距 ≥6.0mil、P/N 折点对齐、等长 ≤10mil、每对 0~2 个换层孔（禁直角）",
+   "measured": {
+    "pair": "USB4",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "length_tolerance_mil": 10.0,
+    "max_vias_per_pair": 2,
+    "min_gap_mil": 6.0
+   },
+   "source": "docs/能力分配.md §4.3 ROUTE-DIFF-01；docs/pcb-routing-sop.md §3；EDA 差分规则 differentailPairLenTolerMax=0.254mm（≈10mil）"
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "kind": "net_pair",
+   "action": "same_layer_equal_length",
+   "layer": 1,
+   "nets": [
+    "USB_DP",
+    "USB_DN"
+   ],
+   "reason": "USB 差分对：差分对同层走线、间距 ≥6.0mil、P/N 折点对齐、等长 ≤10mil、每对 0~2 个换层孔（禁直角）",
+   "measured": {
+    "pair": "USB",
+    "width_mil": 5.8,
+    "gap_mil": 6.0,
+    "target_ohm": 90.0,
+    "achieved_ohm": 89.6,
+    "length_tolerance_mil": 10.0,
+    "max_vias_per_pair": 2,
+    "min_gap_mil": 6.0
+   },
+   "source": "docs/能力分配.md §4.3 ROUTE-DIFF-01；docs/pcb-routing-sop.md §3；EDA 差分规则 differentailPairLenTolerMax=0.254mm（≈10mil）"
+  }
+ ],
+ "tips": [
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "severity": "INFO",
+   "text": "USB1：USB1_DP/USB1_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角",
+   "related_nets": [
+    "USB1_DN",
+    "USB1_DP"
+   ]
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "severity": "INFO",
+   "text": "USB2：USB2_DP/USB2_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角",
+   "related_nets": [
+    "USB2_DN",
+    "USB2_DP"
+   ]
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "severity": "INFO",
+   "text": "USB3：USB3_DP/USB3_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角",
+   "related_nets": [
+    "USB3_DN",
+    "USB3_DP"
+   ]
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "severity": "INFO",
+   "text": "USB4：USB4_DP/USB4_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角",
+   "related_nets": [
+    "USB4_DN",
+    "USB4_DP"
+   ]
+  },
+  {
+   "rule_id": "ROUTE-DIFF-01",
+   "severity": "INFO",
+   "text": "USB：USB_DP/USB_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角",
+   "related_nets": [
+    "USB_DN",
+    "USB_DP"
+   ]
+  },
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "时钟网络（OSC_IN, OSC_OUT）：走最短最直，线宽 6mil / 间距 12mil（3W）；紧贴晶振、下方禁走异网；不要为了等长绕远",
+   "related_nets": [
+    "OSC_IN",
+    "OSC_OUT"
+   ]
+  },
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "+5V：12mil 主干先行，电流 1A；主干由内层平面 IN2_5V0 配送，外层只留 ≥30mil 短桩+过孔扇出，不拉跨板长线",
+   "related_nets": [
+    "+5V"
+   ]
+  },
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "VBUS_IN：10mil 主干先行，电流 0.5A；就近打过孔接平面/内层，不绕长线",
+   "related_nets": [
+    "VBUS_IN"
+   ]
+  },
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "VDD18：10mil 主干先行，电流 0.5A；就近打过孔接平面/内层，不绕长线",
+   "related_nets": [
+    "VDD18"
+   ]
+  },
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "VDD33：10mil 主干先行，电流 0.5A；就近打过孔接平面/内层，不绕长线",
+   "related_nets": [
+    "VDD33"
+   ]
+  },
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "GND：内层整板地平面 + 底层地铺铜，缝合孔按 4mm 网格沿板边一圈并就近补回流孔；内层参考平面不分割，差分/时钟不跨分割",
+   "related_nets": [
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "KEEPOUT-XTAL-01",
+   "severity": "WARN",
+   "text": "Y1 下方禁走异网（rect=[909.15, 942.9, 141.7, 114.2] mil，禁布区动作 no_route）；除 GND/OSC_IN/OSC_OUT 外的网络全部让开，时钟线最短最直",
+   "related_nets": [
+    "GND",
+    "OSC_IN",
+    "OSC_OUT"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "INFO",
+   "text": "去耦检查：12 个电源-地去耦电容（+5V, VDD18, VDD33），3 个距 IC 电源脚 ≤150mil，9 个超限（推荐 ≤100mil）；超限项见 WARN 提示；注：该检查按最近的 IC 电源脚统一度量；端口/输入滤波大电容（保险丝后级、各 USB 口入口）离 IC 较远属常见布局，请结合电容用途看 WARN",
+   "related_nets": [
+    "+5V",
+    "VDD18",
+    "VDD33"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C1（+5V）距 U2.5 脚 443.7mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C10（+5V）距 U5.5 脚 229mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C11（+5V）距 U6.5 脚 232mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C12（+5V）距 U6.5 脚 229mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C5（+5V）距 U3.5 脚 188.2mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C6（+5V）距 U3.5 脚 206mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C7（+5V）距 U4.5 脚 232mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C8（+5V）距 U4.5 脚 229mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "PLACE-DECAP-01",
+   "severity": "WARN",
+   "text": "C9（+5V）距 U5.5 脚 232mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚",
+   "related_nets": [
+    "+5V",
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "CHECK-GATE-01",
+   "severity": "INFO",
+   "text": "收尾门禁：重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0；原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]；官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil；回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规；目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+  }
+ ],
+ "channels": {
+  "summary": {
+   "method": "网格占用 + 横截面容量粗判：取网络引脚 bbox 中线竖/横两个截面，选净空较小者；需求=穿过截面的各网络 pitch 之和，利用率=需求/净空",
+   "grid_mil": 25.0,
+   "safety_spacing_mil": 6.0,
+   "board_extent_mil": [
+    0.0,
+    0.0,
+    2450.0,
+    1170.0
+   ],
+   "grid_cells": [
+    98,
+    47
+   ],
+   "checked": 18,
+   "ok": 18,
+   "tight": 0,
+   "crowded": 0,
+   "rule_ids": [
+    "CHANNEL-EST-01"
+   ],
+   "source": "网格占用 + 横截面容量粗判（线灵规划近似，非布线求解器）；6mil 取嘉立创免费工艺 Safe Spacing 默认值；器件缺 bbox 时按中心 ±50mil 名义占位（标注 nominal）"
+  },
+  "items": [
+   {
+    "net": "CC1",
+    "class": "signal",
+    "bbox": [
+     2105.0,
+     610.3,
+     2202.6,
+     690.8
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 662.5,
+     "span_mil": [
+      2125.0,
+      2175.0
+     ],
+     "bounded_by": [
+      "R1",
+      "USB1"
+     ]
+    },
+    "free_width_mil": 50.0,
+    "lane_pitch_mil": 12.0,
+    "capacity_lanes": 4,
+    "demand_nets": 1,
+    "demand_mil": 12.0,
+    "utilization": 0.24,
+    "status": "ok",
+    "crossing_nets": [
+     "CC1"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "CC2",
+    "class": "signal",
+    "bbox": [
+     2105.0,
+     808.9,
+     2202.6,
+     830.3
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 812.5,
+     "span_mil": [
+      2125.0,
+      2175.0
+     ],
+     "bounded_by": [
+      "R2",
+      "USB1"
+     ]
+    },
+    "free_width_mil": 50.0,
+    "lane_pitch_mil": 12.0,
+    "capacity_lanes": 4,
+    "demand_nets": 3,
+    "demand_mil": 35.6,
+    "utilization": 0.71,
+    "status": "ok",
+    "crossing_nets": [
+     "CC2",
+     "USB_DN",
+     "USB_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "OSC_IN",
+    "class": "clock",
+    "bbox": [
+     936.7,
+     873.1,
+     1085.0,
+     966.5
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 1012.5,
+     "span_mil": [
+      275.0,
+      925.0
+     ],
+     "bounded_by": [
+      "USB4",
+      "Y1"
+     ]
+    },
+    "free_width_mil": 650.0,
+    "lane_pitch_mil": 18.0,
+    "capacity_lanes": 36,
+    "demand_nets": 5,
+    "demand_mil": 65.2,
+    "utilization": 0.1,
+    "status": "ok",
+    "crossing_nets": [
+     "OSC_IN",
+     "USB3_DN",
+     "USB3_DP",
+     "USB4_DN",
+     "USB4_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "OSC_OUT",
+    "class": "clock",
+    "bbox": [
+     1023.3,
+     873.1,
+     1135.0,
+     1033.5
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 1087.5,
+     "span_mil": [
+      925.0,
+      975.0
+     ],
+     "bounded_by": [
+      "U1",
+      "C4"
+     ]
+    },
+    "free_width_mil": 50.0,
+    "lane_pitch_mil": 18.0,
+    "capacity_lanes": 2,
+    "demand_nets": 1,
+    "demand_mil": 18.0,
+    "utilization": 0.36,
+    "status": "ok",
+    "crossing_nets": [
+     "OSC_OUT"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "PWR_LED",
+    "class": "signal",
+    "bbox": [
+     1909.7,
+     1000.0,
+     2036.5,
+     1000.1
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 1012.5,
+     "span_mil": [
+      2075.0,
+      2150.0
+     ],
+     "bounded_by": [
+      "LED1",
+      "F1"
+     ]
+    },
+    "free_width_mil": 75.0,
+    "lane_pitch_mil": 12.0,
+    "capacity_lanes": 6,
+    "demand_nets": 0,
+    "demand_mil": 0.0,
+    "utilization": 0.0,
+    "status": "ok",
+    "crossing_nets": [],
+    "suggestions": []
+   },
+   {
+    "net": "USB1_DN",
+    "class": "diff",
+    "bbox": [
+     1385.0,
+     227.2,
+     2100.6,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      1600.0,
+      1875.0
+     ],
+     "bounded_by": [
+      "U4",
+      "C5"
+     ]
+    },
+    "free_width_mil": 275.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 23,
+    "demand_nets": 2,
+    "demand_mil": 23.6,
+    "utilization": 0.09,
+    "status": "ok",
+    "crossing_nets": [
+     "USB1_DN",
+     "USB1_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB1_DP",
+    "class": "diff",
+    "bbox": [
+     1435.0,
+     227.2,
+     2179.4,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      1600.0,
+      1875.0
+     ],
+     "bounded_by": [
+      "U4",
+      "C5"
+     ]
+    },
+    "free_width_mil": 275.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 23,
+    "demand_nets": 2,
+    "demand_mil": 23.6,
+    "utilization": 0.09,
+    "status": "ok",
+    "crossing_nets": [
+     "USB1_DN",
+     "USB1_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB2_DN",
+    "class": "diff",
+    "bbox": [
+     1285.0,
+     227.2,
+     1502.6,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      1400.0,
+      1475.0
+     ],
+     "bounded_by": [
+      "C7",
+      "U4"
+     ]
+    },
+    "free_width_mil": 75.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 6,
+    "demand_nets": 4,
+    "demand_mil": 47.2,
+    "utilization": 0.63,
+    "status": "ok",
+    "crossing_nets": [
+     "USB1_DN",
+     "USB1_DP",
+     "USB2_DN",
+     "USB2_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB2_DP",
+    "class": "diff",
+    "bbox": [
+     1335.0,
+     227.2,
+     1579.4,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      1400.0,
+      1475.0
+     ],
+     "bounded_by": [
+      "C7",
+      "U4"
+     ]
+    },
+    "free_width_mil": 75.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 6,
+    "demand_nets": 4,
+    "demand_mil": 47.2,
+    "utilization": 0.63,
+    "status": "ok",
+    "crossing_nets": [
+     "USB1_DN",
+     "USB1_DP",
+     "USB2_DN",
+     "USB2_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB3_DN",
+    "class": "diff",
+    "bbox": [
+     900.6,
+     227.2,
+     1185.0,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      1000.0,
+      1275.0
+     ],
+     "bounded_by": [
+      "U5",
+      "C7"
+     ]
+    },
+    "free_width_mil": 275.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 23,
+    "demand_nets": 4,
+    "demand_mil": 47.2,
+    "utilization": 0.17,
+    "status": "ok",
+    "crossing_nets": [
+     "USB3_DN",
+     "USB3_DP",
+     "USB4_DN",
+     "USB4_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB3_DP",
+    "class": "diff",
+    "bbox": [
+     977.4,
+     227.2,
+     1235.0,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      1000.0,
+      1275.0
+     ],
+     "bounded_by": [
+      "U5",
+      "C7"
+     ]
+    },
+    "free_width_mil": 275.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 23,
+    "demand_nets": 4,
+    "demand_mil": 47.2,
+    "utilization": 0.17,
+    "status": "ok",
+    "crossing_nets": [
+     "USB3_DN",
+     "USB3_DP",
+     "USB4_DN",
+     "USB4_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB4_DN",
+    "class": "diff",
+    "bbox": [
+     300.6,
+     227.2,
+     1085.0,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      800.0,
+      875.0
+     ],
+     "bounded_by": [
+      "C9",
+      "U5"
+     ]
+    },
+    "free_width_mil": 75.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 6,
+    "demand_nets": 2,
+    "demand_mil": 23.6,
+    "utilization": 0.31,
+    "status": "ok",
+    "crossing_nets": [
+     "USB4_DN",
+     "USB4_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB4_DP",
+    "class": "diff",
+    "bbox": [
+     377.4,
+     227.2,
+     1135.0,
+     646.9
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 437.5,
+     "span_mil": [
+      800.0,
+      875.0
+     ],
+     "bounded_by": [
+      "C9",
+      "U5"
+     ]
+    },
+    "free_width_mil": 75.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 6,
+    "demand_nets": 2,
+    "demand_mil": 23.6,
+    "utilization": 0.31,
+    "status": "ok",
+    "crossing_nets": [
+     "USB4_DN",
+     "USB4_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB_DN",
+    "class": "diff",
+    "bbox": [
+     1435.0,
+     710.5,
+     2202.6,
+     873.1
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 787.5,
+     "span_mil": [
+      1450.0,
+      1850.0
+     ],
+     "bounded_by": [
+      "U1",
+      "U2"
+     ]
+    },
+    "free_width_mil": 400.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 33,
+    "demand_nets": 2,
+    "demand_mil": 23.6,
+    "utilization": 0.06,
+    "status": "ok",
+    "crossing_nets": [
+     "USB_DN",
+     "USB_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "USB_DP",
+    "class": "diff",
+    "bbox": [
+     1385.0,
+     714.8,
+     2202.6,
+     873.1
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 787.5,
+     "span_mil": [
+      1450.0,
+      1850.0
+     ],
+     "bounded_by": [
+      "U1",
+      "U2"
+     ]
+    },
+    "free_width_mil": 400.0,
+    "lane_pitch_mil": 11.8,
+    "capacity_lanes": 33,
+    "demand_nets": 2,
+    "demand_mil": 23.6,
+    "utilization": 0.06,
+    "status": "ok",
+    "crossing_nets": [
+     "USB_DN",
+     "USB_DP"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "VBUS_IN",
+    "class": "power",
+    "bbox": [
+     2193.1,
+     645.51,
+     2202.6,
+     1020.0
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 2187.5,
+     "span_mil": [
+      950.0,
+      975.0
+     ],
+     "bounded_by": [
+      "USB1",
+      "F1"
+     ]
+    },
+    "free_width_mil": 25.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 1,
+    "demand_nets": 0,
+    "demand_mil": 0.0,
+    "utilization": 0.0,
+    "status": "ok",
+    "crossing_nets": [],
+    "suggestions": []
+   },
+   {
+    "net": "VDD18",
+    "class": "power",
+    "bbox": [
+     1107.4,
+     873.1,
+     1185.0,
+     1000.0
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 1137.5,
+     "span_mil": [
+      925.0,
+      975.0
+     ],
+     "bounded_by": [
+      "U1",
+      "C4"
+     ]
+    },
+    "free_width_mil": 50.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 3,
+    "demand_nets": 1,
+    "demand_mil": 16.0,
+    "utilization": 0.32,
+    "status": "ok",
+    "crossing_nets": [
+     "VDD18"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "VDD33",
+    "class": "power",
+    "bbox": [
+     1232.4,
+     873.1,
+     1235.0,
+     1000.0
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 1237.5,
+     "span_mil": [
+      925.0,
+      975.0
+     ],
+     "bounded_by": [
+      "U1",
+      "C3"
+     ]
+    },
+    "free_width_mil": 50.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 3,
+    "demand_nets": 0,
+    "demand_mil": 0.0,
+    "utilization": 0.0,
+    "status": "ok",
+    "crossing_nets": [],
+    "suggestions": []
+   }
+  ]
+ },
+ "via_budget": {
+  "total": 61,
+  "by_net": {
+   "+5V": {
+    "class": "power",
+    "budget": 18,
+    "pads": 22,
+    "via": {
+     "drill_mil": 16.0,
+     "diameter_mil": 28.0
+    },
+    "reason": "18 个 SMD 焊盘/分支就近打孔（16/28mil） + 接 IN2_5V0（层 16）"
+   },
+   "CC1": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "CC2": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "GND": {
+    "class": "ground",
+    "budget": 23,
+    "pads": 37,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "23 个 SMD 焊盘各 1 个扇出过孔到地平面（通孔焊盘免打孔）"
+   },
+   "OSC_IN": {
+    "class": "clock",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "OSC_OUT": {
+    "class": "clock",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "PWR_LED": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "USB1_DN": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB1_DP": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB2_DN": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB2_DP": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB3_DN": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB3_DP": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB4_DN": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB4_DP": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB_DN": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 5,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "USB_DP": {
+    "class": "diff",
+    "budget": 1,
+    "pads": 5,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "差分对 0~2 个换层孔预算（每网 1 个）；同层直连用 0 孔，换层孔旁补 GND 回流缝合孔"
+   },
+   "VBUS_IN": {
+    "class": "power",
+    "budget": 1,
+    "pads": 3,
+    "via": {
+     "drill_mil": 16.0,
+     "diameter_mil": 28.0
+    },
+    "reason": "1 个 SMD 焊盘/分支就近打孔（16/28mil）"
+   },
+   "VDD18": {
+    "class": "power",
+    "budget": 2,
+    "pads": 2,
+    "via": {
+     "drill_mil": 16.0,
+     "diameter_mil": 28.0
+    },
+    "reason": "2 个 SMD 焊盘/分支就近打孔（16/28mil）"
+   },
+   "VDD33": {
+    "class": "power",
+    "budget": 2,
+    "pads": 2,
+    "via": {
+     "drill_mil": 16.0,
+     "diameter_mil": 28.0
+    },
+    "reason": "2 个 SMD 焊盘/分支就近打孔（16/28mil）"
+   }
+  },
+  "rule_ids": [
+   "VIA-BUDGET-01"
+  ],
+  "note": "过孔预算=规划上限（非落板计数）；落板以 DRC/连通为准"
+ },
+ "layer_changes": [
+  {
+   "net": "+5V",
+   "ref": "C1",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    2192.4,
+    1110.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 1,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C10",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    682.4,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 2,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C11",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    82.4,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 3,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C12",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    82.4,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 4,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C2",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1327.4,
+    1000.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 5,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C5",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1882.4,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 6,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C6",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1882.4,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 7,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C7",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1282.4,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 8,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C8",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1282.4,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 9,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "C9",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    682.4,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 10,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "F1",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    2336.9,
+    1020.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 11,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "R3",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1820.3,
+    1000.0
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 12,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "U1",
+   "pin": "11",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1335.0,
+    903.1
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 13,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "U2",
+   "pin": "5",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1900.0,
+    835.2
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 14,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "U3",
+   "pin": "5",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    2100.0,
+    364.8
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 15,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "U4",
+   "pin": "5",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    1540.0,
+    424.8
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 16,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "U5",
+   "pin": "5",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    940.0,
+    424.8
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 17,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "+5V",
+   "ref": "U6",
+   "pin": "5",
+   "from_layer": 1,
+   "to_layer": 16,
+   "at": [
+    340.0,
+    424.8
+   ],
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "step": 18,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C1",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    2307.6,
+    1110.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 37,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C10",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    797.6,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 38,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C11",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    197.6,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 39,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C12",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    197.6,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 40,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C2",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1442.6,
+    1000.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 41,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C3",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1317.6,
+    1000.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 42,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C4",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1192.6,
+    1000.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 43,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C5",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1997.6,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 44,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C6",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1997.6,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 45,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C7",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1397.6,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 46,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C8",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1397.6,
+    480.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 47,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C9",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    797.6,
+    410.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 48,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "LED1",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1943.5,
+    999.9
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 49,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "R1",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    2105.0,
+    699.7
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 50,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "R2",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    2105.0,
+    919.7
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 51,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "U1",
+   "pin": "12",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1285.0,
+    903.1
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 52,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "U2",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1900.0,
+    684.8
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 53,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "U3",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    2100.0,
+    515.2
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 54,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "U4",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1540.0,
+    575.2
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 55,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "U5",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    940.0,
+    575.2
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 56,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "U6",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    340.0,
+    575.2
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 57,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "Y1",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    1053.3,
+    966.5
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 58,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "Y1",
+   "pin": "4",
+   "from_layer": 1,
+   "to_layer": 15,
+   "at": [
+    906.7,
+    1033.5
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 59,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  }
+ ],
+ "steps": [
+  {
+   "seq": 1,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    2222.4,
+    1110.0
+   ],
+   "to": [
+    2192.4,
+    1110.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C1.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C1",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 2,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    712.4,
+    480.0
+   ],
+   "to": [
+    682.4,
+    480.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    1
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C10.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C10",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 3,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    112.4,
+    410.0
+   ],
+   "to": [
+    82.4,
+    410.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    2
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C11.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C11",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 4,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    112.4,
+    480.0
+   ],
+   "to": [
+    82.4,
+    480.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    3
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C12.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C12",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 5,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1357.4,
+    1000.0
+   ],
+   "to": [
+    1327.4,
+    1000.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    4
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C2.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C2",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 6,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1912.4,
+    410.0
+   ],
+   "to": [
+    1882.4,
+    410.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    5
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C5.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C5",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 7,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1912.4,
+    480.0
+   ],
+   "to": [
+    1882.4,
+    480.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    6
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C6.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C6",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 8,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1312.4,
+    410.0
+   ],
+   "to": [
+    1282.4,
+    410.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    7
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C7.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C7",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 9,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1312.4,
+    480.0
+   ],
+   "to": [
+    1282.4,
+    480.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    8
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C8.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C8",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 10,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    712.4,
+    410.0
+   ],
+   "to": [
+    682.4,
+    410.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    9
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C9.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C9",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 11,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    2306.9,
+    1020.0
+   ],
+   "to": [
+    2336.9,
+    1020.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    10
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "F1.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "F1",
+   "pin": "2",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 12,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1850.3,
+    1000.0
+   ],
+   "to": [
+    1820.3,
+    1000.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    11
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "R3.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "R3",
+   "pin": "1",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 13,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1335.0,
+    873.1
+   ],
+   "to": [
+    1335.0,
+    903.1
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    12
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U1.11 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "U1",
+   "pin": "11",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 14,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1900.0,
+    805.2
+   ],
+   "to": [
+    1900.0,
+    835.2
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    13
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U2.5 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "U2",
+   "pin": "5",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 15,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    2100.0,
+    394.8
+   ],
+   "to": [
+    2100.0,
+    364.8
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    14
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U3.5 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "U3",
+   "pin": "5",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 16,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    1540.0,
+    454.8
+   ],
+   "to": [
+    1540.0,
+    424.8
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    15
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U4.5 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "U4",
+   "pin": "5",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 17,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    940.0,
+    454.8
+   ],
+   "to": [
+    940.0,
+    424.8
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    16
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U5.5 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "U5",
+   "pin": "5",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 18,
+   "net": "+5V",
+   "kind": "via",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    340.0,
+    454.8
+   ],
+   "to": [
+    340.0,
+    424.8
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    17
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U6.5 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN2_5V0（层 16）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "U6",
+   "pin": "5",
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P0"
+  },
+  {
+   "seq": 19,
+   "net": "VBUS_IN",
+   "kind": "route",
+   "class": "power",
+   "layer": 1,
+   "from": [
+    2193.1,
+    1020.0
+   ],
+   "to": [
+    2202.6,
+    645.51
+   ],
+   "waypoints": [
+    [
+     2193.1,
+     1020.0
+    ],
+    [
+     2202.59,
+     834.49
+    ],
+    [
+     2202.6,
+     645.51
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    18
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "CLASS-PWR-MIN",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "power 网络：宽 10mil / 间距 3.5mil，层 1（IPC-2221-W-EXT/CLASS-PWR-MIN/PROC-MIN-S/PROC-VIA）；按最近邻串联 3 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 3,
+   "estimated_length_mil": 374.73,
+   "phase": "P0"
+  },
+  {
+   "seq": 20,
+   "net": "VDD18",
+   "kind": "route",
+   "class": "power",
+   "layer": 1,
+   "from": [
+    1107.4,
+    1000.0
+   ],
+   "to": [
+    1185.0,
+    873.1
+   ],
+   "waypoints": [
+    [
+     1107.4,
+     1000.0
+    ],
+    [
+     1185.0,
+     873.1
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    19
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "CLASS-PWR-MIN",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "power 网络：宽 10mil / 间距 3.5mil，层 1（IPC-2221-W-EXT/CLASS-PWR-MIN/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "pin_count": 2,
+   "estimated_length_mil": 148.75,
+   "phase": "P0"
+  },
+  {
+   "seq": 21,
+   "net": "VDD33",
+   "kind": "route",
+   "class": "power",
+   "layer": 1,
+   "from": [
+    1232.4,
+    1000.0
+   ],
+   "to": [
+    1235.0,
+    873.1
+   ],
+   "waypoints": [
+    [
+     1232.4,
+     1000.0
+    ],
+    [
+     1235.0,
+     873.1
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    20
+   ],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "CLASS-PWR-MIN",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "power 网络：宽 10mil / 间距 3.5mil，层 1（IPC-2221-W-EXT/CLASS-PWR-MIN/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "pin_count": 2,
+   "estimated_length_mil": 126.93,
+   "phase": "P0"
+  },
+  {
+   "seq": 22,
+   "net": "OSC_IN",
+   "kind": "route",
+   "class": "clock",
+   "layer": 1,
+   "from": [
+    936.7,
+    966.5
+   ],
+   "to": [
+    1085.0,
+    873.1
+   ],
+   "waypoints": [
+    [
+     936.7,
+     966.5
+    ],
+    [
+     1085.0,
+     873.1
+    ]
+   ],
+   "width_mil": 6.0,
+   "via_count": 0,
+   "depends_on": [
+    21
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "SI-3W",
+    "PROC-VIA"
+   ],
+   "reason": "clock 网络：宽 6mil / 间距 12mil，层 1（CLASS-SIG-W/SI-3W/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 175.26,
+   "phase": "P1"
+  },
+  {
+   "seq": 23,
+   "net": "OSC_OUT",
+   "kind": "route",
+   "class": "clock",
+   "layer": 1,
+   "from": [
+    1023.3,
+    1033.5
+   ],
+   "to": [
+    1135.0,
+    873.1
+   ],
+   "waypoints": [
+    [
+     1023.3,
+     1033.5
+    ],
+    [
+     1135.0,
+     873.1
+    ]
+   ],
+   "width_mil": 6.0,
+   "via_count": 0,
+   "depends_on": [
+    22
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "SI-3W",
+    "PROC-VIA"
+   ],
+   "reason": "clock 网络：宽 6mil / 间距 12mil，层 1（CLASS-SIG-W/SI-3W/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 195.46,
+   "phase": "P1"
+  },
+  {
+   "seq": 24,
+   "net": "USB_DP",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    1385.0,
+    873.1
+   ],
+   "to": [
+    2202.6,
+    769.5
+   ],
+   "waypoints": [
+    [
+     1385.0,
+     873.1
+    ],
+    [
+     1862.6,
+     805.2
+    ],
+    [
+     1862.6,
+     714.8
+    ],
+    [
+     2202.6,
+     730.2
+    ],
+    [
+     2202.6,
+     769.5
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    23
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB（p 侧，配对 USB_DN）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 5 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 5,
+   "estimated_length_mil": 952.45,
+   "phase": "P2"
+  },
+  {
+   "seq": 25,
+   "net": "USB_DN",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    1435.0,
+    873.1
+   ],
+   "to": [
+    2202.6,
+    749.8
+   ],
+   "waypoints": [
+    [
+     1435.0,
+     873.1
+    ],
+    [
+     1937.4,
+     805.2
+    ],
+    [
+     1937.4,
+     714.8
+    ],
+    [
+     2202.6,
+     710.5
+    ],
+    [
+     2202.6,
+     749.8
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    24
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB（n 侧，配对 USB_DP）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 5 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 5,
+   "estimated_length_mil": 901.9,
+   "phase": "P2"
+  },
+  {
+   "seq": 26,
+   "net": "USB1_DP",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    1435.0,
+    646.9
+   ],
+   "to": [
+    2179.4,
+    227.2
+   ],
+   "waypoints": [
+    [
+     1435.0,
+     646.9
+    ],
+    [
+     2137.4,
+     485.2
+    ],
+    [
+     2137.4,
+     394.8
+    ],
+    [
+     2179.4,
+     227.2
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    25
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB1（p 侧，配对 USB1_DN）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 983.95,
+   "phase": "P2"
+  },
+  {
+   "seq": 27,
+   "net": "USB1_DN",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    1385.0,
+    646.9
+   ],
+   "to": [
+    2100.6,
+    227.2
+   ],
+   "waypoints": [
+    [
+     1385.0,
+     646.9
+    ],
+    [
+     2062.6,
+     485.2
+    ],
+    [
+     2062.6,
+     394.8
+    ],
+    [
+     2100.6,
+     227.2
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    26
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB1（n 侧，配对 USB1_DP）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 958.88,
+   "phase": "P2"
+  },
+  {
+   "seq": 28,
+   "net": "USB2_DP",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    1335.0,
+    646.9
+   ],
+   "to": [
+    1579.4,
+    227.2
+   ],
+   "waypoints": [
+    [
+     1335.0,
+     646.9
+    ],
+    [
+     1577.4,
+     545.2
+    ],
+    [
+     1577.4,
+     454.8
+    ],
+    [
+     1579.4,
+     227.2
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    27
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB2（p 侧，配对 USB2_DN）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 580.88,
+   "phase": "P2"
+  },
+  {
+   "seq": 29,
+   "net": "USB2_DN",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    1285.0,
+    646.9
+   ],
+   "to": [
+    1500.6,
+    227.2
+   ],
+   "waypoints": [
+    [
+     1285.0,
+     646.9
+    ],
+    [
+     1502.6,
+     545.2
+    ],
+    [
+     1502.6,
+     454.8
+    ],
+    [
+     1500.6,
+     227.2
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    28
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB2（n 侧，配对 USB2_DP）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 558.2,
+   "phase": "P2"
+  },
+  {
+   "seq": 30,
+   "net": "USB3_DP",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    977.4,
+    454.8
+   ],
+   "to": [
+    979.4,
+    227.2
+   ],
+   "waypoints": [
+    [
+     977.4,
+     454.8
+    ],
+    [
+     977.4,
+     545.2
+    ],
+    [
+     1235.0,
+     646.9
+    ],
+    [
+     979.4,
+     227.2
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    29
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB3（p 侧，配对 USB3_DN）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 858.75,
+   "phase": "P2"
+  },
+  {
+   "seq": 31,
+   "net": "USB3_DN",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    900.6,
+    227.2
+   ],
+   "to": [
+    1185.0,
+    646.9
+   ],
+   "waypoints": [
+    [
+     900.6,
+     227.2
+    ],
+    [
+     902.6,
+     454.8
+    ],
+    [
+     902.6,
+     545.2
+    ],
+    [
+     1185.0,
+     646.9
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    30
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB3（n 侧，配对 USB3_DP）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 618.16,
+   "phase": "P2"
+  },
+  {
+   "seq": 32,
+   "net": "USB4_DP",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    377.4,
+    454.8
+   ],
+   "to": [
+    1135.0,
+    646.9
+   ],
+   "waypoints": [
+    [
+     377.4,
+     454.8
+    ],
+    [
+     377.4,
+     545.2
+    ],
+    [
+     379.4,
+     227.2
+    ],
+    [
+     1135.0,
+     646.9
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    31
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB4（p 侧，配对 USB4_DN）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "PLACE-DECAP-01",
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 1272.74,
+   "phase": "P2"
+  },
+  {
+   "seq": 33,
+   "net": "USB4_DN",
+   "kind": "route",
+   "class": "diff",
+   "layer": 1,
+   "from": [
+    300.6,
+    227.2
+   ],
+   "to": [
+    1085.0,
+    646.9
+   ],
+   "waypoints": [
+    [
+     300.6,
+     227.2
+    ],
+    [
+     302.6,
+     454.8
+    ],
+    [
+     302.6,
+     545.2
+    ],
+    [
+     1085.0,
+     646.9
+    ]
+   ],
+   "width_mil": 5.8,
+   "via_count": 0,
+   "depends_on": [
+    32
+   ],
+   "rule_ids": [
+    "DIFF-MICROSTRIP",
+    "DIFF-TARGET-IF",
+    "PROC-VIA"
+   ],
+   "reason": "差分对 USB4（n 侧，配对 USB4_DP）：同层 1 并行紧耦合 W 5.8 / S 6mil（89.6Ω → 目标 90Ω），等长 ≤10mil，每对换层孔 ≤2；diff 网络：宽 5.8mil / 间距 6mil，层 1（DIFF-MICROSTRIP/DIFF-TARGET-IF/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [
+    "ROUTE-DIFF-01"
+   ],
+   "pin_count": 4,
+   "estimated_length_mil": 1106.99,
+   "phase": "P2"
+  },
+  {
+   "seq": 34,
+   "net": "CC1",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    2105.0,
+    610.3
+   ],
+   "to": [
+    2202.6,
+    690.8
+   ],
+   "waypoints": [
+    [
+     2105.0,
+     610.3
+    ],
+    [
+     2202.6,
+     690.8
+    ]
+   ],
+   "width_mil": 6.0,
+   "via_count": 0,
+   "depends_on": [
+    33
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 6mil / 间距 3.5mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 126.51,
+   "phase": "P4"
+  },
+  {
+   "seq": 35,
+   "net": "CC2",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    2105.0,
+    830.3
+   ],
+   "to": [
+    2202.6,
+    808.9
+   ],
+   "waypoints": [
+    [
+     2105.0,
+     830.3
+    ],
+    [
+     2202.6,
+     808.9
+    ]
+   ],
+   "width_mil": 6.0,
+   "via_count": 0,
+   "depends_on": [
+    34
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 6mil / 间距 3.5mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 99.92,
+   "phase": "P4"
+  },
+  {
+   "seq": 36,
+   "net": "PWR_LED",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    1909.7,
+    1000.0
+   ],
+   "to": [
+    2036.5,
+    1000.1
+   ],
+   "waypoints": [
+    [
+     1909.7,
+     1000.0
+    ],
+    [
+     2036.5,
+     1000.1
+    ]
+   ],
+   "width_mil": 6.0,
+   "via_count": 0,
+   "depends_on": [
+    35
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 6mil / 间距 3.5mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 126.8,
+   "phase": "P4"
+  },
+  {
+   "seq": 37,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    2277.6,
+    1110.0
+   ],
+   "to": [
+    2307.6,
+    1110.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    36
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C1.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C1",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 38,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    767.6,
+    480.0
+   ],
+   "to": [
+    797.6,
+    480.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    37
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C10.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C10",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 39,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    167.6,
+    410.0
+   ],
+   "to": [
+    197.6,
+    410.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    38
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C11.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C11",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 40,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    167.6,
+    480.0
+   ],
+   "to": [
+    197.6,
+    480.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    39
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C12.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C12",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 41,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1412.6,
+    1000.0
+   ],
+   "to": [
+    1442.6,
+    1000.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    40
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C2.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C2",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 42,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1287.6,
+    1000.0
+   ],
+   "to": [
+    1317.6,
+    1000.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    41
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C3.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C3",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 43,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1162.6,
+    1000.0
+   ],
+   "to": [
+    1192.6,
+    1000.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    42
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C4.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C4",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 44,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1967.6,
+    410.0
+   ],
+   "to": [
+    1997.6,
+    410.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    43
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C5.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C5",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 45,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1967.6,
+    480.0
+   ],
+   "to": [
+    1997.6,
+    480.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    44
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C6.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C6",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 46,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1367.6,
+    410.0
+   ],
+   "to": [
+    1397.6,
+    410.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    45
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C7.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C7",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 47,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1367.6,
+    480.0
+   ],
+   "to": [
+    1397.6,
+    480.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    46
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C8.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C8",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 48,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    767.6,
+    410.0
+   ],
+   "to": [
+    797.6,
+    410.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    47
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C9.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [
+    "PLACE-DECAP-01"
+   ],
+   "ref": "C9",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 49,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1973.5,
+    999.9
+   ],
+   "to": [
+    1943.5,
+    999.9
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    48
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "LED1.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "LED1",
+   "pin": "1",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 50,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    2105.0,
+    669.7
+   ],
+   "to": [
+    2105.0,
+    699.7
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    49
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "R1.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "R1",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 51,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    2105.0,
+    889.7
+   ],
+   "to": [
+    2105.0,
+    919.7
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    50
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "R2.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "R2",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 52,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1285.0,
+    873.1
+   ],
+   "to": [
+    1285.0,
+    903.1
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    51
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U1.12 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "U1",
+   "pin": "12",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 53,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1900.0,
+    714.8
+   ],
+   "to": [
+    1900.0,
+    684.8
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    52
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U2.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "U2",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 54,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    2100.0,
+    485.2
+   ],
+   "to": [
+    2100.0,
+    515.2
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    53
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U3.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "U3",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 55,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1540.0,
+    545.2
+   ],
+   "to": [
+    1540.0,
+    575.2
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    54
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U4.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "U4",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 56,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    940.0,
+    545.2
+   ],
+   "to": [
+    940.0,
+    575.2
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    55
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U5.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "U5",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 57,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    340.0,
+    545.2
+   ],
+   "to": [
+    340.0,
+    575.2
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    56
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "U6.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "U6",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 58,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    1023.3,
+    966.5
+   ],
+   "to": [
+    1053.3,
+    966.5
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    57
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "Y1.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "Y1",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 59,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    936.7,
+    1033.5
+   ],
+   "to": [
+    906.7,
+    1033.5
+   ],
+   "width_mil": 10.0,
+   "via_count": 1,
+   "depends_on": [
+    58
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "Y1.4 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 IN1_GND（层 15）",
+   "keepout_refs": [],
+   "ref": "Y1",
+   "pin": "4",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 60,
+   "net": "GND",
+   "kind": "pour",
+   "class": "ground",
+   "layer": 15,
+   "from": [
+    0.0,
+    0.0
+   ],
+   "to": [
+    2450.0,
+    1170.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    59
+   ],
+   "rule_ids": [
+    "LAYER-PLAN-01",
+    "CLASS-GND-POUR"
+   ],
+   "reason": "内层整板平面 IN1_GND：GND（层 15）；内层参考平面不分割；铺铜后按缝合孔规范补 GND 缝合孔（4mm 网格 + 换层孔就近回流，docs/pcb-routing-sop.md §4）",
+   "keepout_refs": [],
+   "pour_name": "IN1_GND",
+   "pour_role": "plane",
+   "phase": "P5"
+  },
+  {
+   "seq": 61,
+   "net": "+5V",
+   "kind": "pour",
+   "class": "power",
+   "layer": 16,
+   "from": [
+    0.0,
+    0.0
+   ],
+   "to": [
+    2450.0,
+    1170.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 0,
+   "depends_on": [
+    60
+   ],
+   "rule_ids": [
+    "LAYER-PLAN-01"
+   ],
+   "reason": "内层整板平面 IN2_5V0：+5V（层 16）；内层参考平面不分割；铺铜后按缝合孔规范补 GND 缝合孔（4mm 网格 + 换层孔就近回流，docs/pcb-routing-sop.md §4）",
+   "keepout_refs": [],
+   "pour_name": "IN2_5V0",
+   "pour_role": "plane",
+   "phase": "P5"
+  },
+  {
+   "seq": 62,
+   "net": "GND",
+   "kind": "pour",
+   "class": "ground",
+   "layer": 2,
+   "from": [
+    0.0,
+    0.0
+   ],
+   "to": [
+    2450.0,
+    1170.0
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    61
+   ],
+   "rule_ids": [
+    "LAYER-PLAN-01",
+    "CLASS-GND-POUR"
+   ],
+   "reason": "底层铺铜 BOT_GND：GND（层 2）；内层参考平面不分割；铺铜后按缝合孔规范补 GND 缝合孔（4mm 网格 + 换层孔就近回流，docs/pcb-routing-sop.md §4）",
+   "keepout_refs": [],
+   "pour_name": "BOT_GND",
+   "pour_role": "pour",
+   "phase": "P5"
+  },
+  {
+   "seq": 63,
+   "net": "",
+   "kind": "finish",
+   "layer": 0,
+   "depends_on": [
+    62
+   ],
+   "rule_ids": [
+    "CHECK-GATE-01"
+   ],
+   "reason": "收尾门禁：重算飞线 0 → 原生 DRC 0 → 官方等长 ≤10mil → 回读复核 0 违规 → 整板/局部目检",
+   "keepout_refs": [],
+   "gates": [
+    "重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0",
+    "原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]",
+    "官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil",
+    "回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规",
+    "目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+   ],
+   "phase": "P5"
+  }
+ ]
+}

@@ -1,0 +1,1223 @@
+{
+  "tool": "xianling plan",
+  "variant": "W3（plan/0.2 + playbook/0.1）",
+  "date": "2027-01-01",
+  "acceptance": [
+    "A3 布线规划",
+    "A11 施工规划图"
+  ],
+  "primary": {
+    "board": "examples/usbhub/board.json",
+    "rules": "examples/usbhub/rules.json",
+    "plan": "examples/usbhub/plan.json",
+    "playbook": "examples/usbhub/playbook.json",
+    "command": "python -m xianling plan examples/usbhub/rules.json --board examples/usbhub/board.json -o examples/usbhub/plan.json --emit-playbook examples/usbhub/playbook.json",
+    "rulesDigest": "sha256:4b4cd1048bef958a",
+    "boardDigest": "sha256:824ccb193fca8c0e",
+    "sha256": {
+      "plan": "b1f0e96c9be75da703c9f0c95625e2add22069dafa90ac5ca330a8c7e5f44d55",
+      "playbook": "747b85e75a0a8f9f56df8716f4d5c5608c9e13904255ea4c2bf3cde589d4ebd7"
+    },
+    "determinism": {
+      "runs": 2,
+      "plan_byte_identical": true,
+      "playbook_byte_identical": true,
+      "line_endings": "LF",
+      "note": "无随机/无时间戳，全部按 (net, seq, ref, pin) 稳定排序"
+    },
+    "cli_output": [
+      "plan: 20 nets -> C:\\Users\\WLY\\AppData\\Local\\Temp\\tmpfxaw8u8k\\p2.json",
+      "playbook: 86 ops -> C:\\Users\\WLY\\AppData\\Local\\Temp\\tmpfxaw8u8k\\b2.json",
+      "phases: P0 power 4个 | P1 clock 2个 | P2 diff 10个 | P3 analog 0个 | P4 signal 3个 | P5 ground 1个",
+      "keepouts: KEEPOUT-XTAL-01=1, PLACE-DECAP-01=12, ROUTE-DIFF-01=5",
+      "tips: 23 (INFO 13 / WARN 10 / FAIL 0)",
+      "channels: checked 18 (ok 18 / tight 0 / crowded 0)",
+      "via budget: 61 vias; layer changes: 41",
+      "steps: 63 (route 18 / via 41 / pour 3 / finish 1); playbook ops: 86",
+      "digests: rules sha256:4b4cd1048bef958a / board sha256:824ccb193fca8c0e"
+    ],
+    "summary": {
+      "nets": 20,
+      "phases": 6,
+      "steps": 63,
+      "steps_by_kind": {
+        "route": 18,
+        "via": 41,
+        "pour": 3,
+        "finish": 1
+      },
+      "keepouts": 18,
+      "keepouts_by_rule": {
+        "KEEPOUT-XTAL-01": 1,
+        "PLACE-DECAP-01": 12,
+        "ROUTE-DIFF-01": 5
+      },
+      "tips": 23,
+      "tips_by_severity": {
+        "INFO": 13,
+        "WARN": 10,
+        "FAIL": 0
+      },
+      "channels": {
+        "checked": 18,
+        "ok": 18,
+        "tight": 0,
+        "crowded": 0
+      },
+      "via_budget_total": 61,
+      "layer_changes": 41
+    },
+    "phases": [
+      {
+        "id": "P0",
+        "key": "power",
+        "label": "P0 大电流功率 / 电源回路",
+        "count": 4,
+        "nets": [
+          "+5V",
+          "VBUS_IN",
+          "VDD18",
+          "VDD33"
+        ]
+      },
+      {
+        "id": "P1",
+        "key": "clock",
+        "label": "P1 时钟 / 晶振",
+        "count": 2,
+        "nets": [
+          "OSC_IN",
+          "OSC_OUT"
+        ]
+      },
+      {
+        "id": "P2",
+        "key": "diff",
+        "label": "P2 高速差分 / 高速信号",
+        "count": 10,
+        "nets": [
+          "USB_DP",
+          "USB_DN",
+          "USB1_DP",
+          "USB1_DN",
+          "USB2_DP",
+          "USB2_DN",
+          "USB3_DP",
+          "USB3_DN",
+          "USB4_DP",
+          "USB4_DN"
+        ]
+      },
+      {
+        "id": "P3",
+        "key": "analog",
+        "label": "P3 模拟敏感",
+        "count": 0,
+        "nets": []
+      },
+      {
+        "id": "P4",
+        "key": "signal",
+        "label": "P4 普通 IO / 控制",
+        "count": 3,
+        "nets": [
+          "CC1",
+          "CC2",
+          "PWR_LED"
+        ]
+      },
+      {
+        "id": "P5",
+        "key": "ground",
+        "label": "P5 地 / 测试点 / 铺铜",
+        "count": 1,
+        "nets": [
+          "GND"
+        ]
+      }
+    ],
+    "phaseOrder": [
+      "power",
+      "clock",
+      "diff",
+      "analog",
+      "signal",
+      "ground"
+    ],
+    "layer_plan": {
+      "layers": [
+        {
+          "layer": 1,
+          "name": "Top",
+          "role": "route: 差分 / 时钟 / 信号 / 非平面电源主干与扇出（外层微带，差分阻抗按外层算）；已分配内层平面的主电源只留短桩+过孔扇出"
+        },
+        {
+          "layer": 15,
+          "name": "IN1",
+          "role": "plane: GND 整板平面（IN1_GND），差分/高速的完整参考平面，不分割"
+        },
+        {
+          "layer": 16,
+          "name": "IN2",
+          "role": "plane: 主电源整板平面（IN2_5V0），不分割"
+        },
+        {
+          "layer": 2,
+          "name": "Bottom",
+          "role": "pour: GND 底铺铜（BOT_GND） + 借层短跳（差分换层 ≤1 段 / 电源绕槽区）"
+        }
+      ],
+      "plane_map": {
+        "+5V": 16,
+        "GND": 15
+      },
+      "pours": [
+        {
+          "net": "GND",
+          "layer": 15,
+          "name": "IN1_GND",
+          "role": "plane"
+        },
+        {
+          "net": "+5V",
+          "layer": 16,
+          "name": "IN2_5V0",
+          "role": "plane"
+        },
+        {
+          "net": "GND",
+          "layer": 2,
+          "name": "BOT_GND",
+          "role": "pour"
+        }
+      ],
+      "net_route_layers": {
+        "+5V": null,
+        "CC1": 1,
+        "CC2": 1,
+        "GND": null,
+        "OSC_IN": 1,
+        "OSC_OUT": 1,
+        "PWR_LED": 1,
+        "USB1_DN": 1,
+        "USB1_DP": 1,
+        "USB2_DN": 1,
+        "USB2_DP": 1,
+        "USB3_DN": 1,
+        "USB3_DP": 1,
+        "USB4_DN": 1,
+        "USB4_DP": 1,
+        "USB_DN": 1,
+        "USB_DP": 1,
+        "VBUS_IN": 1,
+        "VDD18": 1,
+        "VDD33": 1
+      },
+      "reference_note": "4 层：Top 走全部差分/信号/非平面电源主干与扇出；IN1 整板 GND 平面、IN2 主电源（+5V）整板平面，内层不分割；主电源主干由内层平面配送（外层仅短桩扇出+过孔），Bottom 走 GND 铺铜并只借层短跳。"
+    },
+    "keepouts": {
+      "total": 18,
+      "by_rule": {
+        "KEEPOUT-XTAL-01": 1,
+        "PLACE-DECAP-01": 12,
+        "ROUTE-DIFF-01": 5
+      },
+      "xtal": [
+        {
+          "refs": [
+            "Y1"
+          ],
+          "rect": [
+            909.15,
+            942.9,
+            141.7,
+            114.2
+          ],
+          "action": "no_route",
+          "allow_nets": [
+            "GND",
+            "OSC_IN",
+            "OSC_OUT"
+          ],
+          "measured": {
+            "bbox_source": "bbox"
+          }
+        }
+      ],
+      "decap_summary": {
+        "total": 12,
+        "ok": 3,
+        "over": 9,
+        "items": [
+          {
+            "cap": "C1",
+            "power_net": "+5V",
+            "ic": "U2",
+            "pin": "5",
+            "distance_mil": 443.7,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C10",
+            "power_net": "+5V",
+            "ic": "U5",
+            "pin": "5",
+            "distance_mil": 229.0,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C11",
+            "power_net": "+5V",
+            "ic": "U6",
+            "pin": "5",
+            "distance_mil": 232.0,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C12",
+            "power_net": "+5V",
+            "ic": "U6",
+            "pin": "5",
+            "distance_mil": 229.0,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C2",
+            "power_net": "+5V",
+            "ic": "U1",
+            "pin": "11",
+            "distance_mil": 128.9,
+            "limit_mil": 150.0,
+            "ok": true
+          },
+          {
+            "cap": "C3",
+            "power_net": "VDD33",
+            "ic": "U1",
+            "pin": "13",
+            "distance_mil": 126.9,
+            "limit_mil": 150.0,
+            "ok": true
+          },
+          {
+            "cap": "C4",
+            "power_net": "VDD18",
+            "ic": "U1",
+            "pin": "14",
+            "distance_mil": 148.7,
+            "limit_mil": 150.0,
+            "ok": true
+          },
+          {
+            "cap": "C5",
+            "power_net": "+5V",
+            "ic": "U3",
+            "pin": "5",
+            "distance_mil": 188.2,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C6",
+            "power_net": "+5V",
+            "ic": "U3",
+            "pin": "5",
+            "distance_mil": 206.0,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C7",
+            "power_net": "+5V",
+            "ic": "U4",
+            "pin": "5",
+            "distance_mil": 232.0,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C8",
+            "power_net": "+5V",
+            "ic": "U4",
+            "pin": "5",
+            "distance_mil": 229.0,
+            "limit_mil": 150.0,
+            "ok": false
+          },
+          {
+            "cap": "C9",
+            "power_net": "+5V",
+            "ic": "U5",
+            "pin": "5",
+            "distance_mil": 232.0,
+            "limit_mil": 150.0,
+            "ok": false
+          }
+        ]
+      },
+      "diff_pairs": [
+        {
+          "pair": "USB1",
+          "nets": [
+            "USB1_DP",
+            "USB1_DN"
+          ],
+          "layer": 1,
+          "action": "same_layer_equal_length",
+          "width_mil": 5.8,
+          "gap_mil": 6.0,
+          "target_ohm": 90.0,
+          "achieved_ohm": 89.6,
+          "length_tolerance_mil": 10.0,
+          "max_vias_per_pair": 2
+        },
+        {
+          "pair": "USB2",
+          "nets": [
+            "USB2_DP",
+            "USB2_DN"
+          ],
+          "layer": 1,
+          "action": "same_layer_equal_length",
+          "width_mil": 5.8,
+          "gap_mil": 6.0,
+          "target_ohm": 90.0,
+          "achieved_ohm": 89.6,
+          "length_tolerance_mil": 10.0,
+          "max_vias_per_pair": 2
+        },
+        {
+          "pair": "USB3",
+          "nets": [
+            "USB3_DP",
+            "USB3_DN"
+          ],
+          "layer": 1,
+          "action": "same_layer_equal_length",
+          "width_mil": 5.8,
+          "gap_mil": 6.0,
+          "target_ohm": 90.0,
+          "achieved_ohm": 89.6,
+          "length_tolerance_mil": 10.0,
+          "max_vias_per_pair": 2
+        },
+        {
+          "pair": "USB4",
+          "nets": [
+            "USB4_DP",
+            "USB4_DN"
+          ],
+          "layer": 1,
+          "action": "same_layer_equal_length",
+          "width_mil": 5.8,
+          "gap_mil": 6.0,
+          "target_ohm": 90.0,
+          "achieved_ohm": 89.6,
+          "length_tolerance_mil": 10.0,
+          "max_vias_per_pair": 2
+        },
+        {
+          "pair": "USB",
+          "nets": [
+            "USB_DP",
+            "USB_DN"
+          ],
+          "layer": 1,
+          "action": "same_layer_equal_length",
+          "width_mil": 5.8,
+          "gap_mil": 6.0,
+          "target_ohm": 90.0,
+          "achieved_ohm": 89.6,
+          "length_tolerance_mil": 10.0,
+          "max_vias_per_pair": 2
+        }
+      ]
+    },
+    "channels": {
+      "summary": {
+        "method": "网格占用 + 横截面容量粗判：取网络引脚 bbox 中线竖/横两个截面，选净空较小者；需求=穿过截面的各网络 pitch 之和，利用率=需求/净空",
+        "grid_mil": 25.0,
+        "safety_spacing_mil": 6.0,
+        "board_extent_mil": [
+          0.0,
+          0.0,
+          2450.0,
+          1170.0
+        ],
+        "grid_cells": [
+          98,
+          47
+        ],
+        "checked": 18,
+        "ok": 18,
+        "tight": 0,
+        "crowded": 0,
+        "rule_ids": [
+          "CHANNEL-EST-01"
+        ],
+        "source": "网格占用 + 横截面容量粗判（线灵规划近似，非布线求解器）；6mil 取嘉立创免费工艺 Safe Spacing 默认值；器件缺 bbox 时按中心 ±50mil 名义占位（标注 nominal）"
+      },
+      "items": [
+        {
+          "net": "CC1",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 662.5,
+          "free_width_mil": 50.0,
+          "demand_mil": 12.0,
+          "utilization": 0.24,
+          "crossing_nets": [
+            "CC1"
+          ]
+        },
+        {
+          "net": "CC2",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 812.5,
+          "free_width_mil": 50.0,
+          "demand_mil": 35.6,
+          "utilization": 0.71,
+          "crossing_nets": [
+            "CC2",
+            "USB_DN",
+            "USB_DP"
+          ]
+        },
+        {
+          "net": "OSC_IN",
+          "status": "ok",
+          "scan_axis": "v",
+          "at_mil": 1012.5,
+          "free_width_mil": 650.0,
+          "demand_mil": 65.2,
+          "utilization": 0.1,
+          "crossing_nets": [
+            "OSC_IN",
+            "USB3_DN",
+            "USB3_DP",
+            "USB4_DN",
+            "USB4_DP"
+          ]
+        },
+        {
+          "net": "OSC_OUT",
+          "status": "ok",
+          "scan_axis": "v",
+          "at_mil": 1087.5,
+          "free_width_mil": 50.0,
+          "demand_mil": 18.0,
+          "utilization": 0.36,
+          "crossing_nets": [
+            "OSC_OUT"
+          ]
+        },
+        {
+          "net": "PWR_LED",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 1012.5,
+          "free_width_mil": 75.0,
+          "demand_mil": 0.0,
+          "utilization": 0.0,
+          "crossing_nets": []
+        },
+        {
+          "net": "USB1_DN",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 275.0,
+          "demand_mil": 23.6,
+          "utilization": 0.09,
+          "crossing_nets": [
+            "USB1_DN",
+            "USB1_DP"
+          ]
+        },
+        {
+          "net": "USB1_DP",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 275.0,
+          "demand_mil": 23.6,
+          "utilization": 0.09,
+          "crossing_nets": [
+            "USB1_DN",
+            "USB1_DP"
+          ]
+        },
+        {
+          "net": "USB2_DN",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 75.0,
+          "demand_mil": 47.2,
+          "utilization": 0.63,
+          "crossing_nets": [
+            "USB1_DN",
+            "USB1_DP",
+            "USB2_DN",
+            "USB2_DP"
+          ]
+        },
+        {
+          "net": "USB2_DP",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 75.0,
+          "demand_mil": 47.2,
+          "utilization": 0.63,
+          "crossing_nets": [
+            "USB1_DN",
+            "USB1_DP",
+            "USB2_DN",
+            "USB2_DP"
+          ]
+        },
+        {
+          "net": "USB3_DN",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 275.0,
+          "demand_mil": 47.2,
+          "utilization": 0.17,
+          "crossing_nets": [
+            "USB3_DN",
+            "USB3_DP",
+            "USB4_DN",
+            "USB4_DP"
+          ]
+        },
+        {
+          "net": "USB3_DP",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 275.0,
+          "demand_mil": 47.2,
+          "utilization": 0.17,
+          "crossing_nets": [
+            "USB3_DN",
+            "USB3_DP",
+            "USB4_DN",
+            "USB4_DP"
+          ]
+        },
+        {
+          "net": "USB4_DN",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 75.0,
+          "demand_mil": 23.6,
+          "utilization": 0.31,
+          "crossing_nets": [
+            "USB4_DN",
+            "USB4_DP"
+          ]
+        },
+        {
+          "net": "USB4_DP",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 437.5,
+          "free_width_mil": 75.0,
+          "demand_mil": 23.6,
+          "utilization": 0.31,
+          "crossing_nets": [
+            "USB4_DN",
+            "USB4_DP"
+          ]
+        },
+        {
+          "net": "USB_DN",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 787.5,
+          "free_width_mil": 400.0,
+          "demand_mil": 23.6,
+          "utilization": 0.06,
+          "crossing_nets": [
+            "USB_DN",
+            "USB_DP"
+          ]
+        },
+        {
+          "net": "USB_DP",
+          "status": "ok",
+          "scan_axis": "h",
+          "at_mil": 787.5,
+          "free_width_mil": 400.0,
+          "demand_mil": 23.6,
+          "utilization": 0.06,
+          "crossing_nets": [
+            "USB_DN",
+            "USB_DP"
+          ]
+        },
+        {
+          "net": "VBUS_IN",
+          "status": "ok",
+          "scan_axis": "v",
+          "at_mil": 2187.5,
+          "free_width_mil": 25.0,
+          "demand_mil": 0.0,
+          "utilization": 0.0,
+          "crossing_nets": []
+        },
+        {
+          "net": "VDD18",
+          "status": "ok",
+          "scan_axis": "v",
+          "at_mil": 1137.5,
+          "free_width_mil": 50.0,
+          "demand_mil": 16.0,
+          "utilization": 0.32,
+          "crossing_nets": [
+            "VDD18"
+          ]
+        },
+        {
+          "net": "VDD33",
+          "status": "ok",
+          "scan_axis": "v",
+          "at_mil": 1237.5,
+          "free_width_mil": 50.0,
+          "demand_mil": 0.0,
+          "utilization": 0.0,
+          "crossing_nets": []
+        }
+      ]
+    },
+    "via_budget": {
+      "total": 61,
+      "by_net": {
+        "+5V": 18,
+        "CC1": 1,
+        "CC2": 1,
+        "GND": 23,
+        "OSC_IN": 1,
+        "OSC_OUT": 1,
+        "PWR_LED": 1,
+        "USB1_DN": 1,
+        "USB1_DP": 1,
+        "USB2_DN": 1,
+        "USB2_DP": 1,
+        "USB3_DN": 1,
+        "USB3_DP": 1,
+        "USB4_DN": 1,
+        "USB4_DP": 1,
+        "USB_DN": 1,
+        "USB_DP": 1,
+        "VBUS_IN": 1,
+        "VDD18": 2,
+        "VDD33": 2
+      },
+      "note": "预算=电源/地每 SMD 焊盘 1 + 差分每网 1 + 普通信号每网 1；实际扇出过孔步骤 41（GND 23 + +5V 18）"
+    },
+    "steps": {
+      "total": 63,
+      "by_kind": {
+        "route": 18,
+        "via": 41,
+        "pour": 3,
+        "finish": 1
+      },
+      "playbook_ops": 86
+    },
+    "tips": [
+      {
+        "severity": "INFO",
+        "rule_id": "ROUTE-DIFF-01",
+        "text": "USB1：USB1_DP/USB1_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "ROUTE-DIFF-01",
+        "text": "USB2：USB2_DP/USB2_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "ROUTE-DIFF-01",
+        "text": "USB3：USB3_DP/USB3_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "ROUTE-DIFF-01",
+        "text": "USB4：USB4_DP/USB4_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "ROUTE-DIFF-01",
+        "text": "USB：USB_DP/USB_DN 同层(层 1) 并行紧耦合，线宽 5.8mil / 间距 6mil（89.6Ω，目标 90Ω）；等长差 ≤10mil；每对换层孔 ≤2、折点对齐、禁直角"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "PHASE-ORDER-01",
+        "text": "时钟网络（OSC_IN, OSC_OUT）：走最短最直，线宽 6mil / 间距 12mil（3W）；紧贴晶振、下方禁走异网；不要为了等长绕远"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "PHASE-ORDER-01",
+        "text": "+5V：12mil 主干先行，电流 1A；主干由内层平面 IN2_5V0 配送，外层只留 ≥30mil 短桩+过孔扇出，不拉跨板长线"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "PHASE-ORDER-01",
+        "text": "VBUS_IN：10mil 主干先行，电流 0.5A；就近打过孔接平面/内层，不绕长线"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "PHASE-ORDER-01",
+        "text": "VDD18：10mil 主干先行，电流 0.5A；就近打过孔接平面/内层，不绕长线"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "PHASE-ORDER-01",
+        "text": "VDD33：10mil 主干先行，电流 0.5A；就近打过孔接平面/内层，不绕长线"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "PHASE-ORDER-01",
+        "text": "GND：内层整板地平面 + 底层地铺铜，缝合孔按 4mm 网格沿板边一圈并就近补回流孔；内层参考平面不分割，差分/时钟不跨分割"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "KEEPOUT-XTAL-01",
+        "text": "Y1 下方禁走异网（rect=[909.15, 942.9, 141.7, 114.2] mil，禁布区动作 no_route）；除 GND/OSC_IN/OSC_OUT 外的网络全部让开，时钟线最短最直"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "去耦检查：12 个电源-地去耦电容（+5V, VDD18, VDD33），3 个距 IC 电源脚 ≤150mil，9 个超限（推荐 ≤100mil）；超限项见 WARN 提示；注：该检查按最近的 IC 电源脚统一度量；端口/输入滤波大电容（保险丝后级、各 USB 口入口）离 IC 较远属常见布局，请结合电容用途看 WARN"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C1（+5V）距 U2.5 脚 443.7mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C10（+5V）距 U5.5 脚 229mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C11（+5V）距 U6.5 脚 232mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C12（+5V）距 U6.5 脚 229mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C5（+5V）距 U3.5 脚 188.2mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C6（+5V）距 U3.5 脚 206mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C7（+5V）距 U4.5 脚 232mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C8（+5V）距 U4.5 脚 229mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "WARN",
+        "rule_id": "PLACE-DECAP-01",
+        "text": "C9（+5V）距 U5.5 脚 232mil > 150mil（推荐 ≤100mil）：布局阶段把去耦电容挪近 IC 电源脚"
+      },
+      {
+        "severity": "INFO",
+        "rule_id": "CHECK-GATE-01",
+        "text": "收尾门禁：重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0；原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]；官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil；回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规；目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+      }
+    ],
+    "cross_check_route_v3": {
+      "source": "examples/usbhub/route_v3.json（2027-01-01 实板 v3：237 段 / 159 过孔 / 3 铺铜，DRC 0）",
+      "top_layer_mil": {
+        "+5V": {
+          "length_mil": 956.7,
+          "segments": 21
+        },
+        "GND": {
+          "length_mil": 1213.4,
+          "segments": 31
+        }
+      },
+      "plan_plus5v_route_step": "无（+5V 由 IN2_5V0 平面配送；规划只出 18 个 +5V 扇出过孔步骤）",
+      "fanout_vias": {
+        "route_v3_total": 43,
+        "+5V": 18,
+        "GND": 25,
+        "plan_via_steps": 41,
+        "plan_plus5V": 18,
+        "plan_GND": 23
+      },
+      "stitching_vias": 110,
+      "other_vias": [
+        {
+          "net": "USB_DP",
+          "role": "usb.dp_pth"
+        },
+        {
+          "net": "USB_DP",
+          "role": "usb.dp_pth"
+        },
+        {
+          "net": "USB_DN",
+          "role": "usb.dn_tie"
+        },
+        {
+          "net": "USB_DN",
+          "role": "usb.dn_tie"
+        },
+        {
+          "net": "VBUS_IN",
+          "role": "vbus.a"
+        },
+        {
+          "net": "VBUS_IN",
+          "role": "vbus.b"
+        }
+      ],
+      "difference": "+5V 数量一致：规划 18 个逐脚扇出；v3 把 U4/U5/U6 的 +5V 脚改为 3 个共享 p5v_u 过孔、其余 15 个逐脚。GND 规划 23 个（按 SMD 焊盘逐脚；ESD U2–U6 各 1；USB-C 两个 GND 通孔 pad 免打孔）vs v3 fan 25 个（U4–U6 的 ESD 地改为 3 个共享 gnd_u 过孔，另给 USB-C A1B12/B1A12 两个通孔 pad 各补 1 个过孔）。数量级一致，差异属落板实现策略（W4），不是预算口径错误。",
+      "conclusion": "规划级过孔步骤 41（+5V 18 + GND 23）与实板 fan 过孔 43 可逐项解释；缝合孔 110 与差分/VBUS 换层孔 6 不属扇出预算，已在 pour 步骤 reason 中要求铺铜后按 SOP 4mm 网格补缝合孔（W4/收尾门禁）"
+    }
+  },
+  "other_boards": {
+    "lanqiao": {
+      "board": "examples/board.json",
+      "rules": "docs/evidence/rule-lanqiao-2026-12-30.json（= xianling rule examples/netlist.json --stackup jlc-4l-7628 --currents '{...}' 逐字节复现）",
+      "plan": "examples/plan.json",
+      "playbook": "examples/playbook.json",
+      "command": "python -m xianling plan docs/evidence/rule-lanqiao-2026-12-30.json --board examples/board.json -o examples/plan.json --emit-playbook examples/playbook.json",
+      "rulesDigest": "sha256:ecd3b1f7b5a9a806",
+      "boardDigest": "sha256:f4f451511bd2b5f3",
+      "sha256": {
+        "plan": "220bfcf817ffd139cd5d4f93cf66770b5d92f6aaa49b6473adf1e533c046330b",
+        "playbook": "b71b5a1aeed3be72fd7d33288a93e0bbd533034898cce75b8cf92ac2a4f21571"
+      },
+      "determinism": {
+        "runs": 2,
+        "byte_identical": true
+      },
+      "summary": {
+        "nets": 67,
+        "phases": 6,
+        "steps": 135,
+        "steps_by_kind": {
+          "route": 65,
+          "via": 66,
+          "pour": 3,
+          "finish": 1
+        },
+        "keepouts": 22,
+        "keepouts_by_rule": {
+          "KEEPOUT-IND-01": 2,
+          "KEEPOUT-XTAL-01": 1,
+          "PLACE-DECAP-01": 18,
+          "ROUTE-DIFF-01": 1
+        },
+        "tips": 34,
+        "tips_by_severity": {
+          "INFO": 11,
+          "WARN": 23,
+          "FAIL": 0
+        },
+        "channels": {
+          "checked": 65,
+          "ok": 61,
+          "tight": 0,
+          "crowded": 4
+        },
+        "via_budget_total": 169,
+        "layer_changes": 66
+      },
+      "keepouts": {
+        "KEEPOUT-IND-01": [
+          [
+            "L1"
+          ],
+          [
+            "L2"
+          ]
+        ],
+        "KEEPOUT-XTAL-01": [
+          [
+            "X1"
+          ]
+        ],
+        "PLACE-DECAP-01": [
+          [
+            "C28",
+            "U6"
+          ],
+          [
+            "C29",
+            "U6"
+          ],
+          [
+            "C34",
+            "U6"
+          ],
+          [
+            "C36",
+            "U8"
+          ],
+          [
+            "C38",
+            "U7"
+          ],
+          [
+            "C39",
+            "U7"
+          ],
+          [
+            "C45",
+            "U12"
+          ],
+          [
+            "C46",
+            "U12"
+          ],
+          [
+            "C49",
+            "U12"
+          ],
+          [
+            "C50",
+            "U12"
+          ],
+          [
+            "C51",
+            "U12"
+          ],
+          [
+            "C52",
+            "U12"
+          ],
+          [
+            "C53",
+            "U12"
+          ],
+          [
+            "C54",
+            "U12"
+          ],
+          [
+            "C59",
+            "U11"
+          ],
+          [
+            "C60",
+            "U6"
+          ],
+          [
+            "C61",
+            "U11"
+          ],
+          [
+            "C62",
+            "U11"
+          ]
+        ],
+        "ROUTE-DIFF-01": [
+          [
+            "USB_DP",
+            "USB_DN"
+          ]
+        ]
+      },
+      "channels": [
+        {
+          "net": "$2N5169",
+          "status": "crowded",
+          "free_width_mil": 25.0,
+          "demand_mil": 62.6,
+          "utilization": 2.5
+        },
+        {
+          "net": "$2N5247",
+          "status": "crowded",
+          "free_width_mil": 50.0,
+          "demand_mil": 62.6,
+          "utilization": 1.25
+        },
+        {
+          "net": "$3N3492",
+          "status": "crowded",
+          "free_width_mil": 25.0,
+          "demand_mil": 30.0,
+          "utilization": 1.2
+        },
+        {
+          "net": "$4N4060",
+          "status": "crowded",
+          "free_width_mil": 225.0,
+          "demand_mil": 234.0,
+          "utilization": 1.04
+        }
+      ],
+      "approx_warn": [
+        "板快照近似：253/253 个焊盘缺坐标（按器件中心近似），94/94 个器件缺 bbox（按中心 ±50mil 名义占位）；板快照里焊盘缺 x/y 时按器件中心近似、器件缺 bbox 时按名义半宽占位；此情形下路径点/禁布区/通道/扇出均为规划级近似，落板前先补全坐标再复核"
+      ]
+    },
+    "555": {
+      "board": "examples/555/board.json",
+      "rules": "docs/evidence/rule-555-2026-12-30.json",
+      "command": "python -m xianling plan docs/evidence/rule-555-2026-12-30.json --board examples/555/board.json -o out/plan_555.json --emit-playbook out/playbook_555.json",
+      "rulesDigest": "sha256:b5467c21e3f0710b",
+      "boardDigest": "sha256:9639931711078440",
+      "summary": {
+        "nets": 7,
+        "phases": 6,
+        "steps": 12,
+        "steps_by_kind": {
+          "route": 6,
+          "via": 4,
+          "pour": 1,
+          "finish": 1
+        },
+        "keepouts": 0,
+        "keepouts_by_rule": {},
+        "tips": 4,
+        "tips_by_severity": {
+          "INFO": 3,
+          "WARN": 1,
+          "FAIL": 0
+        },
+        "channels": {
+          "checked": 6,
+          "ok": 6,
+          "tight": 0,
+          "crowded": 0
+        },
+        "via_budget_total": 11,
+        "layer_changes": 4
+      },
+      "layers": [
+        "Top",
+        "Bottom"
+      ],
+      "pours": [
+        {
+          "net": "GND",
+          "layer": 2,
+          "name": "BOT_GND",
+          "role": "pour"
+        }
+      ],
+      "tips": [
+        {
+          "severity": "INFO",
+          "rule_id": "PHASE-ORDER-01",
+          "text": "VCC：12mil 主干先行，电流 1A；就近打过孔接平面/内层，不绕长线"
+        },
+        {
+          "severity": "INFO",
+          "rule_id": "PHASE-ORDER-01",
+          "text": "GND：内层整板地平面 + 底层地铺铜，缝合孔按 4mm 网格沿板边一圈并就近补回流孔；内层参考平面不分割，差分/时钟不跨分割"
+        },
+        {
+          "severity": "WARN",
+          "rule_id": "DATA-APPROX-01",
+          "text": "板快照近似：18/18 个焊盘缺坐标（按器件中心近似），7/7 个器件缺 bbox（按中心 ±50mil 名义占位）；板快照里焊盘缺 x/y 时按器件中心近似、器件缺 bbox 时按名义半宽占位；此情形下路径点/禁布区/通道/扇出均为规划级近似，落板前先补全坐标再复核"
+        },
+        {
+          "severity": "INFO",
+          "rule_id": "CHECK-GATE-01",
+          "text": "收尾门禁：重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0；原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]；官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil；回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规；目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+        }
+      ]
+    }
+  },
+  "schema_validation": {
+    "command": "python scripts/validate_samples.py",
+    "result": "9/9 通过",
+    "new_samples": [
+      "examples/plan.json",
+      "examples/playbook.json",
+      "examples/usbhub/plan.json",
+      "examples/usbhub/playbook.json",
+      "examples/usbhub/board.json"
+    ]
+  },
+  "tests": {
+    "command": "python -m unittest discover -s tests",
+    "total": 82,
+    "new": "tests/test_plan.py 27 项",
+    "result": "OK"
+  },
+  "review_iterations": [
+    {
+      "n": 1,
+      "finding": "crowded 通道「换层」建议在截面上没有单端信号时回退去挑 power 网络（CC2 给出「把 +5V 改走 Bottom」；蓝桥杯 $2N5247 给出「+5V0, VDD」），与文案「非关键网络」矛盾",
+      "fix": "换层候选只取 class 为 signal/other 的单端网络；差分/时钟/高速/模拟/电源/地一律不动；没有候选时明确写出「截面内其余网络（…）是差分/时钟/模拟/电源/地，没有可让的单端信号；只能把 <net> 改走 Bottom(2) 或调整布局/加宽净宽 ≥X mil」",
+      "feedback": "rules/plan_rules.json 保持规则不变；tests/test_plan.py::TestChannels 覆盖有候选/无候选/2 层三种分支"
+    },
+    {
+      "n": 2,
+      "finding": "已分配内层整板平面的主电源（+5V/+5V0）仍生成 route 步骤：usbhub +5V 按最近邻串联 22 个焊盘点得 6169.18mil 跨板蛇形，与「主干短直、就近入平面」相悖（实板 v3 顶层 +5V 仅 956.7mil / 21 段、+5V 过孔 18 个，见 examples/usbhub/route_v3.json）",
+      "fix": "_build_layer_plan：分配到 plane（role=plane）的网络 route=None，只生成 SMD 焊盘扇出过孔 + 内层平面铺铜；图层角色文案同步；通道粗判只统计会拉线的网络（+5V 不再计入需求，CC2 拥挤解除）",
+      "feedback": "LAYER-PLAN-01.layer_roles[1] 文案改为「非平面电源主干与扇出；已分配内层平面的主电源只留短桩+过孔扇出」"
+    },
+    {
+      "n": 3,
+      "finding": "GND 的过孔预算 23 个（+5V 18 个）但 steps 里没有任何 GND via 步骤——fanout_nets 条件要求 route 非空，而 GND route=None，预算与步骤对不上（555 2 层同样 4 vs 0）",
+      "fix": "fanout_nets = 所有 plane 网络（GND 与主电源）；GND 逐 SMD 焊盘生成 via 步骤接 IN1_GND（usbhub 41 = GND 23 + +5V 18；蓝桥杯 66；555 4）；层变化清单同步 41",
+      "feedback": "与真实板 v3 对照：+5V 过孔 18 个 = 规划 via 步骤 18 个；GND 其余为缝合孔（SOP 另列）"
+    },
+    {
+      "n": 4,
+      "finding": "PLACE-DECAP-01 给 9 个超 150mil 的 WARN，其中 C1（443.7mil 到 U2.5）紧邻 F1.2（+5V，123mil），C5–C12（188~232mil）是各 Type-A 口入口的 10uF/100nF，不是 ESD 芯片 VCC 旁去耦；只提示「挪近 IC」容易误读",
+      "fix": "保持按 IC 电源脚统一度量（不放松阈值、不改 ok 判定）；在 PLACE-DECAP-01 增加 note 并在 INFO 汇总里附注「端口/输入滤波大电容离 IC 较远属常见布局，请结合电容用途看 WARN」",
+      "feedback": "rules/plan_rules.json PLACE-DECAP-01.note；WARN 数量 12 检查中 3 ok / 9 超限如实保留"
+    },
+    {
+      "n": 5,
+      "finding": "蓝桥杯（253/253 焊盘）与 555（18/18 焊盘）的旧快照没有焊盘 x/y 与器件 bbox，路径点/禁布区/通道/扇出全按器件中心 ±50mil 名义占位，但输出里没有任何提示，容易被当成真实坐标",
+      "fix": "新增 DATA-APPROX-01 规则与提示：焊盘缺坐标按中心近似 → WARN（含 approx/total 焊盘数、nominal bbox 器件数）；usbhub 快照坐标完整不触发",
+      "feedback": "rules/plan_rules.json 新增 DATA-APPROX-01（带 source）；LAYER-PLAN-01/PLACE-DECAP-01 同步文案"
+    },
+    {
+      "n": 6,
+      "finding": "时钟 tips 的「（3W）」写死在代码里；电源 tips 对已上平面的主电源仍写「就近打孔接平面/内层」；CLI 写文件用默认换行在 Windows 出 CRLF，跨平台不能逐字节一致",
+      "fix": "3W 由 rules spacing≈2×width 条件输出；平面电源 tips 改为「主干由内层平面 IN2_5V0 配送，外层只留 ≥stub 短桩+过孔扇出」（stub 取 FANOUT-01）；plan/playbook 以 newline=\"\\n\" 写出（LF）",
+      "feedback": "数值全部从 rules.json / plan_rules.json 读取，代码不硬编码"
+    }
+  ],
+  "known_notes": [
+    "plan 是规划级近似（最近邻路径点、网格通道容量），不替代 W4 落笔与原生 DRC；steps/finish 固化 5 条收尾门禁",
+    "PLACE-DECAP-01 在 usbhub 仍有 9 条 WARN：C1 是 F1 后级输入大电容、C5–C12 是端口入口大电容，属布局事实，供下次改版参考",
+    "蓝桥杯板 4 条 crowded 均为名义占位下的大通道估算（焊盘坐标缺失，DATA-APPROX-01 已提示），落板前需补全坐标复核",
+    "555 2 层板 VCC 无内层平面 → 仍生成 Top route（12mil）；GND 4 个扇出过孔为名义值（快照缺 through 标记）"
+  ],
+  "reproduce": [
+    "python -m xianling plan examples/usbhub/rules.json --board examples/usbhub/board.json -o examples/usbhub/plan.json --emit-playbook examples/usbhub/playbook.json",
+    "python -m xianling plan examples/usbhub/rules.json --board examples/usbhub/board.json -o out/plan.json --emit-playbook out/playbook.json --dry-run",
+    "python -m xianling plan examples/usbhub/rules.json --board examples/usbhub/board.json -o out/plan_custom.json --phase-order clock,power,diff,analog,signal,ground",
+    "python -m xianling plan docs/evidence/rule-lanqiao-2026-12-30.json --board examples/board.json -o examples/plan.json --emit-playbook examples/playbook.json",
+    "python -m xianling plan docs/evidence/rule-555-2026-12-30.json --board examples/555/board.json -o out/plan_555.json --emit-playbook out/playbook_555.json",
+    "python scripts/validate_samples.py",
+    "python -m unittest discover -s tests"
+  ]
+}

@@ -1,0 +1,208 @@
+{
+ "schemaVersion": "plan-rules/0.1",
+ "note": "xianling plan 的规划规则与常量；与 rules/constraints.json 同纪律：每个数字都必须带 rule_id 与 source，不许在代码里硬编码。",
+ "rules": {
+  "PHASE-ORDER-01": {
+   "name": "默认布线优先级顺序",
+   "default": [
+    "power",
+    "clock",
+    "diff",
+    "analog",
+    "signal",
+    "ground"
+   ],
+   "classes": {
+    "power": [
+     "power"
+    ],
+    "clock": [
+     "clock"
+    ],
+    "diff": [
+     "diff",
+     "highspeed"
+    ],
+    "analog": [
+     "analog"
+    ],
+    "signal": [
+     "signal",
+     "other"
+    ],
+    "ground": [
+     "ground"
+    ]
+   },
+   "labels": {
+    "power": "大电流功率 / 电源回路",
+    "clock": "时钟 / 晶振",
+    "diff": "高速差分 / 高速信号",
+    "analog": "模拟敏感",
+    "signal": "普通 IO / 控制",
+    "ground": "地 / 测试点 / 铺铜"
+   },
+   "reasons": {
+    "power": "大电流/电源主干线宽最大、最先占通道，避免被细线堵死",
+    "clock": "时钟/晶振走最短最直，先于普通信号锁定路径",
+    "diff": "差分对同层并行紧耦合、等长，优先于单端信号",
+    "analog": "模拟敏感线远离数字/功率干扰源，优先独占通道",
+    "signal": "普通 IO / 控制线最后布，可换层或绕行",
+    "ground": "地以整板铺铜 + 扇出过孔收尾，不参与抢通道"
+   },
+   "source": "docs/能力分配.md §4.2；docs/能力分配.md §3（布线顺序：电源 → 时钟/晶振 → 高速/差分 → 模拟敏感 → 普通信号 → 地/铺铜）"
+  },
+  "LAYER-PLAN-01": {
+   "name": "层分配（按网络类 + 参考平面完整性）",
+   "four_layer": {
+    "route": 1,
+    "bottom": 2,
+    "plane_ground": 15,
+    "plane_power": 16,
+    "ground_pour_layers": [
+     15,
+     2
+    ],
+    "power_plane_priority": [
+     "+5V",
+     "+5V0",
+     "VCC",
+     "+3V3",
+     "3V3",
+     "VDD"
+    ],
+    "layer_roles": {
+     "1": "route: 差分 / 时钟 / 信号 / 非平面电源主干与扇出（外层微带，差分阻抗按外层算）；已分配内层平面的主电源只留短桩+过孔扇出",
+     "15": "plane: GND 整板平面（IN1_GND），差分/高速的完整参考平面，不分割",
+     "16": "plane: 主电源整板平面（IN2_5V0），不分割",
+     "2": "pour: GND 底铺铜（BOT_GND） + 借层短跳（差分换层 ≤1 段 / 电源绕槽区）"
+    }
+   },
+   "two_layer": {
+    "route": 1,
+    "bottom": 2,
+    "ground_pour_layers": [
+     2
+    ],
+    "layer_roles": {
+     "1": "route: 全部信号 / 电源主干与扇出",
+     "2": "pour: GND 底铺铜（参考平面靠底层铺铜，差分/时钟路径短且不跨分割）"
+    }
+   },
+   "source": "docs/pcb-routing-sop.md §1（Top–IN1 GND–IN2 +5V–Bottom；内层整板平面不分割）；EDA 层号约定 1=Top、2=Bottom、15=IN1、16=IN2（docs/cli-notes.md）"
+  },
+  "KEEPOUT-XTAL-01": {
+   "name": "晶振及负载电容下方禁走异网",
+   "kind": "component",
+   "action": "no_route",
+   "detect": {
+    "designator_prefix": [
+     "X",
+     "Y"
+    ],
+    "keywords": [
+     "晶振",
+     "XTAL",
+     "CRYSTAL"
+    ]
+   },
+   "margin_mil": 0,
+   "reason": "晶振下方走异网会引入时钟噪声耦合（时钟回路要短、下方净空）",
+   "source": "docs/能力分配.md §4.3 KEEPOUT-XTAL-01"
+  },
+  "KEEPOUT-IND-01": {
+   "name": "功率/降压电感下方去铜",
+   "kind": "component",
+   "action": "no_copper",
+   "detect": {
+    "designator_prefix": [
+     "L"
+    ],
+    "keywords": [
+     "功率电感",
+     "电感",
+     "INDUCTOR",
+     "IND"
+    ]
+   },
+   "margin_mil": 0,
+   "reason": "功率/降压电感下方去铜（顶层/底层铜皮挖空），防止开关磁场在铜皮里起涡流与耦合噪声",
+   "source": "docs/能力分配.md §4.3 KEEPOUT-IND-01"
+  },
+  "PLACE-DECAP-01": {
+   "name": "去耦电容紧贴 IC 电源脚",
+   "kind": "component",
+   "action": "keep_short",
+   "cap_prefix": [
+    "C"
+   ],
+   "ic_prefix": [
+    "U"
+   ],
+   "max_distance_mil": 150.0,
+   "recommended_max_mil": 100.0,
+   "reason": "去耦电容距 IC 电源脚 ≤150mil（推荐 50–100mil），超限在 tips 里给 WARN 提示",
+   "note": "该检查按最近的 IC 电源脚统一度量；端口/输入滤波大电容（保险丝后级、各 USB 口入口）离 IC 较远属常见布局，请结合电容用途看 WARN",
+   "source": "docs/能力分配.md §4.3 PLACE-DECAP-01"
+  },
+  "ROUTE-DIFF-01": {
+   "name": "差分对同层并行、等长",
+   "kind": "net_pair",
+   "action": "same_layer_equal_length",
+   "length_tolerance_mil": 10.0,
+   "max_vias_per_pair": 2,
+   "min_gap_mil": 6.0,
+   "reason": "差分对同层走线、间距 ≥6.0mil、P/N 折点对齐、等长 ≤10mil、每对 0~2 个换层孔（禁直角）",
+   "source": "docs/能力分配.md §4.3 ROUTE-DIFF-01；docs/pcb-routing-sop.md §3；EDA 差分规则 differentailPairLenTolerMax=0.254mm（≈10mil）"
+  },
+  "FANOUT-01": {
+   "name": "电源/地焊盘短桩扇出打孔",
+   "stub_mil": 30.0,
+   "reason": "SMD 焊盘先短直引出再打孔（无盘中孔），过孔落在焊盘铜外",
+   "source": "docs/pcb-routing-sop.md §1/§2（无盘中孔；电源/地短直出线到就近过孔，不绕长线）；30mil 为规划级短桩建议值，落板按实际通道调整"
+  },
+  "CHANNEL-EST-01": {
+   "name": "通道容量粗判",
+   "grid_mil": 25.0,
+   "nominal_comp_half_mil": 50.0,
+   "safety_spacing_mil": 6.0,
+   "tight_ratio": 0.75,
+   "crowded_ratio": 1.0,
+   "source": "网格占用 + 横截面容量粗判（线灵规划近似，非布线求解器）；6mil 取嘉立创免费工艺 Safe Spacing 默认值；器件缺 bbox 时按中心 ±50mil 名义占位（标注 nominal）"
+  },
+  "VIA-BUDGET-01": {
+   "name": "过孔预算",
+   "per_pad_classes": {
+    "power": 1,
+    "ground": 1
+   },
+   "diff_per_net": 1,
+   "signal_per_net": 1,
+   "signal_classes": [
+    "signal",
+    "clock",
+    "analog",
+    "other",
+    "highspeed"
+   ],
+   "reason": "电源/地每个 SMD 焊盘 1 个扇出过孔；差分每对 0~2 个（每网 1 个预算）；普通信号留 1 个换层余量，同层直连用 0",
+   "source": "docs/pcb-routing-sop.md §2/§3（电源/地短直出线扇出；差分每对 0~2 个过孔）；docs/能力分配.md §3（过孔预算）"
+  },
+  "DATA-APPROX-01": {
+   "name": "板快照近似度提示",
+   "reason": "板快照里焊盘缺 x/y 时按器件中心近似、器件缺 bbox 时按名义半宽占位；此情形下路径点/禁布区/通道/扇出均为规划级近似，落板前先补全坐标再复核",
+   "source": "schemas/board.schema.json（pads.x/y/w/h/through 与 bbox 均为可选字段）；scripts/collect_sample.py 早期快照不含焊盘坐标；缺 bbox 时占位半宽取 CHANNEL-EST-01.nominal_comp_half_mil"
+  },
+  "CHECK-GATE-01": {
+   "name": "收尾验证门禁",
+   "gates": [
+    "重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0",
+    "原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]",
+    "官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil",
+    "回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规",
+    "目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+   ],
+   "source": "docs/pcb-routing-sop.md §5 验证门禁 G1–G6"
+  }
+ }
+}

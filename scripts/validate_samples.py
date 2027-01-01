@@ -21,6 +21,11 @@ CASES = [
     ("examples/netlist.json", "schemas/netlist.schema.json"),
     ("examples/555/board.json", "schemas/board.schema.json"),
     ("examples/555/netlist.json", "schemas/netlist.schema.json"),
+    ("examples/usbhub/board.json", "schemas/board.schema.json"),
+    ("examples/plan.json", "schemas/plan.schema.json"),
+    ("examples/playbook.json", "schemas/playbook.schema.json"),
+    ("examples/usbhub/plan.json", "schemas/plan.schema.json"),
+    ("examples/usbhub/playbook.json", "schemas/playbook.schema.json"),
 ]
 
 
@@ -32,8 +37,10 @@ def schema_for(path: str) -> str:
         return "schemas/netlist.schema.json"
     if name in ("rules.json",):
         return "schemas/rules.schema.json"
-    if name in ("plan.json", "playbook.json"):
+    if name == "plan.json":
         return "schemas/plan.schema.json"
+    if name == "playbook.json":
+        return "schemas/playbook.schema.json"
     if name in ("journal.json",):
         return "schemas/journal.schema.json"
     raise SystemExit(f"无法为 {path} 推断 schema")

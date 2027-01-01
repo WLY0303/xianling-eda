@@ -1,0 +1,1896 @@
+{
+ "playbookVersion": "playbook/0.1",
+ "planVersion": "plan/0.2",
+ "project": "线灵USB拓展坞",
+ "rulesDigest": "sha256:4b4cd1048bef958a",
+ "boardDigest": "sha256:824ccb193fca8c0e",
+ "phaseOrder": [
+  "power",
+  "clock",
+  "diff",
+  "analog",
+  "signal",
+  "ground"
+ ],
+ "dryRun": {
+  "executed": false,
+  "note": "本文件是规划级命令序列：xianling plan --dry-run 只校验不落笔；真正落笔由 W4 xianling route 执行"
+ },
+ "ops": [
+  {
+   "seq": 1,
+   "step": 1,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 2192.4,
+    "y": 1110.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C1.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 2,
+   "step": 2,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 682.4,
+    "y": 480.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C10.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 3,
+   "step": 3,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 82.4,
+    "y": 410.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C11.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 4,
+   "step": 4,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 82.4,
+    "y": 480.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C12.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 5,
+   "step": 5,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1327.4,
+    "y": 1000.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C2.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 6,
+   "step": 6,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1882.4,
+    "y": 410.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C5.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 7,
+   "step": 7,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1882.4,
+    "y": 480.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C6.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 8,
+   "step": 8,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1282.4,
+    "y": 410.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C7.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 9,
+   "step": 9,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1282.4,
+    "y": 480.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C8.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 10,
+   "step": 10,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 682.4,
+    "y": 410.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "C9.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 11,
+   "step": 11,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 2336.9,
+    "y": 1020.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "F1.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 12,
+   "step": 12,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1820.3,
+    "y": 1000.0,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "R3.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 13,
+   "step": 13,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1335.0,
+    "y": 903.1,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "U1.11 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 14,
+   "step": 14,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1900.0,
+    "y": 835.2,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "U2.5 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 15,
+   "step": 15,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 2100.0,
+    "y": 364.8,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "U3.5 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 16,
+   "step": 16,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 1540.0,
+    "y": 424.8,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "U4.5 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 17,
+   "step": 17,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 940.0,
+    "y": 424.8,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "U5.5 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 18,
+   "step": 18,
+   "phase": "P0",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "+5V",
+    "x": 340.0,
+    "y": 424.8,
+    "hole_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "+5V",
+    "layer_from": 1,
+    "layer_to": 16
+   },
+   "note": "U6.5 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 19,
+   "step": 19,
+   "phase": "P0",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "VBUS_IN",
+    "layer": 1,
+    "x1": 2193.1,
+    "y1": 1020.0,
+    "x2": 2202.59,
+    "y2": 834.49,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "VBUS_IN",
+    "layer": 1,
+    "length_mil": 185.75
+   }
+  },
+  {
+   "seq": 20,
+   "step": 19,
+   "phase": "P0",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "VBUS_IN",
+    "layer": 1,
+    "x1": 2202.59,
+    "y1": 834.49,
+    "x2": 2202.6,
+    "y2": 645.51,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "VBUS_IN",
+    "layer": 1,
+    "length_mil": 188.98
+   }
+  },
+  {
+   "seq": 21,
+   "step": 20,
+   "phase": "P0",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "VDD18",
+    "layer": 1,
+    "x1": 1107.4,
+    "y1": 1000.0,
+    "x2": 1185.0,
+    "y2": 873.1,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "VDD18",
+    "layer": 1,
+    "length_mil": 148.75
+   }
+  },
+  {
+   "seq": 22,
+   "step": 21,
+   "phase": "P0",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "VDD33",
+    "layer": 1,
+    "x1": 1232.4,
+    "y1": 1000.0,
+    "x2": 1235.0,
+    "y2": 873.1,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "VDD33",
+    "layer": 1,
+    "length_mil": 126.93
+   }
+  },
+  {
+   "seq": 23,
+   "step": 22,
+   "phase": "P1",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "OSC_IN",
+    "layer": 1,
+    "x1": 936.7,
+    "y1": 966.5,
+    "x2": 1085.0,
+    "y2": 873.1,
+    "width_mil": 6.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "OSC_IN",
+    "layer": 1,
+    "length_mil": 175.26
+   }
+  },
+  {
+   "seq": 24,
+   "step": 23,
+   "phase": "P1",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "OSC_OUT",
+    "layer": 1,
+    "x1": 1023.3,
+    "y1": 1033.5,
+    "x2": 1135.0,
+    "y2": 873.1,
+    "width_mil": 6.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "OSC_OUT",
+    "layer": 1,
+    "length_mil": 195.46
+   }
+  },
+  {
+   "seq": 25,
+   "step": 24,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DP",
+    "layer": 1,
+    "x1": 1385.0,
+    "y1": 873.1,
+    "x2": 1862.6,
+    "y2": 805.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DP",
+    "layer": 1,
+    "length_mil": 482.4
+   }
+  },
+  {
+   "seq": 26,
+   "step": 24,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DP",
+    "layer": 1,
+    "x1": 1862.6,
+    "y1": 805.2,
+    "x2": 1862.6,
+    "y2": 714.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DP",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 27,
+   "step": 24,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DP",
+    "layer": 1,
+    "x1": 1862.6,
+    "y1": 714.8,
+    "x2": 2202.6,
+    "y2": 730.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DP",
+    "layer": 1,
+    "length_mil": 340.35
+   }
+  },
+  {
+   "seq": 28,
+   "step": 24,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DP",
+    "layer": 1,
+    "x1": 2202.6,
+    "y1": 730.2,
+    "x2": 2202.6,
+    "y2": 769.5,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DP",
+    "layer": 1,
+    "length_mil": 39.3
+   }
+  },
+  {
+   "seq": 29,
+   "step": 25,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DN",
+    "layer": 1,
+    "x1": 1435.0,
+    "y1": 873.1,
+    "x2": 1937.4,
+    "y2": 805.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DN",
+    "layer": 1,
+    "length_mil": 506.97
+   }
+  },
+  {
+   "seq": 30,
+   "step": 25,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DN",
+    "layer": 1,
+    "x1": 1937.4,
+    "y1": 805.2,
+    "x2": 1937.4,
+    "y2": 714.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DN",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 31,
+   "step": 25,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DN",
+    "layer": 1,
+    "x1": 1937.4,
+    "y1": 714.8,
+    "x2": 2202.6,
+    "y2": 710.5,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DN",
+    "layer": 1,
+    "length_mil": 265.23
+   }
+  },
+  {
+   "seq": 32,
+   "step": 25,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB_DN",
+    "layer": 1,
+    "x1": 2202.6,
+    "y1": 710.5,
+    "x2": 2202.6,
+    "y2": 749.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB_DN",
+    "layer": 1,
+    "length_mil": 39.3
+   }
+  },
+  {
+   "seq": 33,
+   "step": 26,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB1_DP",
+    "layer": 1,
+    "x1": 1435.0,
+    "y1": 646.9,
+    "x2": 2137.4,
+    "y2": 485.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB1_DP",
+    "layer": 1,
+    "length_mil": 720.77
+   }
+  },
+  {
+   "seq": 34,
+   "step": 26,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB1_DP",
+    "layer": 1,
+    "x1": 2137.4,
+    "y1": 485.2,
+    "x2": 2137.4,
+    "y2": 394.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB1_DP",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 35,
+   "step": 26,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB1_DP",
+    "layer": 1,
+    "x1": 2137.4,
+    "y1": 394.8,
+    "x2": 2179.4,
+    "y2": 227.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB1_DP",
+    "layer": 1,
+    "length_mil": 172.78
+   }
+  },
+  {
+   "seq": 36,
+   "step": 27,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB1_DN",
+    "layer": 1,
+    "x1": 1385.0,
+    "y1": 646.9,
+    "x2": 2062.6,
+    "y2": 485.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB1_DN",
+    "layer": 1,
+    "length_mil": 696.63
+   }
+  },
+  {
+   "seq": 37,
+   "step": 27,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB1_DN",
+    "layer": 1,
+    "x1": 2062.6,
+    "y1": 485.2,
+    "x2": 2062.6,
+    "y2": 394.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB1_DN",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 38,
+   "step": 27,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB1_DN",
+    "layer": 1,
+    "x1": 2062.6,
+    "y1": 394.8,
+    "x2": 2100.6,
+    "y2": 227.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB1_DN",
+    "layer": 1,
+    "length_mil": 171.85
+   }
+  },
+  {
+   "seq": 39,
+   "step": 28,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB2_DP",
+    "layer": 1,
+    "x1": 1335.0,
+    "y1": 646.9,
+    "x2": 1577.4,
+    "y2": 545.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB2_DP",
+    "layer": 1,
+    "length_mil": 262.87
+   }
+  },
+  {
+   "seq": 40,
+   "step": 28,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB2_DP",
+    "layer": 1,
+    "x1": 1577.4,
+    "y1": 545.2,
+    "x2": 1577.4,
+    "y2": 454.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB2_DP",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 41,
+   "step": 28,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB2_DP",
+    "layer": 1,
+    "x1": 1577.4,
+    "y1": 454.8,
+    "x2": 1579.4,
+    "y2": 227.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB2_DP",
+    "layer": 1,
+    "length_mil": 227.61
+   }
+  },
+  {
+   "seq": 42,
+   "step": 29,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB2_DN",
+    "layer": 1,
+    "x1": 1285.0,
+    "y1": 646.9,
+    "x2": 1502.6,
+    "y2": 545.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB2_DN",
+    "layer": 1,
+    "length_mil": 240.19
+   }
+  },
+  {
+   "seq": 43,
+   "step": 29,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB2_DN",
+    "layer": 1,
+    "x1": 1502.6,
+    "y1": 545.2,
+    "x2": 1502.6,
+    "y2": 454.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB2_DN",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 44,
+   "step": 29,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB2_DN",
+    "layer": 1,
+    "x1": 1502.6,
+    "y1": 454.8,
+    "x2": 1500.6,
+    "y2": 227.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB2_DN",
+    "layer": 1,
+    "length_mil": 227.61
+   }
+  },
+  {
+   "seq": 45,
+   "step": 30,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB3_DP",
+    "layer": 1,
+    "x1": 977.4,
+    "y1": 454.8,
+    "x2": 977.4,
+    "y2": 545.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB3_DP",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 46,
+   "step": 30,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB3_DP",
+    "layer": 1,
+    "x1": 977.4,
+    "y1": 545.2,
+    "x2": 1235.0,
+    "y2": 646.9,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB3_DP",
+    "layer": 1,
+    "length_mil": 276.95
+   }
+  },
+  {
+   "seq": 47,
+   "step": 30,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB3_DP",
+    "layer": 1,
+    "x1": 1235.0,
+    "y1": 646.9,
+    "x2": 979.4,
+    "y2": 227.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB3_DP",
+    "layer": 1,
+    "length_mil": 491.41
+   }
+  },
+  {
+   "seq": 48,
+   "step": 31,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB3_DN",
+    "layer": 1,
+    "x1": 900.6,
+    "y1": 227.2,
+    "x2": 902.6,
+    "y2": 454.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB3_DN",
+    "layer": 1,
+    "length_mil": 227.61
+   }
+  },
+  {
+   "seq": 49,
+   "step": 31,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB3_DN",
+    "layer": 1,
+    "x1": 902.6,
+    "y1": 454.8,
+    "x2": 902.6,
+    "y2": 545.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB3_DN",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 50,
+   "step": 31,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB3_DN",
+    "layer": 1,
+    "x1": 902.6,
+    "y1": 545.2,
+    "x2": 1185.0,
+    "y2": 646.9,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB3_DN",
+    "layer": 1,
+    "length_mil": 300.15
+   }
+  },
+  {
+   "seq": 51,
+   "step": 32,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB4_DP",
+    "layer": 1,
+    "x1": 377.4,
+    "y1": 454.8,
+    "x2": 377.4,
+    "y2": 545.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB4_DP",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 52,
+   "step": 32,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB4_DP",
+    "layer": 1,
+    "x1": 377.4,
+    "y1": 545.2,
+    "x2": 379.4,
+    "y2": 227.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB4_DP",
+    "layer": 1,
+    "length_mil": 318.01
+   }
+  },
+  {
+   "seq": 53,
+   "step": 32,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB4_DP",
+    "layer": 1,
+    "x1": 379.4,
+    "y1": 227.2,
+    "x2": 1135.0,
+    "y2": 646.9,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB4_DP",
+    "layer": 1,
+    "length_mil": 864.34
+   }
+  },
+  {
+   "seq": 54,
+   "step": 33,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB4_DN",
+    "layer": 1,
+    "x1": 300.6,
+    "y1": 227.2,
+    "x2": 302.6,
+    "y2": 454.8,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB4_DN",
+    "layer": 1,
+    "length_mil": 227.61
+   }
+  },
+  {
+   "seq": 55,
+   "step": 33,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB4_DN",
+    "layer": 1,
+    "x1": 302.6,
+    "y1": 454.8,
+    "x2": 302.6,
+    "y2": 545.2,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB4_DN",
+    "layer": 1,
+    "length_mil": 90.4
+   }
+  },
+  {
+   "seq": 56,
+   "step": 33,
+   "phase": "P2",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "USB4_DN",
+    "layer": 1,
+    "x1": 302.6,
+    "y1": 545.2,
+    "x2": 1085.0,
+    "y2": 646.9,
+    "width_mil": 5.8,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "USB4_DN",
+    "layer": 1,
+    "length_mil": 788.98
+   }
+  },
+  {
+   "seq": 57,
+   "step": 34,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "CC1",
+    "layer": 1,
+    "x1": 2105.0,
+    "y1": 610.3,
+    "x2": 2202.6,
+    "y2": 690.8,
+    "width_mil": 6.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "CC1",
+    "layer": 1,
+    "length_mil": 126.51
+   }
+  },
+  {
+   "seq": 58,
+   "step": 35,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "CC2",
+    "layer": 1,
+    "x1": 2105.0,
+    "y1": 830.3,
+    "x2": 2202.6,
+    "y2": 808.9,
+    "width_mil": 6.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "CC2",
+    "layer": 1,
+    "length_mil": 99.92
+   }
+  },
+  {
+   "seq": 59,
+   "step": 36,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "PWR_LED",
+    "layer": 1,
+    "x1": 1909.7,
+    "y1": 1000.0,
+    "x2": 2036.5,
+    "y2": 1000.1,
+    "width_mil": 6.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "PWR_LED",
+    "layer": 1,
+    "length_mil": 126.8
+   }
+  },
+  {
+   "seq": 60,
+   "step": 37,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 2307.6,
+    "y": 1110.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C1.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 61,
+   "step": 38,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 797.6,
+    "y": 480.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C10.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 62,
+   "step": 39,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 197.6,
+    "y": 410.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C11.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 63,
+   "step": 40,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 197.6,
+    "y": 480.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C12.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 64,
+   "step": 41,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1442.6,
+    "y": 1000.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C2.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 65,
+   "step": 42,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1317.6,
+    "y": 1000.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C3.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 66,
+   "step": 43,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1192.6,
+    "y": 1000.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C4.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 67,
+   "step": 44,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1997.6,
+    "y": 410.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C5.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 68,
+   "step": 45,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1997.6,
+    "y": 480.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C6.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 69,
+   "step": 46,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1397.6,
+    "y": 410.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C7.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 70,
+   "step": 47,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1397.6,
+    "y": 480.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C8.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 71,
+   "step": 48,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 797.6,
+    "y": 410.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "C9.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 72,
+   "step": 49,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1943.5,
+    "y": 999.9,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "LED1.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 73,
+   "step": 50,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 2105.0,
+    "y": 699.7,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "R1.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 74,
+   "step": 51,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 2105.0,
+    "y": 919.7,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "R2.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 75,
+   "step": 52,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1285.0,
+    "y": 903.1,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "U1.12 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 76,
+   "step": 53,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1900.0,
+    "y": 684.8,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "U2.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 77,
+   "step": 54,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 2100.0,
+    "y": 515.2,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "U3.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 78,
+   "step": 55,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1540.0,
+    "y": 575.2,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "U4.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 79,
+   "step": 56,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 940.0,
+    "y": 575.2,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "U5.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 80,
+   "step": 57,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 340.0,
+    "y": 575.2,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "U6.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 81,
+   "step": 58,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1053.3,
+    "y": 966.5,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "Y1.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 82,
+   "step": 59,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 906.7,
+    "y": 1033.5,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 15
+   },
+   "note": "Y1.4 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 83,
+   "step": 60,
+   "phase": "P5",
+   "command": "pcb_PrimitivePour.create",
+   "args": {
+    "net": "GND",
+    "layer": 15,
+    "name": "IN1_GND",
+    "role": "plane",
+    "boundary": [
+     0.0,
+     0.0,
+     2450.0,
+     1170.0
+    ],
+    "outline_polygon": {
+     "polygon": [
+      50,
+      0,
+      "L",
+      0,
+      50,
+      0,
+      1120,
+      50,
+      1170,
+      2400,
+      1170,
+      2450,
+      1120,
+      2450,
+      50,
+      2400,
+      0,
+      50,
+      0
+     ]
+    }
+   },
+   "expect": {
+    "primitive": "pour",
+    "net": "GND",
+    "layer": 15
+   }
+  },
+  {
+   "seq": 84,
+   "step": 61,
+   "phase": "P5",
+   "command": "pcb_PrimitivePour.create",
+   "args": {
+    "net": "+5V",
+    "layer": 16,
+    "name": "IN2_5V0",
+    "role": "plane",
+    "boundary": [
+     0.0,
+     0.0,
+     2450.0,
+     1170.0
+    ],
+    "outline_polygon": {
+     "polygon": [
+      50,
+      0,
+      "L",
+      0,
+      50,
+      0,
+      1120,
+      50,
+      1170,
+      2400,
+      1170,
+      2450,
+      1120,
+      2450,
+      50,
+      2400,
+      0,
+      50,
+      0
+     ]
+    }
+   },
+   "expect": {
+    "primitive": "pour",
+    "net": "+5V",
+    "layer": 16
+   }
+  },
+  {
+   "seq": 85,
+   "step": 62,
+   "phase": "P5",
+   "command": "pcb_PrimitivePour.create",
+   "args": {
+    "net": "GND",
+    "layer": 2,
+    "name": "BOT_GND",
+    "role": "pour",
+    "boundary": [
+     0.0,
+     0.0,
+     2450.0,
+     1170.0
+    ],
+    "outline_polygon": {
+     "polygon": [
+      50,
+      0,
+      "L",
+      0,
+      50,
+      0,
+      1120,
+      50,
+      1170,
+      2400,
+      1170,
+      2450,
+      1120,
+      2450,
+      50,
+      2400,
+      0,
+      50,
+      0
+     ]
+    }
+   },
+   "expect": {
+    "primitive": "pour",
+    "net": "GND",
+    "layer": 2
+   }
+  },
+  {
+   "seq": 86,
+   "step": 63,
+   "phase": "P5",
+   "command": "pcb_Document.save",
+   "args": {},
+   "note": "保存后按 gates 顺序验证：startCalculatingRatline → getRatlines().total==0 → pcb_Drc.check → getNetLength → 回读 dump"
+  }
+ ],
+ "gates": [
+  "重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0",
+  "原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]",
+  "官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil",
+  "回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规",
+  "目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+ ]
+}
