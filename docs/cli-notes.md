@@ -377,3 +377,35 @@ format   (validate)
 - **DRC 返回**：无违规 `pcb_Drc.check(true,false,true)` 返回 `[]`；有违规返回数组（每项 `{errorType, ruleName, obj1:{typeName, suffix}, net, explanation:{str}, ...}`），本次铺铜未连通时 5 项全是 `Common | {obj1} is disconnected from other objects of the same network | SMD Pad(GND): C2_2 / TH Pad(GND): U1_1 / Via(GND): e8/e9/e10`。
 - **飞线**：`await eda.pcb_Document.startCalculatingRatline()` 后等待再 `getRatlines({limit: 1..1000})` → `{total, items, hasMore}`；改过板框/铺铜后必须重算再读，否则可能是旧缓存。
 - **铺铜/删铜后的 id**：本次真实落线 35 段 / 3 过孔 / 1 铺铜全程无交点切段（resplit 0、39↔39）；若同网 T 接会改写 id，以 `getAll()` 回读的 primitiveId 集合为准。
+
+## 17. W4.5 `boards` / `snap` / `reuse`：工程树、找板、批量移植实测（2027-01-01，lceda-pro 4.1.148）
+
+### 17.1 工程树 / 找板
+
+- `eda.dmt_Project.getCurrentProjectInfo()` → `{itemType, uuid, friendlyName, name, teamUuid, folderUuid, description, data[], collaborationMode}`；`data[]` 每项是 `{itemType:'Board', name, schematic{itemType:'CBB Schematic', name, uuid, page[{itemType:'Schematic Page', uuid, name, showTitleBlock, titleBlockData}]}, pcb{itemType:'PCB', name, uuid, parentBoardName, parentProjectUuid}, parentProjectUuid}`。
+  - **板条目没有 `uuid` 字段**（只有 板名 / 原理图 / PCB / parentProjectUuid）；板 uuid 只有 `dmt_Board.getCurrentBoardInfo()` 给（当前板 `uuid`）。所以列表里其它板的 `boardUuid` 只能留空（不猜）。
+  - **刚 `open --path` 后立刻调 `getCurrentProjectInfo()` 可能是 `undefined` 或 `data:null`**，要轮询（实测约 0.5~7.5s 后 `data.length=2`），且首次调用可能直接抛错 → 轮询体每次 `try/catch`。
+  - `data[i].name` 里板名不带斜杠；工程 `name` 会带斜杠（`/四层板`），请用 `friendlyName` 展示、`uuid` 判定。
+- `eda.dmt_Pcb.getAllPcbsInfo()` → `[{itemType:'PCB', uuid, name, parentBoardName, parentProjectUuid}]`（用 `parentBoardName` 把 PCB 归到板）；`getCurrentPcbInfo()` → 当前聚焦的 PCB（`{uuid, name, parentBoardName}`）；`getCurrentBoardInfo()` → 当前聚焦的板。
+- 实测（`D:/PCB/蓝桥杯模拟题/四层板.eprj2`，2 块板）：板「梁山」→ 原理图 `Schematic`(2 页 core/interface) + PCB `PCB`(uuid `89309c6f9fe72039`)；板「线灵梁山」→ 原理图 `Schematic_1`(2 页) + PCB `PCB_1`(uuid `b0bfb007d6f44a5e`，当前聚焦)。**同一工程两块板：`梁山` 已布 1187 线/295 孔/16 铺铜；`线灵梁山` 0 线 0 孔 0 铺铜、85 器件全在板框外堆放。**
+- 选板规则（`xianling/project.py::select_board`）：`--board`/`--pcb` 精确→唯一子串；两者同给必须指向同一块板；都不给取**当前聚焦板**，没有聚焦且只有一块板才用它；多板无聚焦 → 报错列候选（不默默挑第一块）；没挂 PCB 的板 / 游离 PCB 都报错并说明。
+
+### 17.2 器件搬运 / 焊盘几何
+
+- `eda.pcb_PrimitiveComponent.modify(id, {x, y, rotation, layer})`：**可以**带 `layer` 翻面（1=Top / 2=Bottom）。**一次 invoke 里循环 85 个 modify 约 0.9~1.9s**；回读要 `getAll()` 再取 `getState_X/Y/Rotation/Layer`（返回值不保证反映合并结果）。
+- 搬完后验证焊盘：`pcb_PrimitivePad.getAll()` 的 `getState_Pad()` 有 `['RECT',w,h,rot]` / `['OVAL',w,h,rot]` / `['ELLIPSE',w,h,rot]` / `['POLYGON',[x0,y0,'L',x1,y1,...]]`（POLYGON 里混着字符串 `'L'`，解析要跳过非数值再两两成点）；`getState_Hole()` 为 `['ROUND', d]` / `['SLOT', a, b]` / null（**SLOT=槽孔通孔焊盘**，H1–H4 与 CARD1 用）。焊盘 `id` 前缀 = 器件 primitiveId（可按前缀归属）。
+- **镜像封装坑**：同工程「梁山」的 `R22`/`R23` 用的是板内自制 footprint（`89309c6f9fe72039_…`，`props.Footprint` 带板 uuid 前缀），其两个焊盘与目标板标准 0402 的焊盘编号左右相反：按参照 `rotation=180°` 落位后，中心坐标一致但 `GND` 落在 +17mil 侧（参照在 −17mil 侧）→ 按 `(x,y,net)` 焊盘集比对不一致。对这种「同封装、焊盘网相反」的器件再转 180° 即对齐（2 脚对称封装可直接这么修；非对称封装不能乱转，必须报出来人工看）。实跑 85 器件中恰好 2 个（R22/R23），修正后 85/85 一致。
+
+### 17.3 网表 / 铺铜读取 / 批量落笔
+
+- `pcb_Net.getNetlist()`：刚 open 的会话里返回**字符串**（约 236KB 的 JSON，`components{props{Designator,Footprint,Supplier Footprint,...}, pinInfoMap{脚号:{name,net,...}}}`）；**会话里切过文档（`openDocument` 到另一块板）后，它返回长度为 2 的数组**：`[上一个文档的 JSON 串, 当前文档的 JSON 串]`（实测 236492/236673 字符，直接 `join` 不是合法 JSON）→ 取**最后一份**（`JS_NETLIST` 已处理，并按 `typeof` 兜底转字符串）。
+- 铺铜读取（移植用）：`pcb_PrimitivePour.getAll()` 逐块 `getState_PrimitiveId / getState_Net / getState_Layer / getState_PourName / getState_PourFillMethod('solid') / getState_PreserveSilos(false) / getState_PourPriority(0..15) / getState_LineWidth(0.2) / getState_ComplexPolygon()` → `{polygon:[x0,y0,'L',x1,y1,...]}`（**纯折线，没有 'ARC'**）；16 块（GND 8 / 3V3 2 / 5V 3 / 5V_DAP 2 / VBAT 1 / $1N98537 1，Top 15 + Bottom 1）。
+- 铺铜创建：`pcb_PrimitivePour.create(net, layer, poly, 'solid', false, name, prio, width, false)` 参数含义与 doc 一致（`pcb_MathPolygon.createPolygon(polygon)` 包装）；**全部建完后调一次 `rebuildAllCopperRegions()`**（16 块一次 1.6s），文档提醒「画布会按同层重排优先级，名称/优先级/线宽以 `getState_*` 回读为准」。
+- 批量建线：在**一次 invoke 里 `for` 循环 `await eda.pcb_PrimitiveLine.create(net, layer, x1, y1, x2, y2, width, false)`** 完全可行且快：**1187 条 / 20 批（60 条一批）共 19.1s，0 失败**；295 个过孔一次 invoke 1.3s。每次调用内部不做 before/after 快照（批量模式），落笔后再整体回读。
+- **创建时画布会吸附/合并端点**：目标板 1187 条建完画布是 **1170 条**（同网共线被合并、交点被切段），且 6 个网络出现 ≤4.7mil 的端点吸附（如 `LCD_SDA` 竖线 x 545.0→544.9、端点 y 4024.65→4023.3；`LCD_G3` 起点 434.05→438.7 / 3347.7→3348.5；`PB1` 端点 3172.8→3171.4）。结果：逐段完全相同 1152/1187、逐网总长差异 6 处、双向覆盖率 19323/19402（99.6%）。**结论：批量重建几何时不能按「段数相同」断言一致，要比逐段集合 + 逐网总长 + 双向覆盖，并把吸附差异如实写进报告。**
+- 保存：`save()` 后关闭/重开核对：目标板 85 器件 / 1170 线 / 295 孔 / 16 铺铜，落盘持久化 OK。`--session` 复用用户已开会话时 `attach` 不关闭会话、`open_project` 才 `session close --destroy`。
+
+### 17.4 参照板基线（重要负面事实）
+
+- 「梁山」PCB 自己**不是一块过检的完成板**：飞线 **204**、`pcb_Drc.check(true,false,true)` **611** 条（14 类：Clearance Error/Track to Track 85、SMD Pad to Track 9、SMD Pad to SMD Pad 1、Track to Via 103、Hole to Track 43、SMD Pad to Via 7、Hole to SMD Pad 1、Via to Via 6、Differential Pair 1；Connection Error/Plane Zone 22、SMD Pad 183、Via 117、TH Pad 27、Track 6）。它只布了 Top/Bottom 两层（`line layer` 1 与 2；4 层叠层里内层没有走线），线宽 5.5/6/10/15/20mil，过孔 7.8/17.8（269 个）与 12/24（26 个）。
+- 移植后的「线灵梁山」门禁 = **飞线 204 / DRC 607**（13 类：Via to Via 7、Plane Zone 18、无 Differential Pair 1）——与参照板**同状态**（差 4 条来自 6 个网络吸附与铺铜重建）。**复用不会让板子变得比参照板更好；要过检还得继续布线/修间距（下一步工作）。**

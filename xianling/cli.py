@@ -74,9 +74,10 @@ def _build_parser() -> argparse.ArgumentParser:
     rt = sub.add_parser("route", help="辅助布线：plan.json → 逐段落笔（每步回读/账本/回退重试/续跑）+ 收尾门禁")
     rt.add_argument("plan", help="plan.json")
     rt.add_argument("--rules", help="rules.json（按网络类取线宽/差分过孔；与 plan.rulesDigest 核对）")
-    rt.add_argument("--project", help=".eprj3 工程路径（打开 headless 会话执行；实验请用临时副本）")
+    rt.add_argument("--project", help="工程文件 .eprj3/.eprj2 或包含它的目录（打开 headless 会话执行；实验请用临时副本）")
     rt.add_argument("--session", help="复用已打开的会话 id（与 --project 二选一；不关闭用户会话）")
-    rt.add_argument("--pcb", help="工程内 PCB 名称（默认第一块）")
+    rt.add_argument("--board", help="工程里的板名（如「线灵梁山」，多块板时用；默认当前聚焦的板 / 仅一块板时唯一板）")
+    rt.add_argument("--pcb", help="工程内 PCB 文档名（与 --board 二选一；两者都给须指向同一块板）")
     rt.add_argument("--paths", metavar="PATH", help="落板级路径点覆盖 JSON（人工微调 waypoints/vias，按步序号）")
     rt.add_argument("-o", "--out", default="journal.json", help="输出账本 journal.json")
     rt.add_argument("--resume", action="store_true", help="从 --out 账本续跑（先核对画布与账本一致，再从下一步继续）")
@@ -102,6 +103,40 @@ def _build_parser() -> argparse.ArgumentParser:
     ck.add_argument("--json", action="store_true", help="输出 JSON")
     ck.add_argument("-o", "--out", metavar="PATH", help="把校验报告写到该 JSON 文件")
     ck.set_defaults(phase="阶段 4 / W4")
+
+    # boards —— 已有工程：找板（工程树里的板子 → 原理图 / PCB 文档）
+    bd = sub.add_parser("boards", help="找板：列出已有工程里的板子（板名 → 原理图 / PCB 文档 / 当前聚焦板）")
+    bd.add_argument("project", nargs="?", help="工程文件 .eprj3/.eprj2 或包含它的目录（与 --session 二选一）")
+    bd.add_argument("--session", help="已打开的 EDA 会话 id（只读，不切换你正在看的文档）")
+    bd.add_argument("--json", action="store_true", help="输出 JSON（boards/0.1）")
+    bd.add_argument("--cli", help="lceda-pro 可执行文件路径（默认自动探测）")
+    bd.set_defaults(phase="阶段 4+ / 已有工程")
+
+    # snap —— 已有工程：读板快照 + 网表（给 rule/plan/check/route 用）
+    sn = sub.add_parser("snap", help="读板：从已有工程/会话导出 board.json + netlist.json（找板 → 读快照）")
+    sn.add_argument("--project", help="工程文件或目录（headless 临时打开，用完即关）")
+    sn.add_argument("--session", help="已打开的会话 id（不关闭；需要时切到目标板）")
+    sn.add_argument("--board", help="板名（多块板时用；默认当前聚焦的板 / 唯一板）")
+    sn.add_argument("--pcb", help="PCB 文档名（与 --board 二选一）")
+    sn.add_argument("-o", "--out", default="board.json", help="板快照输出路径（默认 board.json）")
+    sn.add_argument("--netlist", metavar="PATH", help="网表输出路径（pcb_Net.getNetlist；给 --rule 用）")
+    sn.add_argument("--cli", help="lceda-pro 可执行文件路径（默认自动探测）")
+    sn.set_defaults(phase="阶段 4+ / 已有工程")
+
+    # reuse —— 已有工程：复用同工程参照板（逐脚同网表）的摆放 + 走线 + 过孔 + 铺铜
+    ru = sub.add_parser("reuse", help="复用：同工程里有逐脚同网表的参照板 → 把它的摆放/走线/过孔/铺铜移植到目标板（默认只校验，--apply 才落笔）")
+    ru.add_argument("--project", help="工程文件或目录（headless 临时打开，用完即关）")
+    ru.add_argument("--session", help="已打开的会话 id（不关闭；会切到参照板读取再切回目标板）")
+    ru.add_argument("--board", help="目标板名（默认当前聚焦的板 / 唯一板）")
+    ru.add_argument("--pcb", help="目标 PCB 文档名（与 --board 二选一）")
+    ru.add_argument("--from", dest="from_ref", metavar="REF", help="参照板：板名或 PCB 文档名（不给则自动在同工程其它板里找“逐脚同网表且有铜”的）")
+    ru.add_argument("--apply", action="store_true", help="真正落笔（默认只校验 + 打印计划，不改画布）")
+    ru.add_argument("--clean", action="store_true", help="目标板已有铜时先删后建（清理目标板现有走线/过孔/铺铜；需配合 --apply）")
+    ru.add_argument("--chunk", type=int, default=60, help="批量建线每批条数（默认 60）")
+    ru.add_argument("--report", metavar="PATH", help="复用报告 JSON 输出路径")
+    ru.add_argument("--json", action="store_true", help="把报告 JSON 打印到 stdout")
+    ru.add_argument("--cli", help="lceda-pro 可执行文件路径（默认自动探测）")
+    ru.set_defaults(phase="阶段 4+ / 已有工程")
 
     # mcp（独立协议适配层，转发到上面四个子命令）
     mc = sub.add_parser("mcp", help="MCP 服务：把 rule/plan/route/check 暴露给 AI 工具（对话改板）")
@@ -410,20 +445,27 @@ def _cmd_route(args: argparse.Namespace) -> int:
 
         if args.project or args.session:
             from .eda import Cli, EdaError, EdaSession, resolve_cli
+            from .project import ProjectError, locate_project
             exe = resolve_cli(cli_path)
             if not exe:
                 print("xianling route: 找不到 lceda-pro 可执行文件，请用 --cli 指定", file=sys.stderr)
                 return 2
             cli = Cli(exe)
             try:
-                session = (EdaSession.open_project(cli, args.project, pcb=args.pcb) if args.project
-                           else EdaSession.attach(cli, args.session, pcb=args.pcb))
+                if args.project:
+                    session = EdaSession.open_project(cli, locate_project(args.project), pcb=args.pcb, board=args.board)
+                else:
+                    session = EdaSession.attach(cli, args.session, pcb=args.pcb, board=args.board)
+            except ProjectError as e:
+                print(f"xianling route: 找板失败：{e}", file=sys.stderr)
+                return 2
             except EdaError as e:
                 print(f"xianling route: 打开工程/会话失败：{e}", file=sys.stderr)
                 return 1
             backend = EdaBackend(session)
             mode = "eda"
-            where = args.project or f"session:{args.session}"
+            where = (f"板「{session.board_name}」/ PCB「{session.pcb_name}」 @ {args.project}" if args.project
+                     else f"板「{session.board_name}」/ PCB「{session.pcb_name}」 @ session:{args.session}")
         else:
             backend = SimBackend()
             mode = "sim"
@@ -493,6 +535,175 @@ def _cmd_route(args: argparse.Namespace) -> int:
     return 1
 
 
+def _cmd_boards(args: argparse.Namespace) -> int:
+    """找板：列出一个已有工程（或已开会话）里的板子：板名 → 原理图 / PCB 文档 / 当前聚焦板。"""
+    from .eda import Cli, EdaError, EdaSession, resolve_cli
+    from .project import ProjectError, listing_text, locate_project
+
+    if args.project and args.session:
+        print("xianling boards: 工程路径与 --session 只能二选一", file=sys.stderr)
+        return 2
+    if not args.project and not args.session:
+        print("xianling boards: 需要给工程路径（.eprj3/.eprj2 或目录）或 --session <id>", file=sys.stderr)
+        return 2
+    exe = resolve_cli(args.cli)
+    if not exe:
+        print("xianling boards: 找不到 lceda-pro 可执行文件，请用 --cli 指定", file=sys.stderr)
+        return 2
+    cli = Cli(exe)
+    tmp_session = None
+    try:
+        if args.session:
+            listing = EdaSession.probe_listing(cli, args.session)
+        else:
+            project = locate_project(args.project)
+            doc = cli.raw("doctor", timeout=40)
+            val = doc.get("value", {}) if doc.get("ok") else {}
+            if not (doc.get("ok") and val.get("connected") and val.get("versionMatch")):
+                raise EdaError(f"客户端桥未就绪：connected={val.get('connected')} versionMatch={val.get('versionMatch')}")
+            env = cli.raw("open", "--path", project, "--headless", "true", timeout=300)
+            if not env.get("ok"):
+                raise EdaError(f"open 失败：{json.dumps(env, ensure_ascii=False)[:300]}")
+            tmp_session = env["value"]["sessionId"]
+            listing = EdaSession.probe_listing(cli, tmp_session)
+    except ProjectError as e:
+        print(f"xianling boards: {e}", file=sys.stderr)
+        return 2
+    except EdaError as e:
+        print(f"xianling boards: {e}", file=sys.stderr)
+        return 1
+    finally:
+        if tmp_session:
+            try:
+                cli.raw("session", "close", "--session", tmp_session, "--destroy", timeout=60)
+            except Exception:
+                pass
+        cli.close()
+    if args.json:
+        print(json.dumps(listing, ensure_ascii=False, indent=1))
+    else:
+        print(listing_text(listing))
+    return 0
+
+
+def _cmd_snap(args: argparse.Namespace) -> int:
+    """读板：从已有工程/会话导出板快照 board.json（+ 可选网表 netlist.json）。"""
+    from datetime import datetime
+
+    from .eda import Cli, EdaError, EdaSession, resolve_cli
+    from .project import ProjectError, locate_project
+
+    if bool(args.project) == bool(args.session):
+        print("xianling snap: --project 与 --session 必须给一个且只给一个", file=sys.stderr)
+        return 2
+    exe = resolve_cli(args.cli)
+    if not exe:
+        print("xianling snap: 找不到 lceda-pro 可执行文件，请用 --cli 指定", file=sys.stderr)
+        return 2
+    cli = Cli(exe)
+    session = None
+    proj_file = ""
+    try:
+        if args.project:
+            proj_file = locate_project(args.project)
+            session = EdaSession.open_project(cli, proj_file, pcb=args.pcb, board=args.board)
+        else:
+            session = EdaSession.attach(cli, args.session, pcb=args.pcb, board=args.board)
+        snap = session.snapshot()
+        netlist = session.netlist() if args.netlist else None
+        meta = {"projectFile": Path(proj_file).name if proj_file else (session.project_info or {}).get("friendlyName", ""),
+                "board": session.board_name or "", "pcb": session.pcb_name or "",
+                "collectedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+        where = proj_file or f"session:{args.session}"
+    except ProjectError as e:
+        print(f"xianling snap: {e}", file=sys.stderr)
+        return 2
+    except EdaError as e:
+        print(f"xianling snap: {e}", file=sys.stderr)
+        return 1
+    finally:
+        if session is not None:
+            try:
+                session.close()
+            except Exception:
+                pass
+        cli.close()
+
+    doc = {"source": meta, "note": "xianling snap 从已有工程/会话只读回读（板快照；只读，不改画布）。",
+           "board": snap["board"]}
+    _write_text(args.out, json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    if args.netlist:
+        _write_text(args.netlist, json.dumps(netlist, ensure_ascii=False, indent=1) + "\n")
+    b = snap["board"]
+    pads = [p for c in b["components"] for p in c["pads"]]
+    pads_xy = [p for p in pads if isinstance(p.get("x"), (int, float)) and isinstance(p.get("y"), (int, float))]
+    print(f"snap: 板「{meta['board']}」→ PCB「{meta['pcb']}」（{where}）")
+    print(f"  board -> {args.out}：器件 {len(b['components'])} / 焊盘 {len(pads)}（带坐标 {len(pads_xy)}）/ "
+          f"网络 {len(b['nets'])} / 走线 {len(b['lines'])} / 过孔 {len(b['vias'])} / 板框 {len(b['outlines'])}")
+    if args.netlist:
+        nl = netlist["netlist"]
+        print(f"  netlist -> {args.netlist}：器件 {len(nl.get('components') or {})}")
+    return 0
+
+
+def _cmd_reuse(args: argparse.Namespace) -> int:
+    """复用：同工程参照板（逐脚同网表）的摆放 + 走线 + 过孔 + 铺铜 → 目标板。"""
+    from .eda import Cli, EdaError, EdaSession, resolve_cli
+    from .project import ProjectError, locate_project, select_board
+    from .reuse import ReuseError, report_text, run_reuse
+
+    if bool(args.project) == bool(args.session):
+        print("xianling reuse: --project 与 --session 必须给一个且只给一个", file=sys.stderr)
+        return 2
+    exe = resolve_cli(args.cli)
+    if not exe:
+        print("xianling reuse: 找不到 lceda-pro 可执行文件，请用 --cli 指定", file=sys.stderr)
+        return 2
+    cli = Cli(exe)
+    session = None
+    try:
+        if args.project:
+            proj_file = locate_project(args.project)
+            session = EdaSession.open_project(cli, proj_file, pcb=args.pcb, board=args.board)
+        else:
+            proj_file = ""
+            session = EdaSession.attach(cli, args.session, pcb=args.pcb, board=args.board)
+        listing = session.probe_listing(cli, session.session)
+        target = select_board(listing, board=args.board, pcb=args.pcb)
+        print(f"reuse: 目标 板「{target['board']}」→ PCB「{target['pcb']['name']}」"
+              f"（{proj_file or f'session:{args.session}'}；依据 {target['how']}）")
+        report = run_reuse(session, target, ref=args.from_ref, apply=bool(args.apply),
+                           clean=bool(args.clean), chunk=int(args.chunk), log=print)
+    except ProjectError as e:
+        print(f"xianling reuse: 找板失败：{e}", file=sys.stderr)
+        return 2
+    except ReuseError as e:
+        print(f"xianling reuse: {e}", file=sys.stderr)
+        return 1
+    except EdaError as e:
+        print(f"xianling reuse: EDA 交互失败：{e}", file=sys.stderr)
+        return 1
+    finally:
+        if session is not None:
+            try:
+                session.close()
+            except Exception:
+                pass
+        cli.close()
+
+    if args.report:
+        _write_text(args.report, json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+    else:
+        print(report_text(report))
+        if args.report:
+            print(f"  report -> {args.report}")
+        if not args.apply:
+            print("  （dry-run：未改画布；确认无误加 --apply 落笔）")
+    return 0
+
+
 def _cmd_check(args: argparse.Namespace) -> int:
     from .check import CheckError, load_check_rules, report_text, run_checks
     from .plan import load_plan_rules
@@ -551,6 +762,12 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_route(args)
     if args.command == "check":
         return _cmd_check(args)
+    if args.command == "boards":
+        return _cmd_boards(args)
+    if args.command == "snap":
+        return _cmd_snap(args)
+    if args.command == "reuse":
+        return _cmd_reuse(args)
     print(f"xianling {args.command}: " + _STUB.format(phase=args.phase), file=sys.stderr)
     return 2
 

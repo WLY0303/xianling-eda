@@ -21,6 +21,8 @@ import tempfile
 import time
 from pathlib import Path
 
+from .project import normalize_listing, select_board
+
 
 class EdaError(RuntimeError):
     """CLI/画布交互失败。"""
@@ -135,20 +137,79 @@ const snap = async () => {
 """
 
 JS_INFO = r"""
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 let info = null;
-for (let i = 0; i < 60; i++) {
-  info = await eda.dmt_Project.getCurrentProjectInfo();
-  if (info && info.uuid) break;
-  await new Promise(r => setTimeout(r, 500));
+for (let i = 0; i < 120; i++) {
+  try { info = await eda.dmt_Project.getCurrentProjectInfo(); } catch (e) { info = null; }
+  if (info && info.uuid && Array.isArray(info.data) && info.data.length) break;
+  await sleep(500);
 }
-if (!info || !info.uuid) throw new Error('等待工程加载超时（30s）');
 let pcbs = [];
 for (let i = 0; i < 40; i++) {
   pcbs = (await eda.dmt_Pcb.getAllPcbsInfo()) || [];
   if (pcbs.length) break;
-  await new Promise(r => setTimeout(r, 250));
+  await sleep(250);
 }
-return {project: {name: info.name, uuid: info.uuid}, pcbs: pcbs.map(p => ({name: p.name, uuid: p.uuid}))};
+let curPcb = null;
+try { curPcb = await eda.dmt_Pcb.getCurrentPcbInfo(); } catch (e) {}
+let curBoard = null;
+try { curBoard = await eda.dmt_Board.getCurrentBoardInfo(); } catch (e) {}
+const boards = (info && info.data ? info.data : []).map(b => {
+  const pages = (b.schematic && b.schematic.page) ? b.schematic.page.map(p => ({uuid: p.uuid, name: p.name || ''})) : [];
+  return {
+    board: b.name || '', boardUuid: b.uuid || '',
+    schematic: b.schematic ? {name: b.schematic.name || '', uuid: b.schematic.uuid || '', pages} : null,
+    pcb: (b.pcb && b.pcb.uuid) ? {name: b.pcb.name || '', uuid: b.pcb.uuid} : null,
+  };
+});
+for (const p of pcbs) {
+  const hit = boards.find(b => (b.pcb && b.pcb.uuid === p.uuid) || (b.board && b.board === p.parentBoardName));
+  if (hit) { if (!hit.pcb) hit.pcb = {name: p.name, uuid: p.uuid}; }
+  else if (p.parentBoardName) boards.push({board: p.parentBoardName, boardUuid: '', schematic: null, pcb: {name: p.name, uuid: p.uuid}});
+}
+return {
+  project: info ? {name: info.name || '', friendlyName: info.friendlyName || info.name || '', uuid: info.uuid || ''} : null,
+  boards,
+  pcbs: pcbs.map(p => ({name: p.name, uuid: p.uuid, board: p.parentBoardName || ''})),
+  currentPcb: (curPcb && curPcb.uuid) ? {name: curPcb.name || '', uuid: curPcb.uuid, board: curPcb.parentBoardName || ''} : null,
+  currentBoard: curBoard ? {board: curBoard.name || '', boardUuid: curBoard.uuid || ''} : null,
+};
+"""
+
+JS_NETLIST = r"""
+// 切过文档的会话里 getNetlist() 会返回数组（前一个文档 + 当前文档各一份 JSON 串）；取最后一份（当前活动板）
+let raw = await eda.pcb_Net.getNetlist();
+let fromArray = false;
+if (Array.isArray(raw)) { fromArray = true; raw = raw.length ? raw[raw.length - 1] : ''; }
+if (raw && typeof raw !== 'string') raw = JSON.stringify(raw);
+return {raw: raw || '', fromArray};
+"""
+
+JS_MOVE_COMP = r"""
+const a = __CLI__.args;
+const ids = new Set((a.moves || []).map(m => m.id));
+const snapComp = async () => {
+  const out = {};
+  for (const c of (await eda.pcb_PrimitiveComponent.getAll())) {
+    const id = String(c.getState_PrimitiveId());
+    if (!ids.has(id)) continue;
+    out[id] = {designator: c.getState_Designator(), x: c.getState_X(), y: c.getState_Y(),
+               rotation: c.getState_Rotation(), layer: c.getState_Layer()};
+  }
+  return out;
+};
+const before = await snapComp();
+let err = null;
+try {
+  for (const m of (a.moves || [])) {
+    const patch = {x: m.x, y: m.y};
+    if (m.rotation !== undefined && m.rotation !== null) patch.rotation = m.rotation;
+    if (m.layer !== undefined && m.layer !== null) patch.layer = m.layer;
+    await eda.pcb_PrimitiveComponent.modify(m.id, patch);
+  }
+} catch (e) { err = String((e && e.message) || e); }
+const after = await snapComp();
+return {before, after, err};
 """
 
 JS_ACTIVATE = r"""
@@ -217,6 +278,70 @@ if (created) {
 }
 const after = await snap();
 return {before, after, created, err, rebuilt};
+"""
+
+JS_COMP_IDS = r"""
+const out = {};
+for (const c of (await eda.pcb_PrimitiveComponent.getAll())) {
+  out[c.getState_Designator()] = String(c.getState_PrimitiveId());
+}
+return out;
+"""
+
+JS_READ_POURS = r"""
+const out = [];
+for (const p of (await eda.pcb_PrimitivePour.getAll())) {
+  const cp = p.getState_ComplexPolygon();
+  out.push({id: String(p.getState_PrimitiveId()), net: p.getState_Net() || '', layer: p.getState_Layer(),
+            name: p.getState_PourName() || '', fill: p.getState_PourFillMethod() || 'solid',
+            silos: !!p.getState_PreserveSilos(), prio: p.getState_PourPriority() || 0,
+            width: p.getState_LineWidth(),
+            polygon: cp && cp.polygon ? cp.polygon : cp});
+}
+return out;
+"""
+
+JS_LINES_BATCH = r"""
+const a = __CLI__.args;
+const res = {created: 0, failed: []};
+for (const ln of (a.lines || [])) {
+  try {
+    await eda.pcb_PrimitiveLine.create(ln.net, ln.layer, ln.x1, ln.y1, ln.x2, ln.y2, ln.width, false);
+    res.created++;
+  } catch (e) { res.failed.push({net: ln.net, err: String((e && e.message) || e)}); }
+}
+res.count = (await eda.pcb_PrimitiveLine.getAll()).length;
+return res;
+"""
+
+JS_VIAS_BATCH = r"""
+const a = __CLI__.args;
+const res = {created: 0, failed: []};
+for (const v of (a.vias || [])) {
+  try {
+    await eda.pcb_PrimitiveVia.create(v.net, v.x, v.y, v.hole, v.diameter);
+    res.created++;
+  } catch (e) { res.failed.push({net: v.net, err: String((e && e.message) || e)}); }
+}
+res.count = (await eda.pcb_PrimitiveVia.getAll()).length;
+return res;
+"""
+
+JS_POURS_BATCH = r"""
+const a = __CLI__.args;
+const res = {created: [], failed: [], rebuilt: null};
+for (const p of (a.pours || [])) {
+  try {
+    const poly = eda.pcb_MathPolygon.createPolygon(p.polygon);
+    const obj = await eda.pcb_PrimitivePour.create(p.net, p.layer, poly, p.fill || 'solid', !!p.silos,
+                                                   p.name || '', p.prio || 0, p.width || 0.2, false);
+    res.created.push(obj ? String(obj.getState_PrimitiveId()) : null);
+  } catch (e) { res.failed.push({name: p.name, err: String((e && e.message) || e)}); }
+}
+try { res.rebuilt = await eda.pcb_PrimitivePour.rebuildAllCopperRegions(); }
+catch (e) { res.rebuilt = 'ERR:' + String((e && e.message) || e); }
+res.count = (await eda.pcb_PrimitivePour.getAll()).length;
+return res;
 """
 
 JS_OUTLINE = r"""
@@ -332,21 +457,39 @@ def state_from_raw(lines: list, vias: list, pours: list) -> dict:
 
 
 class EdaSession:
-    """一个已打开并激活 PCB 文档的会话。"""
+    """一个已打开并激活 PCB 文档的会话（带工程内「找板」结果）。"""
 
     def __init__(self, cli: Cli, session: str, pcb_uuid: str, project: str | None = None,
-                 pcb_name: str | None = None, owned: bool = True):
+                 pcb_name: str | None = None, owned: bool = True, board_name: str | None = None,
+                 boards: list | None = None, project_info: dict | None = None):
         self.cli = cli
         self.session = session
         self.pcb_uuid = pcb_uuid
         self.project = project
         self.pcb_name = pcb_name
+        self.board_name = board_name
+        self.boards = boards or []
+        self.project_info = project_info or {}
         self.owned = owned
         self._last_disk: tuple[float, int] | None = None
 
-    # ------------------------------------------------------------ 打开 / 关闭
+    # ------------------------------------------------------------ 找板 / 打开 / 关闭
+    @staticmethod
+    def probe_listing(cli: Cli, session: str) -> dict:
+        """只读读取工程树里的板子清单（不激活/不切换任何文档）。"""
+        env = cli.invoke(session, JS_INFO, timeout=180, budget_ms=120000)
+        if not env.get("ok"):
+            raise EdaError(f"读取工程信息失败：{json.dumps(env, ensure_ascii=False)[:300]}")
+        return normalize_listing(env.get("value"))
+
     @classmethod
-    def open_project(cls, cli: Cli, project: str, pcb: str | None = None,
+    def _activate(cls, cli: Cli, session: str, pcb_uuid: str, what: str) -> None:
+        act = cli.invoke(session, JS_ACTIVATE, {"pcbUuid": pcb_uuid, "timeoutMs": 30000}, timeout=120)
+        if not act.get("ok") or not act.get("value", {}).get("ready"):
+            raise EdaError(f"激活{what} PCB 文档失败：{json.dumps(act, ensure_ascii=False)[:300]}")
+
+    @classmethod
+    def open_project(cls, cli: Cli, project: str, pcb: str | None = None, board: str | None = None,
                      headless: bool = True, timeout: float = 300) -> "EdaSession":
         doc = cli.raw("doctor", timeout=40)
         val = doc.get("value", {}) if doc.get("ok") else {}
@@ -358,45 +501,30 @@ class EdaSession:
             raise EdaError(f"open 失败：{json.dumps(env, ensure_ascii=False)[:300]}")
         sess = env["value"]["sessionId"]
         try:
-            info = cli.invoke(sess, JS_INFO, timeout=120)
-            if not info.get("ok"):
-                raise EdaError(f"读取工程信息失败：{json.dumps(info, ensure_ascii=False)[:300]}")
-            pcbs = info["value"]["pcbs"]
-            if pcb:
-                hit = [p for p in pcbs if p["name"] == pcb]
-                if not hit:
-                    raise EdaError(f"工程内没有名为 {pcb!r} 的 PCB，可选：{[p['name'] for p in pcbs]}")
-                target = hit[0]
-            else:
-                target = pcbs[0]
-            act = cli.invoke(sess, JS_ACTIVATE, {"pcbUuid": target["uuid"], "timeoutMs": 30000}, timeout=120)
-            if not act.get("ok") or not act.get("value", {}).get("ready"):
-                raise EdaError(f"激活 PCB 文档失败：{json.dumps(act, ensure_ascii=False)[:300]}")
+            env_info = cli.invoke(sess, JS_INFO, timeout=180, budget_ms=120000)
+            if not env_info.get("ok"):
+                raise EdaError(f"读取工程信息失败：{json.dumps(env_info, ensure_ascii=False)[:300]}")
+            listing = normalize_listing(env_info.get("value"))
+            chosen = select_board(listing, board=board, pcb=pcb)
+            cls._activate(cli, sess, chosen["pcb"]["uuid"], "目标")
         except Exception:
             cli.raw("session", "close", "--session", sess, "--destroy", timeout=60)
             raise
-        obj = cls(cli, sess, target["uuid"], project=project, pcb_name=target["name"], owned=True)
+        obj = cls(cli, sess, chosen["pcb"]["uuid"], project=project, pcb_name=chosen["pcb"]["name"], owned=True,
+                  board_name=chosen["board"], boards=listing["boards"], project_info=listing["project"])
         obj._last_disk = obj._disk_sig()
         return obj
 
     @classmethod
-    def attach(cls, cli: Cli, session: str, pcb: str | None = None) -> "EdaSession":
-        info = cli.invoke(session, JS_INFO, timeout=120)
-        if not info.get("ok"):
-            raise EdaError(f"会话不可用：{json.dumps(info, ensure_ascii=False)[:300]}")
-        pcbs = info["value"]["pcbs"]
-        if not pcbs:
-            raise EdaError("会话里没有可用的 PCB 文档")
-        target = pcbs[0]
-        if pcb:
-            hit = [p for p in pcbs if p["name"] == pcb]
-            if not hit:
-                raise EdaError(f"会话内没有名为 {pcb!r} 的 PCB，可选：{[p['name'] for p in pcbs]}")
-            target = hit[0]
-        act = cli.invoke(session, JS_ACTIVATE, {"pcbUuid": target["uuid"], "timeoutMs": 30000}, timeout=120)
-        if not act.get("ok") or not act.get("value", {}).get("ready"):
-            raise EdaError(f"激活 PCB 文档失败：{json.dumps(act, ensure_ascii=False)[:300]}")
-        return cls(cli, session, target["uuid"], project=None, pcb_name=target["name"], owned=False)
+    def attach(cls, cli: Cli, session: str, pcb: str | None = None, board: str | None = None) -> "EdaSession":
+        env_info = cli.invoke(session, JS_INFO, timeout=180, budget_ms=120000)
+        if not env_info.get("ok"):
+            raise EdaError(f"会话不可用：{json.dumps(env_info, ensure_ascii=False)[:300]}")
+        listing = normalize_listing(env_info.get("value"))
+        chosen = select_board(listing, board=board, pcb=pcb)
+        cls._activate(cli, session, chosen["pcb"]["uuid"], "目标")
+        return cls(cli, session, chosen["pcb"]["uuid"], project=None, pcb_name=chosen["pcb"]["name"], owned=False,
+                   board_name=chosen["board"], boards=listing["boards"], project_info=listing["project"])
 
     def close(self) -> None:
         if self.owned:
@@ -464,11 +592,17 @@ class EdaSession:
                     pad["shape"] = "ELLIPSE" if kind == "ELLIPSE" else "OVAL"
                     pad["w"], pad["h"] = float(raw_pad[1]), float(raw_pad[2])
                 elif kind == "POLYGON":
-                    nums = [float(x) for x in raw_pad[1] if isinstance(x, (int, float))]
+                    # 点列形如 [x0, y0, "L", x1, y1, "L", x2, y2, ...]：只取数值，按顺序两两成点
+                    nums: list[float] = []
+                    pts_raw = raw_pad[1] if len(raw_pad) > 1 and isinstance(raw_pad[1], (list, tuple)) else raw_pad[1:]
+                    for tok in pts_raw:
+                        if isinstance(tok, (int, float)) and not isinstance(tok, bool):
+                            nums.append(float(tok))
                     xs, ys = nums[0::2], nums[1::2]
-                    pad["shape"] = "POLYGON"
-                    pad["w"], pad["h"] = max(xs) - min(xs), max(ys) - min(ys)
-                    pad["x"], pad["y"] = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
+                    if xs and ys:
+                        pad["shape"] = "POLYGON"
+                        pad["w"], pad["h"] = max(xs) - min(xs), max(ys) - min(ys)
+                        pad["x"], pad["y"] = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
             hole = p.get("hole")
             if isinstance(hole, (list, tuple)) and hole:
                 pad["through"] = True
@@ -494,23 +628,110 @@ class EdaSession:
                          "y1": round(r["y1"], 3), "x2": round(r["x2"], 3), "y2": round(r["y2"], 3),
                          "width": round(r["w"], 3)} for r in st["lines"].values()), key=lambda r: r["id"])
         vias = sorted(({"id": r["id"], "net": r["net"], "x": round(r["x"], 3), "y": round(r["y"], 3),
-                        "hole": r["hole"], "dia": r["dia"]} for r in st["vias"].values()), key=lambda r: r["id"])
-        pours = sorted(({"id": r["id"], "net": r["net"], "layer": r["layer"]} for r in st["pours"].values()),
-                       key=lambda r: r["id"])
+                        "hole": r["hole"], "diameter": r["dia"]} for r in st["vias"].values()), key=lambda r: r["id"])
         nets = sorted({p["net"] for c in components for p in c["pads"] if p.get("net")})
+        proj = self.project_info or {}
         return {"board": {
-            "project": self.project or "",
-            "pcb": self.pcb_name or "",
+            "project": {"name": proj.get("name") or self.project or "", "uuid": proj.get("uuid") or ""},
+            "pcbs": [{"name": b["pcb"]["name"], "uuid": b["pcb"]["uuid"]}
+                     for b in self.boards if b.get("pcb") and b["pcb"].get("uuid")],
+            "pcb": {"name": self.pcb_name or "", "uuid": self.pcb_uuid},
+            "boardName": self.board_name or "",
             "components": components,
             "lines": lines,
             "vias": vias,
-            "pours": pours,
             "outlines": v.get("outlines") or [],
             "nets": nets,
-            "regionCount": v.get("regionCount", 0),
         }}
 
+    def netlist(self) -> dict:
+        """导出网表（`pcb_Net.getNetlist()` 原始 JSON）；返回可直接喂给 `xianling rule` 的外壳。"""
+        v = self._invoke(JS_NETLIST, timeout=120)
+        raw = v.get("raw") or ""
+        if isinstance(raw, list):          # 兜底：桥把字符串拆成数组
+            raw = raw[-1] if raw else ""
+        if isinstance(raw, dict):          # 兜底：已经是解析好的对象
+            netlist = raw
+            raw = json.dumps(raw, ensure_ascii=False)
+            return {
+                "source": {"projectFile": Path(self.project).name if self.project else (self.project_info or {}).get("friendlyName", ""),
+                           "board": self.board_name or "", "pcb": self.pcb_name or "", "via": "xianling snap"},
+                "note": "xianling snap 从工程只读回读（pcb_Net.getNetlist），未改画布。",
+                "netlist": netlist,
+            }
+        try:
+            netlist = json.loads(raw) if raw else None
+        except json.JSONDecodeError as e:
+            raise EdaError(f"网表 JSON 解析失败：{e}") from e
+        if not isinstance(netlist, dict) or not netlist.get("components"):
+            raise EdaError("网表为空（板上还没有器件/网络？）")
+        return {
+            "source": {"projectFile": Path(self.project).name if self.project else (self.project_info or {}).get("friendlyName", ""),
+                       "board": self.board_name or "", "pcb": self.pcb_name or "", "via": "xianling snap"},
+            "note": "xianling snap 从工程只读回读（pcb_Net.getNetlist），未改画布。",
+            "netlist": netlist,
+        }
+
     # ------------------------------------------------------------ 写（单动作 + 回读）
+    def move_components(self, moves: list[dict]) -> dict:
+        """批量移动器件（每项 {id, x, y, rotation?, layer?}），返回回读后的全部器件状态。"""
+        if not moves:
+            return {"after": {}, "err": None}
+        v = self._invoke(JS_MOVE_COMP, {"moves": moves}, timeout=180)
+        return {"before": v.get("before") or {}, "after": v.get("after") or {}, "err": v.get("err")}
+
+    # ---- W4.5 复用：元件 id / 铺铜读取 / 批量创建（同工程参照板移植用）
+    def component_ids(self) -> dict:
+        """designator → primitiveId（移动器件前需要 id）。"""
+        return {str(k): str(v) for k, v in (self._invoke(JS_COMP_IDS) or {}).items()}
+
+    def read_pours(self) -> list[dict]:
+        """读取当前板全部铺铜边框（含多边形点列），按 primitiveId 排序返回。"""
+        pours = self._invoke(JS_READ_POURS, timeout=120) or []
+        return sorted(pours, key=lambda p: str(p.get("id")))
+
+    def create_lines_batch(self, lines: list[dict], chunk: int = 60) -> dict:
+        """批量建线（每项 {net, layer, x1, y1, x2, y2, width}）：按 chunk 分批，返回累计 created/failed/count。"""
+        lines = list(lines or [])
+        created, failed, count = 0, [], 0
+        for i in range(0, len(lines), max(1, int(chunk))):
+            part = lines[i:i + chunk]
+            v = self._invoke(JS_LINES_BATCH, {"lines": part}, timeout=240)
+            created += int(v.get("created") or 0)
+            failed += v.get("failed") or []
+            count = v.get("count") if v.get("count") is not None else count
+        return {"created": created, "failed": failed, "count": count, "requested": len(lines)}
+
+    def create_vias_batch(self, vias: list[dict]) -> dict:
+        """批量打过孔（每项 {net, x, y, hole, diameter}）。"""
+        vias = list(vias or [])
+        if not vias:
+            return {"created": 0, "failed": [], "count": None, "requested": 0}
+        v = self._invoke(JS_VIAS_BATCH, {"vias": vias}, timeout=240)
+        return {"created": int(v.get("created") or 0), "failed": v.get("failed") or [],
+                "count": v.get("count"), "requested": len(vias)}
+
+    def create_pours_batch(self, pours: list[dict]) -> dict:
+        """批量建铺铜（每项 {net, layer, name, fill, silos, prio, width, polygon}）并重建全部覆铜区域。"""
+        pours = list(pours or [])
+        if not pours:
+            return {"created": [], "failed": [], "rebuilt": None, "count": None}
+        v = self._invoke(JS_POURS_BATCH, {"pours": pours}, timeout=240)
+        return {"created": v.get("created") or [], "failed": v.get("failed") or [],
+                "rebuilt": v.get("rebuilt"), "count": v.get("count")}
+
+    def switch_to(self, board: str | None = None, pcb: str | None = None) -> dict:
+        """在当前会话内切到另一块板（按选板规则），并刷新 session 元数据。返回选板结果。"""
+        listing = self.probe_listing(self.cli, self.session)
+        chosen = select_board(listing, board=board, pcb=pcb)
+        self._activate(self.cli, self.session, chosen["pcb"]["uuid"], "目标")
+        self.pcb_uuid = chosen["pcb"]["uuid"]
+        self.pcb_name = chosen["pcb"]["name"]
+        self.board_name = chosen["board"]
+        self.boards = listing["boards"]
+        self.project_info = listing["project"]
+        return chosen
+
     def create_line(self, net: str, layer: int, x1: float, y1: float, x2: float, y2: float, width: float) -> dict:
         v = self._invoke(JS_LINE_CREATE, {"net": net, "layer": int(layer), "x1": float(x1), "y1": float(y1),
                                           "x2": float(x2), "y2": float(y2), "width": float(width)})

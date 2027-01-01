@@ -261,3 +261,29 @@
 5. `xianling route --resume` 读的是 `-o` 指向的同一账本文件；要保留部分账本证据需先另存副本。
 
 **沉淀**：`docs/cli-notes.md` §16（新 API 实测：线/孔/铺铜/焊盘/板框 getter、铺铜 fills 判据、删铜、落盘屏障、DRC 返回形态、飞线重算）；`examples/555/{board,plan,playbook,paths,journal,check}.json`；`docs/evidence/route-555-2027-01-01.json`、`route-555-journal-2027-01-01.json`、`route-555-partial-journal-2027-01-01.json`、`route-555-final-board-2027-01-01.json`、`check-555-2027-01-01.json`、`check-555-negative-2027-01-01.json`；README（状态改阶段 4、A4/A5 勾选、route/check 命令与预期、仓库结构、开发记录）、`docs/能力分配.md` §5/§6/§9；单测 182 项全过、`validate_samples.py` 13/13。
+
+## 2027-01-01 · W4.5 已有工程接续：找板 / 读板 / 复用同工程参照板
+
+**需求**：学习 `jlc-pcb-layout-skill` 的「规范驱动 + 不凭感觉摆坐标 + 不把 UNKNOWN 说成通过 + 禁用自动布线」思路，支持「用户已经建好工程」的情况：`xianling` 自己找到工程里的板子 → 读现状 → 在用户板上布线（用户选定：**摆件 + 布线**、**直接在我的工程**；发现同工程有逐脚同网表的已完成参照板后，用户选定**复用参照板布局布线**）。
+
+**做了什么**：
+- `xianling/project.py`（新）：`locate_project`（工程文件 / 目录 / 下一层目录）；`normalize_listing`（工程树整理：板 uuid 只从 `getCurrentBoardInfo` 补当前板、没挂 PCB 的板按 `parentBoardName` 回填、游离 PCB 不冒充板）；`select_board`（`--board`/`--pcb` 精确→唯一子串、两者须同板、都不给取当前聚焦、多板无聚焦报错列候选、无 PCB 板/游离 PCB 报错）；`listing_text`。
+- `xianling/eda.py`：`JS_INFO` 轮询等工程树加载（每次 try/catch，`getAllPcbsInfo` 40× 重试）；`probe_listing` / `open_project(board=,pcb=)` / `attach(board=,pcb=)` / `switch_to` / `component_ids` / `read_pours` / `create_lines_batch` / `create_vias_batch` / `create_pours_batch` / `move_components`；`netlist()` 兼容切板后 `getNetlist()` 返回数组；`snapshot()` `vias` 键改 `diameter`（对齐 schema）、POLYGON 焊盘解析跳过 `'L'`。
+- `xianling/reuse.py`（新）：`compare_netlists`（逐脚）、`placement_check`（中心 x/y/层 + `(x,y,net)` 焊盘集）、`copper_compare`（逐段集合 / 逐网总长 / 过孔集合 / 双向覆盖）、`drc_categories`、`_match_ref`、`run_reuse`（dry-run / `--apply` / `--clean`；镜像封装 +180° 修正；失败即停未保存）、`report_text`。
+- CLI：`boards` / `snap` / `reuse` 三个子命令；`route --board` 与 `--project` 可给目录；`board.schema.json` 加 `boardName`、`vias.type` 不再必需；`tests/test_project.py`（29）+ `tests/test_reuse.py`（19）。
+
+**实跑（真实工程 `D:/PCB/蓝桥杯模拟题/四层板.eprj2`，用户会话 530da61f 内落盘；写前备份 `out/backup_四层板_before_reuse_230303.eprj2`）**：
+- 工程 2 块板：「梁山」→PCB「PCB」（1187 线 / 295 孔 / 16 铺铜，85 器件 593 焊盘 133 网）；「线灵梁山」→PCB「PCB_1」（当前聚焦；85 器件堆在板框外、0 线 0 孔 0 铺铜）。
+- 网表逐脚比对：85 器件 / 569 脚 / 133 网，**0 差异**（`梁山` 与 `线灵梁山` 同一电路）。
+- `xianling reuse --session <530da61f> --board 线灵梁山 --apply`：摆放 85/85 一致（R22/R23 为板内自制镜像封装，自动转 180° 修正）；批量建 1187 线（20 批 19.1s）/ 295 孔（1.3s）/ 16 铺铜（1.6s）+ 重建覆铜 OK + `save()` OK；画布 1170 线 / 295 孔 / 16 铺铜；过孔集合完全一致；逐段相同 1152/1187、双向覆盖 19323/19402（6 个网络端点被画布吸附 ≤4.7mil）；重开落盘副本复核一致。
+- 门禁：飞线 **204** / DRC **607**（13 类）；参照板「梁山」基线 飞线 204 / DRC 611（14 类）→ **复用后与参照板同状态**。「梁山」本身未过检（Clearance 多类 + Connection Error 多类），说明复用只是把已有进度搬到目标板，**不产生新的通过结论**。
+
+**踩坑**：
+1. 刚 `open` 的会话里 `getCurrentProjectInfo()` 可能是 `undefined` / `data:null`（约 0.5~7.5s 后才就绪），直接 `activate` 会 `Cannot read properties of null (reading 'map')` → 先轮询 `JS_INFO` 再激活。
+2. 工程树板条目**没有 uuid**；只有 `getCurrentBoardInfo()` 给当前板 uuid。
+3. 会话里**切过文档后** `pcb_Net.getNetlist()` 返回长度 2 的数组（前一个文档 + 当前文档各一份 JSON 串，`join` 不是合法 JSON）→ 取最后一份。
+4. 「梁山」的 `R22`/`R23` 用板内自制 footprint（`props.Footprint` 带 `89309c6f9fe72039_` 前缀），与目标板标准 0402 焊盘编号左右相反：同 rotation 下 `(x,y,net)` 对不上 → 再转 180° 对齐（对称两脚封装；非对称封装不可乱转）。
+5. 批量重建线后画布会合并/切段并**吸附端点**：1187 → 1170 条、6 个网络 ≤4.7mil 偏差、逐段相同 1152 → 结论不能按段数断言相等，要按逐段 + 逐网总长 + 双向覆盖比对。
+6. 用户工程同时被另一个桌面窗口（会话 0991c5ab）打开：本次只经 530da61f 会话写盘；若从旧窗口再保存可能覆盖（交付时已提醒）。
+
+**沉淀**：`docs/cli-notes.md` §17；`docs/evidence/reuse-liangshan-live-2027-01-01.json`（完整复用报告）、`reuse-liangshan-final-gates.json`（落盘副本复检）、`reuse-liangshan-ref-baseline-2027-01-01.json`（参照板基线）；README A15/A16 与 4g 运行示例；单测 **230 项**全过、`validate_samples.py` 13/13。

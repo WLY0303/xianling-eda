@@ -1,0 +1,453 @@
+{
+ "schemaVersion": "reuse/0.1",
+ "mode": "apply",
+ "target": {
+  "board": "线灵梁山",
+  "pcb": "PCB_1",
+  "pcbUuid": "b0bfb007d6f44a5e",
+  "how": "board"
+ },
+ "reference": {
+  "board": "梁山",
+  "pcb": "PCB",
+  "pcbUuid": "89309c6f9fe72039",
+  "how": "auto"
+ },
+ "candidates": [
+  {
+   "board": "梁山",
+   "pcb": "PCB",
+   "netlistOk": true,
+   "diffCount": 0,
+   "pins": 569,
+   "copper": {
+    "lines": 1187,
+    "vias": 295,
+    "pours": 16
+   }
+  }
+ ],
+ "netlist": {
+  "ok": true,
+  "pins": 569,
+  "diffCount": 0,
+  "diffs": [],
+  "netsRef": 133,
+  "netsTarget": 133,
+  "netsEqual": true,
+  "componentsOnlyRef": [],
+  "componentsOnlyTarget": []
+ },
+ "targetBefore": {
+  "components": 85,
+  "lines": 0,
+  "vias": 0,
+  "pours": 0
+ },
+ "plan": {
+  "moves": 85,
+  "lines": 1187,
+  "vias": 295,
+  "pours": 16,
+  "needsClean": false,
+  "cleanRequested": false
+ },
+ "placement": {
+  "moved": 85,
+  "err": null,
+  "rotated180": [
+   "R22",
+   "R23"
+  ],
+  "total": 85,
+  "matched": 85,
+  "mismatched": []
+ },
+ "created": {
+  "lines": 1187,
+  "vias": 295,
+  "pours": 16,
+  "rebuilt": "ok"
+ },
+ "save": {
+  "saved": true,
+  "err": null,
+  "missing": [],
+  "counts": {
+   "lines": 1170,
+   "vias": 295,
+   "pours": 16
+  }
+ },
+ "after": {
+  "components": 85,
+  "lines": 1170,
+  "vias": 295,
+  "pours": 16
+ },
+ "compare": {
+  "lines": {
+   "ref": 1187,
+   "target": 1170,
+   "identicalSegs": 1152,
+   "onlyRef": 35,
+   "onlyTarget": 18,
+   "onlyRefSample": [
+    [
+     "EXMC_D1",
+     2,
+     977.98,
+     3678.52,
+     980.0,
+     3676.5,
+     6.0
+    ],
+    [
+     "EXMC_D1",
+     2,
+     980.0,
+     3676.5,
+     1032.5,
+     3624.0,
+     6.0
+    ],
+    [
+     "EXMC_D11",
+     2,
+     696.5,
+     3498.0,
+     702.5,
+     3504.0,
+     6.0
+    ],
+    [
+     "EXMC_D11",
+     2,
+     702.5,
+     3504.0,
+     727.5,
+     3529.0,
+     6.0
+    ],
+    [
+     "EXMC_D2",
+     2,
+     960.0,
+     3659.0,
+     1025.0,
+     3594.0,
+     6.0
+    ],
+    [
+     "EXMC_D2",
+     2,
+     1025.0,
+     3594.0,
+     1026.5,
+     3592.5,
+     6.0
+    ],
+    [
+     "EXMC_D3",
+     2,
+     947.5,
+     3641.5,
+     995.0,
+     3594.0,
+     6.0
+    ],
+    [
+     "EXMC_D3",
+     2,
+     995.0,
+     3594.0,
+     1059.5,
+     3529.5,
+     6.0
+    ]
+   ],
+   "onlyTargetSample": [
+    [
+     "EXMC_D1",
+     2,
+     977.98,
+     3678.52,
+     1032.5,
+     3624.0,
+     6.0
+    ],
+    [
+     "EXMC_D11",
+     2,
+     696.5,
+     3498.0,
+     727.5,
+     3529.0,
+     6.0
+    ],
+    [
+     "EXMC_D2",
+     2,
+     960.0,
+     3659.0,
+     1026.5,
+     3592.5,
+     6.0
+    ],
+    [
+     "EXMC_D3",
+     2,
+     947.5,
+     3641.5,
+     1059.5,
+     3529.5,
+     6.0
+    ],
+    [
+     "EXMC_D8",
+     2,
+     666.5,
+     3340.5,
+     780.0,
+     3454.0,
+     6.0
+    ],
+    [
+     "GND",
+     1,
+     580.0,
+     2651.5,
+     580.0,
+     2746.04,
+     15.0
+    ],
+    [
+     "GND",
+     1,
+     584.45,
+     2647.05,
+     746.44,
+     2647.05,
+     15.0
+    ],
+    [
+     "GND",
+     1,
+     760.0,
+     2662.05,
+     760.0,
+     2741.04,
+     15.0
+    ]
+   ]
+  },
+  "netLengthDiffs": {
+   "count": 6,
+   "sample": [
+    {
+     "net": "LCD_G3",
+     "layer": 1,
+     "ref": 522.95,
+     "target": 518.29
+    },
+    {
+     "net": "LCD_G5",
+     "layer": 1,
+     "ref": 370.62,
+     "target": 368.47
+    },
+    {
+     "net": "LCD_INT",
+     "layer": 1,
+     "ref": 539.1,
+     "target": 537.75
+    },
+    {
+     "net": "LCD_SCL",
+     "layer": 1,
+     "ref": 1159.66,
+     "target": 1158.31
+    },
+    {
+     "net": "LCD_SDA",
+     "layer": 1,
+     "ref": 966.46,
+     "target": 965.11
+    },
+    {
+     "net": "PB1",
+     "layer": 1,
+     "ref": 607.08,
+     "target": 603.6
+    }
+   ],
+   "extraOnTarget": []
+  },
+  "vias": {
+   "ref": 295,
+   "target": 295,
+   "sameSet": true,
+   "onlyRef": 0,
+   "onlyTarget": 0
+  },
+  "coverage": {
+   "refCoveredByTarget": {
+    "samples": 19402,
+    "uncovered": 79,
+    "uncoveredSample": [
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 4024.7
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 4019.7
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 4014.8
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 4009.9
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 4005.0
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 4000.0
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 3995.1
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 3990.2
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 3985.3
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 545.0,
+      "y": 3980.3
+     }
+    ]
+   },
+   "targetCoveredByRef": {
+    "samples": 19373,
+    "uncovered": 77,
+    "uncoveredSample": [
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 4018.5
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 4013.8
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 4009.0
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 4004.2
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 3999.4
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 3994.7
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 3989.9
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 3985.1
+     },
+     {
+      "net": "LCD_SDA",
+      "layer": 1,
+      "x": 544.9,
+      "y": 3980.3
+     },
+     {
+      "net": "LCD_G5",
+      "layer": 1,
+      "x": 1286.4,
+      "y": 3624.6
+     }
+    ]
+   }
+  }
+ },
+ "gates": {
+  "ratlines": 204,
+  "drcErr": null,
+  "drcTotal": 607,
+  "drcCategories": {
+   "Clearance Error/Hole to SMD Pad": 1,
+   "Clearance Error/Hole to Track": 43,
+   "Clearance Error/SMD Pad to SMD Pad": 1,
+   "Clearance Error/SMD Pad to Track": 9,
+   "Clearance Error/SMD Pad to Via": 7,
+   "Clearance Error/Track to Track": 85,
+   "Clearance Error/Track to Via": 103,
+   "Clearance Error/Via to Via": 7,
+   "Connection Error/Plane Zone": 18,
+   "Connection Error/SMD Pad": 183,
+   "Connection Error/TH Pad": 27,
+   "Connection Error/Track": 6,
+   "Connection Error/Via": 117
+  },
+  "counts": {
+   "lines": 1170,
+   "vias": 295,
+   "pours": 16
+  }
+ }
+}

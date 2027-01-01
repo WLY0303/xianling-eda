@@ -1,0 +1,28 @@
+{
+ "board": "梁山",
+ "pcb": "PCB",
+ "note": "参照板基线（同工程内已布线的同网表板），来自临时副本 headless 读取；未改盘",
+ "ratlines": 204,
+ "drcTotal": 611,
+ "drcCategories": {
+  "Clearance Error/Hole to SMD Pad": 1,
+  "Clearance Error/Hole to Track": 43,
+  "Clearance Error/SMD Pad to SMD Pad": 1,
+  "Clearance Error/SMD Pad to Track": 9,
+  "Clearance Error/SMD Pad to Via": 7,
+  "Clearance Error/Track to Track": 85,
+  "Clearance Error/Track to Via": 103,
+  "Clearance Error/Via to Via": 6,
+  "Connection Error/Plane Zone": 22,
+  "Connection Error/SMD Pad": 183,
+  "Connection Error/TH Pad": 27,
+  "Connection Error/Track": 6,
+  "Connection Error/Via": 117,
+  "Differential Pair Error/Track to Track": 1
+ },
+ "counts": {
+  "lines": 1187,
+  "vias": 295,
+  "pours": 16
+ }
+}
