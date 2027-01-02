@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "xianling": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${workspaceFolder}/scripts/mcp_launch.py"]
+    }
+  }
+}

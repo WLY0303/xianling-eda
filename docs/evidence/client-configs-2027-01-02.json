@@ -1,0 +1,111 @@
+{
+  "tool": "check_client_configs",
+  "date": "2027-01-02 13:53:56",
+  "root": "D:/王利烨/嘉立创/AI生态热身赛/xianling-eda",
+  "python": "C:\\Users\\WLY\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "expectedTools": [
+    "xianling_read_board",
+    "xianling_classify_nets",
+    "xianling_rule",
+    "xianling_apply_rules",
+    "xianling_plan",
+    "xianling_check",
+    "xianling_route"
+  ],
+  "expectedCounts": {
+    "power": 4,
+    "signal": 3,
+    "ground": 1,
+    "clock": 2,
+    "diff": 10
+  },
+  "ok": true,
+  "passed": 3,
+  "total": 3,
+  "configs": [
+    {
+      "config": ".vscode/mcp.json",
+      "topKey": "servers",
+      "server": "xianling",
+      "argv": [
+        "C:\\Users\\WLY\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:/王利烨/嘉立创/AI生态热身赛/xianling-eda/scripts/mcp_launch.py"
+      ],
+      "cwd": "D:\\王利烨\\嘉立创\\AI生态热身赛\\xianling-eda",
+      "checks": [
+        {
+          "check": "initialize",
+          "ok": true,
+          "detail": "serverInfo.name='xianling'"
+        },
+        {
+          "check": "tools=7",
+          "ok": true,
+          "detail": "xianling_read_board, xianling_classify_nets, xianling_rule, xianling_apply_rules, xianling_plan, xianling_check, xianling_route"
+        },
+        {
+          "check": "tools/call xianling_classify_nets",
+          "ok": true,
+          "detail": "counts={'power': 4, 'signal': 3, 'ground': 1, 'clock': 2, 'diff': 10}"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "config": ".cursor/mcp.json",
+      "topKey": "mcpServers",
+      "server": "xianling",
+      "argv": [
+        "C:\\Users\\WLY\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:/王利烨/嘉立创/AI生态热身赛/xianling-eda/scripts/mcp_launch.py"
+      ],
+      "cwd": "D:\\王利烨\\嘉立创\\AI生态热身赛\\xianling-eda",
+      "checks": [
+        {
+          "check": "initialize",
+          "ok": true,
+          "detail": "serverInfo.name='xianling'"
+        },
+        {
+          "check": "tools=7",
+          "ok": true,
+          "detail": "xianling_read_board, xianling_classify_nets, xianling_rule, xianling_apply_rules, xianling_plan, xianling_check, xianling_route"
+        },
+        {
+          "check": "tools/call xianling_classify_nets",
+          "ok": true,
+          "detail": "counts={'power': 4, 'signal': 3, 'ground': 1, 'clock': 2, 'diff': 10}"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "config": ".roo/mcp.json",
+      "topKey": "mcpServers",
+      "server": "xianling",
+      "argv": [
+        "C:\\Users\\WLY\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "scripts/mcp_launch.py"
+      ],
+      "cwd": "D:\\王利烨\\嘉立创\\AI生态热身赛\\xianling-eda",
+      "checks": [
+        {
+          "check": "initialize",
+          "ok": true,
+          "detail": "serverInfo.name='xianling'"
+        },
+        {
+          "check": "tools=7",
+          "ok": true,
+          "detail": "xianling_read_board, xianling_classify_nets, xianling_rule, xianling_apply_rules, xianling_plan, xianling_check, xianling_route"
+        },
+        {
+          "check": "tools/call xianling_classify_nets",
+          "ok": true,
+          "detail": "counts={'power': 4, 'signal': 3, 'ground': 1, 'clock': 2, 'diff': 10}"
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

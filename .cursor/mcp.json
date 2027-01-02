@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xianling": {
+      "command": "python",
+      "args": ["${workspaceFolder}/scripts/mcp_launch.py"]
+    }
+  }
+}

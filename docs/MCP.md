@@ -51,6 +51,12 @@ claude mcp add xianling -- python -m xianling mcp --transport stdio
 > 装了 `mcp` 依赖并 `pip install -e` 后，也可把 `command` 直接写成 `xianling-mcp`（无需 `args`/`cwd`，但 `cwd` 仍决定相对路径样例的解析根目录，建议保留 `cwd`）。
 > 配好后在 AI 工具里对「工具列表」确认能看到 7 个 `xianling_*` 工具即可开始对话。
 
+**各客户端逐篇教程（含实测状态）**：[`docs/clients/README.md`](clients/README.md) —— WorkBuddy / VS Code + GitHub Copilot / Cursor / Cline / Roo Code / Continue / Cherry Studio / Chatbox / LobeChat / Codex CLI / Gemini CLI / Zed。
+
+- 跨客户端启动器：`scripts/mcp_launch.py` —— 任何客户端只填 `command=python`、`args=["<仓库绝对路径>/scripts/mcp_launch.py"]`，不依赖 `cwd`/`PYTHONPATH`；
+- 仓库自带 3 份项目级配置：`.vscode/mcp.json`（`servers` 键）/ `.cursor/mcp.json` / `.roo/mcp.json`（`mcpServers` 键）；
+- 配置自检：`python scripts/check_client_configs.py` —— 按配置原样拉起服务端，`initialize → tools/list(7) → tools/call xianling_classify_nets` 全通过（3/3，证据 `docs/evidence/client-configs-2027-01-02.json`）。
+
 ## 3. Tools（7 个）
 
 | tool | 作用 | 关键入参 | 返回要点 | 写门禁 |

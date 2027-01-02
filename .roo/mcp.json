@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "xianling": {
+      "command": "python",
+      "args": ["scripts/mcp_launch.py"],
+      "disabled": false
+    }
+  }
+}

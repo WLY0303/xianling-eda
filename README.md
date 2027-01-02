@@ -40,6 +40,7 @@
 写门禁：写操作默认 `dry_run=true, confirm=false`，**必须 `confirm=true` 且 `dry_run=false`**（外加 `project` / `session`）才落笔；**不自动布线、不导出 DSN/SES、不改原理图**。
 
 - 配置方法（Claude Code / Cursor / WorkBuddy 的 `mcpServers`）、工具表、资源表、写门禁矩阵、实测记录：[`docs/MCP.md`](docs/MCP.md)
+- **各客户端逐篇教程**（WorkBuddy / VS Code + GitHub Copilot / Cursor / Cline / Roo Code / Continue / Cherry Studio / Chatbox / LobeChat / Codex CLI / Gemini CLI / Zed，每篇含配置片段、步骤、验证语与预期、排查、实测状态）：[`docs/clients/README.md`](docs/clients/README.md)。仓库自带 3 份项目级配置（`.vscode/mcp.json` / `.cursor/mcp.json` / `.roo/mcp.json`）+ 跨客户端启动器 `scripts/mcp_launch.py`（不依赖 `cwd`/`PYTHONPATH`）；`python scripts/check_client_configs.py` 按配置原样拉起验证 **3/3 通过**（`initialize → tools 7 → tools/call classify_nets`，证据 `docs/evidence/client-configs-2027-01-02.json`）
 - 协议级实测（官方 MCP 客户端 SDK 经 stdio 拉起真实服务端 `python -m xianling mcp --transport stdio`）：**17/17 步、46/46 断言通过**——含 555 临时副本真写回回读 13/13、原生 DRC 0 违规；证据 [`docs/evidence/mcp-chain-2027-01-02.json`](docs/evidence/mcp-chain-2027-01-02.json)
 - 已知边界：本机未装 Claude Code / Cursor，**没有图形界面自然语言对话录屏**；`xianling_route` 在 MCP 里只测到 dry-run 预览与门禁（真实画布落笔证据走 CLI：`docs/evidence/route-555-2027-01-01.json`，与 MCP 同一个 `run_route`）。
 
@@ -206,6 +207,9 @@ python examples/cases/run_cases.py
 xianling-eda/
 ├─ README.md                 # 本文件
 ├─ pyproject.toml            # 包定义（核心零第三方依赖；mcp 为可选依赖），入口 xianling / xianling-mcp
+├─ .vscode/mcp.json          # 项目级 MCP 配置（VS Code + GitHub Copilot，servers 键）
+├─ .cursor/mcp.json          # 项目级 MCP 配置（Cursor，mcpServers 键）
+├─ .roo/mcp.json             # 项目级 MCP 配置（Roo Code，mcpServers 键）
 ├─ docs/
 │  ├─ 立项书.md               # 定位 / 痛点 / 方案 / 边界 / 风险
 │  ├─ 能力分配.md             # v2：网络类/叠层阻抗/施工规划图/MCP 到四个子命令的分配
@@ -216,6 +220,7 @@ xianling-eda/
 │  ├─ pcb-routing-sop.md    # PCB 布线 SOP：四层差分 / 等长 / GND 缝合孔 / 验证门禁 / 踩坑
 │  ├─ MCP.md                # W5：MCP 服务入口 / 7 tools / 3 resources / 写门禁 / 实测记录
 │  ├─ compat.md             # W5：多模型兼容矩阵（同一版本 + 同一组样例，实测记录）
+│  ├─ clients/              # W5：各客户端 MCP 接入教程（README 索引 + 12 篇，含实测状态）
 │  ├─ devlog.md              # 开发日志（每日追加）
 │  └─ evidence/              # 实跑证据（smoke 报告等）
 ├─ rules/                    # 规则数据：stackups.json（叠层库）/ constraints.json（规则目录）/ netclass.json（分类规则）/ impedance_refs.json（板厂对照抽样）/ plan_rules.json（W3 规划规则与常量）/ check_rules.json（W4 合规检查项 + 阈值，每条带 rule_id + source）
@@ -234,6 +239,8 @@ xianling-eda/
    ├─ validate_samples.py    # 用 schemas/ 校验 examples/ 样本（16/16）
    ├─ compare_impedance.py   # A10 板厂阻抗计算器抽样对照
    ├─ mcp_e2e.py             # W5：MCP 协议级实测 17 步（官方客户端 SDK × stdio 真实服务端）
+   ├─ mcp_launch.py          # W5：跨客户端 MCP 启动器（不依赖 cwd/PYTHONPATH）
+   ├─ check_client_configs.py # W5：按客户端配置原样握手验证（.vscode/.cursor/.roo 3/3）
    └─ compat_probe.py        # W5：多模型兼容探针（案例 + MCP → outputsSha256 摘要）
 ```
 
@@ -251,6 +258,8 @@ xianling-eda/
 - 后续进度见 `docs/devlog.md`（每日追加）。
 - 2027-01-02：**W5 案例 + 多模型 + 文档 + MCP 层**：① **3 个离线案例**（`examples/cases/`）：`case01_basic` 正例全流程（rule 7 网 → plan 11 步 → route sim 35 线/3 孔/1 铺铜/39 轮对账 39↔39 → check PASS 9/0/0/0）、`case02_violation` 反例必报（`board_thin_vcc.json` VCC 0.2mm + 3A 规则 → exit 1 / FAIL 2 条 `WIDTH-CURRENT-01`「7.874mil < 54mil」+`WIDTH-RULE-01`；合成 `board_decap_far.json` → WARN 1 条 `PLACE-DECAP-01` fix「挪到 U1.1 电源脚 100mil 内」）、`case03_rework` 改线先删后画（基线旧 OUT 3 段 → 删 3 画 4、rounds 5、ledger 4↔canvas 4；反面 `board_overlap_raw.json` 叠画 → exit 1 FAIL 4 条 `OVERLAP-01` 70.0/94.5mil + `ANGLE-01`）；`run_cases.py` 两层断言（语义门禁 + 与 `examples/expected/` 9 份快照逐值比对）→ **3/3 案例、40/40 断言**，证据 `docs/evidence/w5-cases-2027-01-02.json`；② **独立 MCP 层** `xianling/mcp_server.py` + `xianling-mcp` 入口（7 tools：`xianling_read_board / classify_nets / rule / apply_rules / plan / check / route`；3 resources：`xianling://stackups / constraints / netclass-rules`；写门禁 `confirm=true` 且 `dry_run=false`；mcp SDK 2.x `MCPServer` 与 1.x `FastMCP` 双兼容）；`scripts/mcp_e2e.py` 协议级实测 **17/17 步、46/46 断言**（含 555 临时副本 `apply_rules` 真写回回读 13/13、原生 DRC 0），证据 `docs/evidence/mcp-chain-2027-01-02.json`，文档 `docs/MCP.md`；③ **多模型兼容** `scripts/compat_probe.py` + `docs/compat.md`：`DeepSeek-V4.1-Flash @ WorkBuddy 5.13.2` 实测 PASS（3/3 案例 40/40、MCP 17/17 步 46/46，`outputsSha256=sha256:30cb5f2128a81a2abc5abc4b778f6038bdfb419af26caac6e04c85b665cb8194`，两次运行一致），证据 `docs/evidence/compat-deepseek-v4.1-flash-2027-01-02.json`；其余模型未测如实标注；④ 单测 **258 项**（新增 `tests/test_mcp.py` 13 项）全过、`validate_samples.py` **16/16**（补 3 份案例 check 预期）；README 补安装/命令/案例/限制，验收表 A6/A7/A8/A12 填状态与证据（A12 如实标「协议级；Claude Code / Cursor 界面未实测」）。
 - 2027-01-01：**W4.5 已有工程接续（找板 / 读板 / 复用）**：产品要「用户已经建好工程」的场景（不必从零 `pcb.outline.set` + `import_changes`）。新增 `xianling/project.py`（`locate_project`：工程文件/目录/下一层目录归一；`normalize_listing`：工程树整理，板 uuid 仅当前板可补、游离 PCB 不冒充板；`select_board`：`--board`/`--pcb` 精确→唯一子串，两者须同板，都不给取当前聚焦板，多板无聚焦报错列候选；`listing_text`）；`xianling/eda.py` 新增 `JS_INFO`（轮询等工程树 `data` 加载、`getAllPcbsInfo`/`getCurrentPcbInfo`/`getCurrentBoardInfo`）、`probe_listing` / `open_project(board=,pcb=)` / `attach(board=,pcb=)` / `switch_to` / `component_ids` / `read_pours` / `create_lines_batch` / `create_vias_batch` / `create_pours_batch` / `move_components`；`JS_NETLIST` 兼容切板后 `getNetlist()` 返回数组（取当前板那份）；`xianling snap` 输出加 `boardName`/`project.uuid`/`pcbs`（`vias` 键 `diameter` 与 schema 对齐，**去掉**了旧 `pours`/`regionCount`，schema 放宽 `boardName` 与 `vias.type` 非必需）；新增 `xianling/reuse.py` + `xianling reuse`（网表逐脚比对 → 摆件回读按 (x,y,net) 焊盘集比对 + 镜像封装自动转 180° → 批量建线/孔/铺铜 + 重建覆铜 → `save` → 铜几何比对（逐段/逐网总长/过孔集合/双向覆盖）+ 飞线/DRC 门禁；默认 dry-run，`--apply` 才写，目标板已有铜未 `--clean` 拒绝）；单测 **230 项**（新增 `tests/test_project.py` 29 + `tests/test_reuse.py` 19）全过、`validate_samples.py` 13/13。**真实工程实跑**（`四层板.eprj2`，在用户会话内落盘）：`boards` 识别 2 块板并标「线灵梁山」为当前聚焦；发现同工程「梁山」与「线灵梁山」网表逐脚一致（85 器件 / 569 脚 / 133 网，0 差异）且「梁山」已有 1187 线 / 295 孔 / 16 铺铜 → `reuse --apply` 移植到 PCB_1：摆放 85/85 一致、落笔 1187 线/295 孔/16 铺铜（画布 1170 线 / 295 孔 / 16 铺铜）、过孔集合一致、逐段相同 1152/1187、6 个网络因原生吸附有 ≤4.7mil 偏差、飞线 204 / DRC 607 = 参照板基线（204 / 611，**「梁山」本身也未过检，复用后同状态**）；证据 `docs/evidence/reuse-liangshan-live-2027-01-01.json`、`reuse-liangshan-final-gates.json`、`reuse-liangshan-ref-baseline-2027-01-01.json`；踩坑记入 `docs/cli-notes.md` §17。
+
+- 2027-01-02（W5 续）：**客户端接入**：新增跨客户端启动器 `scripts/mcp_launch.py`（不依赖 `cwd`/`PYTHONPATH`）、3 份项目级 MCP 配置（`.vscode/mcp.json` / `.cursor/mcp.json` / `.roo/mcp.json`）、`scripts/check_client_configs.py`（按配置原样拉起 → `initialize` / `tools 7` / `tools/call classify_nets`，**3/3 通过**，证据 `docs/evidence/client-configs-2027-01-02.json`）与 `docs/clients/`（总览 + 12 篇逐客户端教程：WorkBuddy / VS Code + GitHub Copilot / Cursor / Cline / Roo Code / Continue / Cherry Studio / Chatbox / LobeChat / Codex CLI / Gemini CLI / Zed；界面内未实测的一律标「未实测」）；本机 `~/.workbuddy/mcp.json` 写入 `xianling` 并按配置原样握手通过（保留原有 `chatcut`）。
 
 ## 许可证
 

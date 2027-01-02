@@ -311,3 +311,13 @@
 **证据**：`docs/evidence/w5-cases-2027-01-02.json`、`docs/evidence/mcp-chain-2027-01-02.json`、`docs/evidence/compat-deepseek-v4.1-flash-2027-01-02.json`；`docs/MCP.md`、`docs/compat.md`、`examples/cases/README.md`。
 **诚实边界**：本机未装 Claude Code / Cursor → A12 只做到协议级实测，无图形界面自然语言对话录屏；`xianling_route` 在 MCP 链里只验证 dry-run 预览与门禁（真实画布落笔走 CLI 证据 `route-555-2027-01-01.json`）；`case01` 的 sim `gates.drc` 是占位（真实判据来自 `check`）。
 **明天做什么**：W6 视频脚本 + 跑全量回归 + 仓库终检；W4.6 用户工程落盘等用户确认（本轮未碰 `四层板.eprj2`）。
+
+## 2027-01-02（W5 续）客户端接入：3 份项目级配置 + 12 篇客户端教程 + 跨客户端启动器
+
+- 用户要求把 VS Code + GitHub Copilot / Cursor / Cline 等客户端接入补上并写教程放 GitHub。
+- 新增 `scripts/mcp_launch.py`（跨客户端启动器：按 `__file__` 定位仓库根插 `sys.path`，免 `cwd`/`PYTHONPATH`；`--help` 可自检）。
+- 仓库内置 3 份项目级 MCP 配置：`.vscode/mcp.json`（VS Code 顶层 `servers` + `type: stdio` + `${workspaceFolder}`）、`.cursor/mcp.json`（`mcpServers` + `${workspaceFolder}`）、`.roo/mcp.json`（`mcpServers`，Roo 默认 cwd=工作区根，相对路径 `scripts/mcp_launch.py`）。
+- 新增 `scripts/check_client_configs.py`：按配置文件**原样**拉起（`${workspaceFolder}`→仓库根，`python`→当前解释器），纯标准库 JSON-RPC 做 `initialize → tools/list(7) → tools/call xianling_classify_nets`；实跑 **3/3 通过**（counts `power 4 / diff 10 / clock 2 / signal 3 / ground 1`），证据 `docs/evidence/client-configs-2027-01-02.json`。
+- 新增 `docs/clients/`：`README.md` 总览（通用前提 / 验证语 / 成功判据 / 自检 / 跨客户端排错 / 状态表）+ 12 篇逐客户端教程（WorkBuddy / VS Code+Copilot / Cursor / Cline / Roo Code / Continue / Cherry Studio / Chatbox / LobeChat / Codex CLI / Gemini CLI / Zed）；每篇含配置片段、步骤、验证语与预期、排查、**实测状态**（仅 WorkBuddy 配置已写入本机并经握手验证、3 份项目级配置经脚本验证；其余界面内实测如实标「未实测」）；Goose 未核实配置格式，不写猜测步骤。
+- 本机 `~/.workbuddy/mcp.json` 的 `xianling` 条目写入并原样拉起验证（`serverInfo.name=xianling`、7 tools、`CFG-OK`），保留原 `chatcut`。
+- 同步：`docs/MCP.md` §2 链接教程与自检；README MCP 段与仓库结构。
