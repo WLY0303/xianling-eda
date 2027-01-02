@@ -1,0 +1,149 @@
+{
+ "date": "2027-01-02",
+ "board": "线灵17省赛",
+ "project": "D:/电气应用软件/PCB/线灵555练习板/线灵555练习板.eprj3",
+ "pcb_uuid": "a1ffcef5f7d7668e",
+ "session": "9d3af69d-b3fc-43a1-ab02-762995fee332",
+ "layout": {
+  "policy": "布局未定（用户：没有布局，帮我布局布线）→ 可先最优布局再布线",
+  "board_mil": [
+   4724.4063,
+   3149.6063
+  ],
+  "layers": 2,
+  "components": 173,
+  "pads": 656,
+  "nets": 153,
+  "top_components": 151,
+  "bottom_components": 22,
+  "bottom_note": "22 个去耦电容放底层，直接贴宿主 IC 电源脚下方（避免 0805 封装挡住 0.5mm 间距 QFP 引脚出线），PLACE-DECAP 距离全 ≤100mil",
+  "overlaps": 0,
+  "out_of_edge": 0,
+  "fill_pct": 47.1,
+  "escape_ring_mil": {
+   "U3/U6/U7/U8/U9/U10/U11/U15/U18": 90,
+   "U17/R27/LCD1/CARD1": 60
+  },
+  "check_layout": "PLACE-DECAP-01: 仅 CARD1 1 条 WARN（TF 卡座被前缀 C 误判为去耦电容，误报）；其余 PASS"
+ },
+ "routing": {
+  "engine": "RouterGrid+NetRouter 硬障碍顺序布线（短网优先，规则线宽 10/12mil，过孔 24/12mil）+ 2 轮拆除-重布局部搜索（rip_improve）",
+  "router": "离线栅格 A* + 协商改进；未调用 autoRouting / DSN / SES",
+  "rules": "out/17sheng/rules.json（xianling rule，jlc-2l-1.6：153 网；signal/other 10/6，power 12/6 + via 28/16，ground 12/6 + via 24/12，analog/clock 10/20）",
+  "lines": 4159,
+  "vias": 530,
+  "lines_by_layer": {
+   "1": 2227,
+   "2": 1932
+  },
+  "lines_by_width": {
+   "10.0": 2914,
+   "12.0": 1245
+  },
+  "mst_links_total": 460,
+  "links_routed": 419,
+  "links_unrouted": 41,
+  "link_completion_pct": 91.1,
+  "nets_total": 153,
+  "nets_fully_connected": 118,
+  "nets_partial": 8,
+  "nets_empty": 27,
+  "native_ratlines_after_save": 41,
+  "apply": {
+   "command": "python out/17sheng/apply_route.py seq2_rip1",
+   "created_vias": 530,
+   "created_lines": 4159,
+   "native_lines_after": 4162,
+   "native_vias_after": 530,
+   "note": "3 条线被原生在交点切成 6 段（4162=4159+3）；线孔全部回读成功，save saved=true"
+  },
+  "unrouted_nets": [
+   "$2N11",
+   "$2N58",
+   "$2N59",
+   "$2N9",
+   "$2N91",
+   "ADC_CH3",
+   "CARD_D0",
+   "CARD_D1",
+   "CARD_D3",
+   "ECB",
+   "ECD",
+   "GND",
+   "LCD_CLK",
+   "LCD_DC",
+   "LCD_SDA",
+   "M_I2C_SDA",
+   "TTL_CH3",
+   "TTL_CH4",
+   "TTL_GT1",
+   "TTL_GT2",
+   "VDD",
+   "X_ENABLE",
+   "X_OUT1A",
+   "X_OUT2A",
+   "X_STEP",
+   "Y_ENABLE",
+   "Y_OUT1A",
+   "Y_OUT2A",
+   "Y_RESET",
+   "Y_STEP",
+   "Z_ENABLE",
+   "Z_OUT1A",
+   "Z_OUT2A",
+   "Z_RESET",
+   "Z_STEP"
+  ]
+ },
+ "native_drc": {
+  "leaves": 88,
+  "connection_errors": 78,
+  "board_outline_clearance": 10,
+  "outline_detail": "CN3..CN6 的 SMD 焊盘距板框 7.4mil < 11.8mil（8 条）；DC1_4(VIN) 通孔焊盘/孔距板框 0mil < 11.8/6.9mil（2 条）——布局靠边过近，需把 DC1/CN3..CN6 内移后重布",
+  "note": "没有任何铜-铜间距/短路类 DRC 违规"
+ },
+ "check": {
+  "overall": "FAIL",
+  "counts": {
+   "PASS": 5,
+   "WARN": 82,
+   "FAIL": 2497,
+   "UNKNOWN": 0
+  },
+  "breakdown": {
+   "SPACING-01": "2342 条全部是 analog/clock 网络 20mil 间距规则（line-line 1754 / line-via 482 / line-pad 91 / via-via 15）；6mil 工艺间距 0 违规",
+   "DANGLING-01": "52 个端点：栅格布线 _emit 贴目标铜吸附留下的悬空/短桩端（多为未连通网络或死分支端）",
+   "KEEPOUT-IND-01": "15 条全部是 L1(VDD/VDDA)/L2(VIN/VDC)/L3(+5V/$5N4196) 电感自身引脚网络在焊盘外扩 24mil 接入走廊内的连线；check 未豁免该走廊（RouterGrid 豁免）",
+   "DRC-NATIVE-01": "88 条 = 78 连接错误（未布通）+ 10 板框间距",
+   "ANGLE-01": "WARN 81 处 90° 折角",
+   "PLACE-DECAP-01": "WARN 1 条 CARD1 误报"
+  },
+  "pass": [
+   "DATA-GEOM-01",
+   "KEEPOUT-XTAL-01",
+   "OVERLAP-01",
+   "WIDTH-CURRENT-01",
+   "WIDTH-RULE-01"
+  ]
+ },
+ "tool_fixes_this_round": [
+  "xianling/router_grid.py NetRouter._emit: 前缀裁剪跨层时补回换层过孔（否则底层去耦焊盘到顶层铜的纯换层连接发空、GND/VDD 大批失败）；258 单测 OK",
+  "xianling/check.py: OVAL 焊盘改按跑道形(stadium)判定（原按椭圆内切，角点端点误报悬空）；焊盘间距/端点落盘判定按器件层过滤（底面 SMD 焊盘不再与顶层走线比间距，快照新增 clayer）；258 单测 OK"
+ ],
+ "honest_limits": [
+  "布线为部分完成：41/460 条 MST 连接未布通（主要 X/Y/Z 电机驱动 STEP/ENABLE/OUT1A/OUT2A、TTL_CHx、LCD_*、CARD_Dx 等跨板长net）",
+  "模拟/时钟类 20mil 间距规则未被栅格布线器区分（统一按 6mil 间距），SPACING-01 2342 条全部属于此类",
+  "板边间距：DC1、CN3..CN6 需内移后再重布",
+  "未做铺铜（GND/GNDA 仍走线）；底层去耦电容经通孔连接顶层"
+ ],
+ "artifacts": [
+  "out/17sheng/placement.json",
+  "out/17sheng/board_after_layout.json",
+  "out/17sheng/rules.json",
+  "out/17sheng/seq2_rip1.json",
+  "out/17sheng/board_seq2_rip1.json",
+  "out/17sheng/drc_seq2_rip1.json",
+  "out/17sheng/check_seq2_rip1_final.json",
+  "out/17sheng/layout.png"
+ ]
+}

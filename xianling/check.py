@@ -83,11 +83,13 @@ def extract(bd: dict) -> dict:
     for c in b.get("components") or []:
         des = c.get("designator") or "?"
         bb = c.get("bbox")
+        clayer = int(c.get("layer") or 1)
         comps.append({
             "designator": des,
             "name": c.get("name") or "",
             "footprint": c.get("footprint") or "",
             "value": c.get("value") or "",
+            "layer": clayer,
             "x": float(c["x"]) if _num(c.get("x")) else None,
             "y": float(c["y"]) if _num(c.get("y")) else None,
             "bbox": [float(v) for v in bb] if isinstance(bb, (list, tuple)) and len(bb) == 4 and all(_num(v) for v in bb) else None,
@@ -101,7 +103,8 @@ def extract(bd: dict) -> dict:
                   "w": float(p.get("w", 0.0)) if _num(p.get("w")) else None,
                   "h": float(p.get("h", 0.0)) if _num(p.get("h")) else None,
                   "shape": (p.get("shape") or "RECT").upper(),
-                  "through": bool(p.get("through"))}
+                  "through": bool(p.get("through")),
+                  "clayer": clayer}
             comps[-1]["pads"].append(pd)
             pads.append(pd)
     comp_by_des = {c["designator"]: c for c in comps}
@@ -195,7 +198,13 @@ def pt_in_pad(pad: dict, px: float, py: float, tol: float = 0.5) -> bool:
         return False
     dx, dy = abs(px - pad["x"]), abs(py - pad["y"])
     hw, hh = (pad.get("w") or 0.0) / 2.0, (pad.get("h") or 0.0) / 2.0
-    if pad.get("shape") in ("ELLIPSE", "OVAL", "CIRCLE"):
+    if pad.get("shape") == "OVAL":
+        # 跑道形：以短边为直径、沿长边方向拉长的胶囊（不是椭圆；椭圆会把焊盘两端角误判在外）
+        r = min(hw, hh)
+        cx = max(0.0, dx - (hw - r))
+        cy = max(0.0, dy - (hh - r))
+        return math.hypot(cx, cy) <= r + tol
+    if pad.get("shape") in ("ELLIPSE", "CIRCLE"):
         return (dx / max(hw + tol, 1e-6)) ** 2 + (dy / max(hh + tol, 1e-6)) ** 2 <= 1.0
     return dx <= hw + tol and dy <= hh + tol
 
@@ -455,6 +464,8 @@ def run_checks(board_doc: dict, rules: dict | None = None, drc=None,
                 for p in pads:
                     if p["x"] is None or p["net"] == a["net"]:
                         continue
+                    if not (p.get("through") or int(p.get("clayer") or 1) == a["layer"]):
+                        continue  # 贴片焊盘只在本层与走线比间距（底面器件焊盘不与顶层走线冲突）
                     hw, hh = (p.get("w") or 0.0) / 2.0, (p.get("h") or 0.0) / 2.0
                     req = _req_gap(a["net"], p["net"], rbn, proc, sp_cfg)
                     # 包围盒粗筛（粗筛留足余量，避免漏报）
@@ -566,7 +577,8 @@ def run_checks(board_doc: dict, rules: dict | None = None, drc=None,
             # 同网焊盘
             pn = [p for p in pads_by_net.get(ln["net"], [])]
             for p in pn:
-                if p["x"] is not None and pt_in_pad(p, px, py, dtol):
+                if p["x"] is not None and (p.get("through") or int(p.get("clayer") or 1) == ln["layer"]) \
+                        and pt_in_pad(p, px, py, dtol):
                     ok = True
                     break
             if ok:

@@ -784,6 +784,7 @@ class NetRouter:
         k = 0
         while k + 1 < len(nodes) and in_own(nodes[k + 1]):
             k += 1
+        pre_nodes = nodes[:k + 1]
         j = len(nodes) - 1
         if not target_via:
             while j - 1 > k and in_own(nodes[j - 1]):
@@ -793,6 +794,10 @@ class NetRouter:
         # 拆层 runs + 换层过孔
         runs = []
         vias = []
+        # 前缀裁剪若跨过换层（如底层去耦焊盘直接打孔接顶层同网铜），补回被裁掉的换层过孔
+        for _t in range(1, len(pre_nodes)):
+            if pre_nodes[_t][0] != pre_nodes[_t - 1][0]:
+                vias.append(g.i2w(pre_nodes[_t][1], pre_nodes[_t][2]))
         cur_l = nodes[0][0]
         cur = [g.i2w(nodes[0][1], nodes[0][2])]
         for nd in nodes[1:]:
