@@ -115,6 +115,52 @@ class TestVerifyRouting(unittest.TestCase):
         self.assertEqual(len(rep["plane_layer_lines"]), 1)
 
 
+class TestLayoutGuard(unittest.TestCase):
+    """布局固定守卫：固定布局板布线前后器件布局一字不许改。"""
+
+    def test_identical_layout_ok(self):
+        from xianling.preflight import verify_layout_unchanged
+        b = _mini_board()
+        rep = verify_layout_unchanged(b, b)
+        self.assertTrue(rep["ok"])
+        self.assertEqual(rep["counts"], dict(base=4, new=4))
+        self.assertEqual(rep["moved"], [])
+
+    def test_moved_nudged_removed_flagged(self):
+        from xianling.preflight import verify_layout_unchanged
+        import copy
+        base = _mini_board()
+        new = copy.deepcopy(base)
+        new["components"][0]["x"] += 12.0           # 挪了 U1
+        new["components"][1]["rotation"] = 90.0     # 转了 U2
+        new["components"].pop()                     # 删了 U4
+        new["components"].append(dict(designator="U9", x=60, y=50, layer=1, pads=[]))
+        rep = verify_layout_unchanged(base, new)
+        self.assertFalse(rep["ok"])
+        self.assertEqual({m["designator"] for m in rep["moved"]}, {"U1", "U2"})
+        self.assertEqual(rep["removed"], ["U4"])
+        self.assertEqual(rep["added"], ["U9"])
+
+    def test_within_tolerance_not_flagged(self):
+        from xianling.preflight import verify_layout_unchanged
+        import copy
+        base = _mini_board()
+        new = copy.deepcopy(base)
+        new["components"][0]["x"] += 0.001
+        rep = verify_layout_unchanged(base, new)
+        self.assertTrue(rep["ok"])
+
+    def test_pad_position_change_flagged(self):
+        from xianling.preflight import verify_layout_unchanged
+        import copy
+        base = _mini_board()
+        new = copy.deepcopy(base)
+        new["components"][0]["pads"][0]["x"] += 3.0
+        rep = verify_layout_unchanged(base, new)
+        self.assertFalse(rep["ok"])
+        self.assertEqual([p["designator"] for p in rep["pads_changed"]], ["U1"])
+
+
 class TestDrcFloor(unittest.TestCase):
     def test_compare_drc_to_floor(self):
         from xianling.preflight import compare_drc_to_floor

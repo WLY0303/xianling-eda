@@ -8,7 +8,9 @@
   3. 错基准/贴边几何：工程被整体镜像后焊盘网络错位；贴边/出框焊盘既产生固有 Board Outline 违规、
      又可能把连接围死 → `preflight_board()` 开工前先量焊盘铜边到板框的距离，把固有残差和可修项分开；
   4. 下界比对：落盘后 DRC 分类计数应逐类 ≤ 删光铜下界；超出部分才是本次布线新增的违规
-     → `compare_drc_to_floor()`。
+     → `compare_drc_to_floor()`；
+  5. 布局越权：固定布局的板被挪了器件去"凑过检" → `verify_layout_unchanged()` 逐位号核对
+     坐标/旋转/层/焊盘，固定布局只许布线、不许动件。
 """
 from __future__ import annotations
 
@@ -209,6 +211,50 @@ def verify_routing(board: dict, sim: dict, *, allowed_empty=(), plane_layers=PLA
                 empty_nets=empty,
                 allowed_empty=sorted(n for n in allow if n in need),
                 plane_layer_lines=plane_lines, unknown_nets=unknown)
+
+
+# ---------------------------------------------------------------- 布局固定守卫
+def _comp_index(board: dict) -> dict:
+    """按位号索引器件的布局指纹：坐标/旋转/层 + 焊盘（脚号, 网名, 坐标）。"""
+    idx = {}
+    for c in board.get("components") or []:
+        des = str(c.get("designator") or "")
+        if not des:
+            continue
+        pads = tuple(sorted(
+            (str(p.get("padNumber")), str(p.get("net") or ""),
+             round(float(p.get("x", 0.0)), 3), round(float(p.get("y", 0.0)), 3))
+            for p in (c.get("pads") or [])))
+        idx[des] = dict(x=float(c.get("x") or 0.0), y=float(c.get("y") or 0.0),
+                        rotation=float(c.get("rotation") or 0.0),
+                        layer=str(c.get("layer")), pads=pads)
+    return idx
+
+
+def verify_layout_unchanged(base: dict, new: dict, *, tol: float = 0.01) -> dict:
+    """布局固定守卫：固定布局的板，布线前后器件位号/坐标/旋转/层/焊盘必须一字不改。
+
+    用户规则：布局未定（新板/待摆件）可做最优布局调整；布局已给定/确认（固定布局）则一个器件都不许挪，
+    只完成布线。贴边/出框焊盘与由此围死的连接是固定布局下的固有残差，如实报告，不得擅自挪件。
+    返回 ok / moved / added / removed / pads_changed / counts。
+    """
+    a, b = _comp_index(base), _comp_index(new)
+    moved, pads_changed = [], []
+    for des in sorted(set(a) & set(b)):
+        ca, cb = a[des], b[des]
+        dx, dy = cb["x"] - ca["x"], cb["y"] - ca["y"]
+        drot = abs(((cb["rotation"] - ca["rotation"] + 180.0) % 360.0) - 180.0)
+        if abs(dx) > tol or abs(dy) > tol or drot > tol or ca["layer"] != cb["layer"]:
+            moved.append(dict(designator=des, dx=round(dx, 3), dy=round(dy, 3),
+                              drot=round(drot, 3), layer_from=ca["layer"], layer_to=cb["layer"]))
+        if ca["pads"] != cb["pads"]:
+            pads_changed.append(dict(designator=des,
+                                     base_pads=len(ca["pads"]), new_pads=len(cb["pads"])))
+    added = sorted(set(b) - set(a))
+    removed = sorted(set(a) - set(b))
+    return dict(ok=not (moved or pads_changed or added or removed),
+                moved=moved, added=added, removed=removed, pads_changed=pads_changed,
+                counts=dict(base=len(a), new=len(b)))
 
 
 # ---------------------------------------------------------------- 下界比对

@@ -23,6 +23,10 @@
    - 三个必记坑：共线重叠会被 EDA 合并导致等长虚平衡；USB1 封装内 Slot Region 不在 `pcb_PrimitivePad.getAll()`（VBUS 焊盘只能左出）；`clearRouting()` 后必须重算飞线，否则 DRC 报陈旧 `Connection Error`。
    - 复用资产：`examples/usbhub/tools/route_v3/{route_v3.py,hub.py,stitching.py}`（离线生成 + 校验库 + 缝合孔）。
 8. **交付同步**：证据截图与 JSON 计数、`README.md` 验收表、`examples/<板>/README.md`、`docs/cli-notes.md`、`docs/devlog.md` 一起更新；`git add -A && git commit && git push` 并报告 commit id 与验证数字。
+9. **布局策略（先判布局是否固定，再决定能不能动件）**：
+   - **布局未定**（新板 / 还没摆件 / 用户明确允许调布局）→ 可以先做最优布局改正（按 `xianling plan` 与规则约束摆件），再布线；
+   - **布局固定**（用户已给定、已确认、或参照板复用过来的布局）→ **一个器件都不许挪/转/增删**，只完成布线；贴边/出框焊盘、被围死的连接是固定布局下的固有残差，如实报告，不得为了"过检"擅自挪件；
+   - 固定布局落盘前后用 `preflight.verify_layout_unchanged(基准快照, 新快照)` 核对（位号/坐标/旋转/层/焊盘全等），返回 `ok:false` 即停手；证据与交付里注明"布局固定=未改动"。
 
 ## 常用命令
 
