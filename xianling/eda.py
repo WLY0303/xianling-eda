@@ -603,6 +603,12 @@ class EdaSession:
                         pad["shape"] = "POLYGON"
                         pad["w"], pad["h"] = max(xs) - min(xs), max(ys) - min(ys)
                         pad["x"], pad["y"] = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
+            # 焊盘旋转：raw pad 的 w/h 是封装本地系，板面尺寸需按焊盘旋转 90° 互换（U2/C27 等 151 个焊盘）
+            rot = p.get("rotation")
+            if isinstance(rot, (int, float)) and not isinstance(rot, bool):
+                pad["rot"] = round(float(rot) % 360.0, 3)
+                if abs((float(rot) % 180.0) - 90.0) < 1.0 and "w" in pad:
+                    pad["w"], pad["h"] = pad["h"], pad["w"]
             hole = p.get("hole")
             if isinstance(hole, (list, tuple)) and hole:
                 pad["through"] = True

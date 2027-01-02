@@ -409,3 +409,47 @@ format   (validate)
 
 - 「梁山」PCB 自己**不是一块过检的完成板**：飞线 **204**、`pcb_Drc.check(true,false,true)` **611** 条（14 类：Clearance Error/Track to Track 85、SMD Pad to Track 9、SMD Pad to SMD Pad 1、Track to Via 103、Hole to Track 43、SMD Pad to Via 7、Hole to SMD Pad 1、Via to Via 6、Differential Pair 1；Connection Error/Plane Zone 22、SMD Pad 183、Via 117、TH Pad 27、Track 6）。它只布了 Top/Bottom 两层（`line layer` 1 与 2；4 层叠层里内层没有走线），线宽 5.5/6/10/15/20mil，过孔 7.8/17.8（269 个）与 12/24（26 个）。
 - 移植后的「线灵梁山」门禁 = **飞线 204 / DRC 607**（13 类：Via to Via 7、Plane Zone 18、无 Differential Pair 1）——与参照板**同状态**（差 4 条来自 6 个网络吸附与铺铜重建）。**复用不会让板子变得比参照板更好；要过检还得继续布线/修间距（下一步工作）。**
+
+## 18. 新基准（镜像布局）重布踩坑与「防复发守卫」（2027-01-02 实测）
+
+### 18.1 工程被整体镜像（背景）
+
+- 复用落盘（2027-01-01 23:02）之后、00:15 用户工程 `四层板.eprj2` 又被整体镜像：85 器件 x 关于 `x=788.61` 镜像、rotation 取反，走线/过孔同镜像，**焊盘未几何镜像** → 82 器件焊盘网络位置错位；磁盘直读门禁飞线 204 → **640**。用户决定**保留现镜像布局当新基准**（旧帧离线结果全部作废）。
+- 新基准快照：85 器件 / 593 焊盘 / 133 网 / 1183 线 / 295 孔 / 16 铺铜（线孔全在 1/2 层），板框 bbox x∈[-155.46,1616.2] y∈[1881.49,4637.09]（四角 ARC 90°）。**注意**：`四层板.eprj2` 快照没有 pours 几何，铺铜只能 `read_pours()` 取。
+
+### 18.2 落盘 API 再踩坑
+
+- `session.delete(lines=[...])` 的 id 列表走命令行 `--args`，**>~32KB 触发 `FileNotFoundError [WinError 206] 文件名或扩展名太长`**；且删后 id 会重写 → 必须「按当前快照分批（≤400）删到空」再删孔/铺铜。
+- `pcb_Document.getRatlines({limit})`：**limit 必须 1..1000**（传 2000 报 `SYS_ApiError [INVALID_PARAM]`）。
+- 删光所有铜后测得的固有下界（`out/floor_now_drc.json`）：`Clearance Error/Board Outline to SMD Pad 8`、`Board Outline to TH Pad 2`、`Board Outline to Hole 2`、`SMD Pad to Track 30`（obj2 suffix `-`，指向已不存在的 Track，属工程规整遗留）、`Connection Error/SMD Pad 463`、`Connection Error/TH Pad 84`、`Connection Error/Plane Zone 2`。
+- 板子自身几何缺陷（`preflight_board` 实测）：10 个联网焊盘铜边越板框——`CN1.7/CN1.8`(-49.3/-51.0)、`USB1.3/USB1.4`(-43.0)、`F1.1/F1.2`(-14.5)、`R14.1/R14.2/R15.1/R15.2`(-6.5)；静态可达性（空铜 A*）406 条连接仅 **3 条不可达**：GND ci56 (R14.2)、3V3 ci26 (R15.1) 被板边+异网焊盘围死，`$1N98538` ci1 (R14.1↔R15.2)。用户已选**布局完全不动**→ 这 3 条 + Board Outline 12 条记固有残差。
+
+### 18.3 布线器三类真 bug（已修，`xianling/router_neg.py` / `router_grid.py`）
+
+- **`own` 格不豁免**：走线中心落自家焊盘格但靠近异网过孔时，铜从焊盘边探出 → 实测 min_clear 5.88 < 6；`_build` 的 `blk/vblk/pen/penv` 不再把 `own`（及 `own_pad`）清零。
+- **假收敛**：`recompute_conflicts()` 对 `route=[]`（被 `_rip` 拆空）的网把 `failed` 清 0，加上 `attempts>=max_attempts` 的 `continue` 与 `needs=failed|conflicts` → 被拆的网永久丢线（实测 **66/133 网无走线**，却报 conflict 0 / failed 2）。修：空 route 记 `failed=len(conns)`；跳过条件加 `has_ok`；mopup 补空网改为按画布几何判；新增 `geometry_nets()/orphan_nets()/export()`，`state()` 增 `total_conns/ok_conns/orphan_nets` 且 orphan 永远算坏网。
+- **polish 只能软重布小信号网**：GND 46 根短桩被软重布会放大成全局冲突（71 格 → 2285 格）；`_soft_ok` 限定「非 PLANE_NETS 且连接数 ≤8」。
+- 另修 `Outline.inside_margin`：旧实现在内矩形内恒返回 `r`，**直角矩形 r=0 时全板 margin=0 → 全板禁布**（合成板实测 A* 20 次扩展即 res=-1）；现为「内矩形外 r-d / 内矩形内 r+d_in」。
+
+### 18.4 固化守卫（`xianling/preflight.py` + 构造断言 + `tests/test_guards.py`）
+
+| 守卫 | 位置 | 拦住的事故 |
+|---|---|---|
+| `RouterGrid(layers=...)` 默认拒绝含 `PLANE_LAYERS=(15,16)` 的 layers（`allow_plane_routing=True` 才越规） | `router_grid.py` | 4 层当 4 信号层用，356 条 6mil 信号线落内层平面 |
+| `NegRouter.orphan_nets()/state()/export()` | `router_neg.py` | 丢网/被拆空仍报干净（假收敛） |
+| `preflight_board(board)`：ARC 采样板框、按形状(RECT/OVAL/ELLIPSE)量焊盘铜边净距、报平面层走线 | `preflight.py` | 镜像错基准、贴边器件把固有 DRC 混进本次布线 |
+| `verify_routing(board, sim, allowed_empty=...)`：need/covered/empty/plane_lines/unknown | `preflight.py` | 落盘前产出缺网、平面层走线、幽灵网 |
+| `compare_drc_to_floor(actual, floor)`：逐类超出量 `extra_total` | `preflight.py` | 把「固有残差」当「布线已过检」 |
+
+- 用上一轮坏产出复验：`verify_routing` → `need 133 / covered 67 / empty 66`（`3V3, 5V, A3V3, BOOT0, EXMC_A11…`）；`compare_drc_to_floor` → `extra_total 92`（Track to Track 63、Track to Via 11、Hole to Track 9、Hole to Hole 8、Board Outline to Track 1）。
+- `out/lab_ripup2.py` 改为默认 `LAYERS=1,2`、导出走 `neg.export()`、`verify_routing` 不过则 `exit(2)` 拒存；`out/lab_apply_now.py` 在打开会话前做 preflight+verify 守门，落盘后打印 `vs floor` 并 `GATE FAIL` 提示。
+
+### 18.5 只用 1/2 层的 PathFinder 软协商实测（瓶颈结论）
+
+- `out/lab_neg_soft.py`（layers=(1,2)，`pf=30 vpf=150 h_inc=25 hw=1.2 via_cost=40`，60 轮上限）：iter1 `conflict 12731 / 116 网 / failed_conns 7` → iter3 `7149 / 3` → iter9 `4588 / 3` → **iter10–12 卡 4856/4915/4775，108 网，failed_conns=3（恰为 3 条静态死连接）**。
+- 结论：软协商能把「失败」收敛到物理下界；2 层上互挤格停在 ~4600 是容量 + 现代价模型（hw=1.2 加权、present 罚金封顶 5×30=150、hist 25/轮）不足，**不得退回把 15/16 当信号层**来换容量。
+
+### 18.6 回归测试
+
+- `tests/test_guards.py` 11 项：平面层拒布/显式越规/单 16 也拒；preflight 干净板 ok、贴边/出框焊盘与平面层走线报出；verify_routing 全覆盖 ok、空网与白名单、平面层线失败；compare_drc_to_floor 下界/超出；NegRouter 合成板布通 state/export 干净、`_rip` 后必须报 orphan+failed。合成板用直角矩形板框（顺带锁住 `inside_margin` 修复）。
+- 全量 `python -m unittest discover -s tests` → **241 项 OK**；`scripts/validate_samples.py` 13/13。

@@ -287,3 +287,10 @@
 6. 用户工程同时被另一个桌面窗口（会话 0991c5ab）打开：本次只经 530da61f 会话写盘；若从旧窗口再保存可能覆盖（交付时已提醒）。
 
 **沉淀**：`docs/cli-notes.md` §17；`docs/evidence/reuse-liangshan-live-2027-01-01.json`（完整复用报告）、`reuse-liangshan-final-gates.json`（落盘副本复检）、`reuse-liangshan-ref-baseline-2027-01-01.json`（参照板基线）；README A15/A16 与 4g 运行示例；单测 **230 项**全过、`validate_samples.py` 13/13。
+
+## 2027-01-02 线灵梁山 新基准（镜像布局）重布事故复盘 + 防复发守卫
+
+**今天做了什么**：核对出用户工程在复用后被整体镜像（85 器件关于 x=788.61 镜像、焊盘未镜像），按用户决定保留镜像布局为新基准重布；修掉布线器 3 个真 bug（`own` 格豁免、假收敛丢 66 网、polish 放大 GND 短桩）与 `Outline.inside_margin` 直角矩形全板禁布；新增 `xianling/preflight.py` 四道守卫（`RouterGrid` 平面层拒绝、`NegRouter.orphan_nets/export`、`preflight_board`、`verify_routing`、`compare_drc_to_floor`），`tests/test_guards.py` 11 项锁回归。
+**卡在哪**：只用 1/2 信号层（SOP）做 PathFinder 软协商，12 轮从 12731 冲突格降到 4588 后卡在 ~4700–4900（108 网），failed_conns 已收敛到 3（= 3 条静态死连接：R14.2 GND / R15.1 3V3 / $1N98538 R14.1↔R15.2）；瓶颈是 2 层容量 + 现代价模型（hw=1.2、present 罚金封顶 5×30、hist 25/轮），不是程序错。另 4 个贴边器件（F1/R14/R15/USB1）用户的决定是**布局完全不动** → Board Outline 12 条 + 3 条死连接记固有。
+**明天做什么**：用户指示再动；可选方向：改 2 层协商代价权重/连接级协商（不碰内层平面）、或把守卫接入 `route`/落盘流水线 CLI、再落盘到用户工程并读门禁。
+**沉淀**：`docs/cli-notes.md` §18；`xianling/preflight.py` + `tests/test_guards.py`（241 tests OK、13/13 samples）；`out/lab_neg_soft.py` 实验脚本；工作区 `.workbuddy/memory/2027-01-02.md`。
