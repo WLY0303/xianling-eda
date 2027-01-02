@@ -1,0 +1,285 @@
+{
+ "date": "2027-01-02",
+ "board": "线灵17省赛",
+ "project": "D:/电气应用软件/PCB/线灵555练习板/线灵555练习板.eprj3",
+ "pcb_uuid": "a1ffcef5f7d7668e",
+ "round": "v3（回应反馈：3D 摆位错/整体乱/中间紧两边散 → 重排布局；GND 连铜走线错 → 改 铺铜+缝合孔）",
+ "user_feedback": [
+  "3D 看器件摆放位置错/乱（v2 底层 22 个去耦+顶层混排）",
+  "整体布局中间紧密两边散",
+  "GND 全用走线连在一起是错的，打孔铺铜即可"
+ ],
+ "layout_v3": {
+  "policy": "布局未定 → 重新整板摆件；全部 173 器件放顶层（单面贴装），无底层器件",
+  "components": 173,
+  "pads": 656,
+  "top_components": 173,
+  "bottom_components": 0,
+  "rotations": {
+   "0": 162,
+   "90": 9,
+   "180": 1,
+   "270": 1
+  },
+  "overlaps": 0,
+  "out_of_board_bodies": 0,
+  "body_3d_overlaps": 0,
+  "body_dims_source": "netlist 3D Model Transform 包围盒；rx=90/270 交换宽高（U12 EC11 除外，已实测）",
+  "placement_rule": "连接器/接插件贴四边（CN1/CN2/CN3..CN6/CN7/LCD1/CARD1/P2..P4/DC1/CN1..）+ 中心功能分区（U18 主控/ U5,U7,U11 驱动行 / 左上电源与运放 / 右侧通讯）",
+  "artifact": [
+   "out/17sheng/placement_v3.json",
+   "out/17sheng/layout_v3.png",
+   "out/17sheng/ledger_layout_v3.json"
+  ],
+  "apply": "apply_layout_v3.py：清旧铜(4162线/530孔/0铺铜)→173 件移动+旋转回读 0 mismatch→save saved=true；焊盘几何回读最大偏差 0.02mil（唯一例外 U12 机械盾脚 EH 偏移 425mil，EDA 自身对该焊盘不随旋转公式走，以 EDA 回读为准）",
+  "check_notes": "PLACE-DECAP-01 13 条 WARN：C10/C14/C18/C26/C27/C28/C29/C30/C32/C38/C43/C6 距最近 IC 电源脚 155-459mil（v3 单面布局约束，部分去耦不再贴脚）+ CARD1 误报 1 条"
+ },
+ "routing": {
+  "engine": "RouterGrid+NetRouter 硬障碍顺序布线（线宽按 rules.json：信号 10mil/电源 12mil，过孔 24/12mil，2 层）",
+  "not_used": "autoRouting / DSN / SES（全程未调用）",
+  "pass1_order": "sig_then_pwr（信号网跨距排序→电源网），GND 不参与布线（交给铺铜）",
+  "pass1": {
+   "nets": 152,
+   "ok_nets": 106,
+   "fail_nets": 46,
+   "lines": 3400,
+   "vias": 350,
+   "unrouted_links": 59
+  },
+  "ripup_subset_search": {
+   "script": "out/17sheng/v3_rip2.py",
+   "desc": "软路径找冲突→按 单/双/三/全 子集拆阻挡网→硬布目标网→硬布回被拆网→总未连数净减才接受",
+   "accepted": 26,
+   "result": "unrouted_links 59→32, lines 4478, vias 433, 用时 1502s"
+  },
+  "applied": {
+   "command": "python out/17sheng/apply_route.py v3_rip2a",
+   "created_vias": 433,
+   "created_lines": 4478,
+   "native_lines_after": 4479,
+   "note": "1 条线被原生在交点切段（4479=4478+1），几何多重集 missing 1/extra 2"
+  },
+  "mst": {
+   "total_links_incl_GND": 460,
+   "gnd_links": 113,
+   "non_gnd_links": 347,
+   "non_gnd_routed": 315,
+   "non_gnd_completion_pct": 90.8,
+   "unrouted_links": 32
+  },
+  "nets_non_gnd": {
+   "total": 152,
+   "fully_connected": 125,
+   "partial": 9,
+   "empty": 18
+  },
+  "unrouted_links_32_by_net": {
+   "$2N5": 1,
+   "$2N58": 1,
+   "$2N97": 1,
+   "ADC_CH1": 1,
+   "ADC_CH4": 1,
+   "AUX_INT": 1,
+   "CARD_D2": 1,
+   "CARD_D3": 1,
+   "ECA": 1,
+   "ECB": 1,
+   "LCD_CLK": 1,
+   "LCD_DC": 1,
+   "TTL_GT2": 1,
+   "VDDA": 2,
+   "VM": 4,
+   "X_DIR": 1,
+   "X_ENABLE": 1,
+   "X_OUT2A": 1,
+   "X_RESET": 2,
+   "X_STEP": 1,
+   "Y_DIR": 1,
+   "Y_ENABLE": 1,
+   "Y_OUT2A": 1,
+   "Z_ENABLE": 1,
+   "Z_OUT2A": 1,
+   "Z_RESET": 1,
+   "Z_STEP": 1
+  },
+  "artifact": [
+   "out/17sheng/v3_sig_then_pwr.json",
+   "out/17sheng/v3_rip2a.json",
+   "out/17sheng/log_v3_rip2a.txt"
+  ]
+ },
+ "gnd_pour_and_vias": {
+  "principle": "GND 不再作为走线网络逐根连通（上一轮的错误做法）；改为 顶层+底层 整板 GND 铺铜 + 缝合过孔（12/24mil）+ 极少量孤立焊盘短引线",
+  "pour": {
+   "net": "GND",
+   "layers": [
+    1,
+    2
+   ],
+   "names": [
+    "GND_TOP",
+    "GND_BOT"
+   ],
+   "fill": "solid",
+   "polygon_rect_mil": [
+    13.0,
+    13.0,
+    4711.4094,
+    3136.6063
+   ],
+   "inset_mil": 13.0,
+   "fills_history": [
+    {
+     "stage": "建铺铜后",
+     "top": 233,
+     "bot": 74
+    },
+    {
+     "stage": "首批 148 缝合孔后",
+     "top": 243,
+     "bot": 91
+    }
+   ]
+  },
+  "stitching": {
+   "script": "out/17sheng/v3_stitch2.py",
+   "method": "离线 RouterGrid 给「双面都无他网铜且孔距合法」格；原生 DRC 反馈：每轮给仍『未连通』的 GND 焊盘在其近旁补孔（含焊盘内过孔 via-in-pad 档），未连焊盘数严格下降才保留，否则整轮回滚",
+   "added_accepted": 171,
+   "rounds": [
+    82,
+    34,
+    28,
+    27
+   ],
+   "rollback_round": "r5 加 22 孔无改善→回滚",
+   "final_cleanup": {
+    "script": "out/17sheng/v3_final_apply.py",
+    "deleted_isolated_gnd_vias": 39,
+    "added_stub_lines": 22,
+    "added_stub_vias": 4,
+    "stub_pads": [
+     "C19_2",
+     "C9_2",
+     "CARD1_10",
+     "U18_63",
+     "U7_18",
+     "U9_11",
+     "U9_9"
+    ],
+    "stub_len_mil": "12-499"
+   }
+  },
+  "gnd_objects": {
+   "gnd_pads": 114,
+   "gnd_vias_final": 136,
+   "pads_connected_by_pour_or_stub": 89,
+   "pads_still_disconnected": 25,
+   "vias_still_isolated": 26
+  }
+ },
+ "final_board": {
+  "lines": 4501,
+  "lines_by_layer": {
+   "1": 2306,
+   "2": 2195
+  },
+  "lines_by_width": {
+   "10.0": 3697,
+   "12.0": 804
+  },
+  "vias": 569,
+  "vias_spec": "全部 12/24 mil",
+  "gnd_stub_lines": 22,
+  "pours": 2,
+  "ratlines_eda": 63,
+  "saved": true,
+  "disk": "PCB.epcb2 6.55MB 已写盘（save 返回 disk.changed=true）"
+ },
+ "native_drc_final": {
+  "leaves": 113,
+  "breakdown": {
+   "GND_connection_errors": 51,
+   "GND_SMD_pad": 23,
+   "GND_TH_pad": 2,
+   "GND_via": 26,
+   "other_net_connection_errors": 62,
+   "corresponds_to": "32 条未布通的非 GND 连接端点"
+  },
+  "clearance_violations": 0,
+  "note": "v2 的 10 条板框间距（CN3..CN6/DC1）在 v3 布局后已消失；无任何铜-铜/孔-孔/板框间距违规"
+ },
+ "offline_check_final": {
+  "overall": "FAIL",
+  "PASS": 5,
+  "WARN": 59,
+  "FAIL": 1523,
+  "fail_by_rule": {
+   "SPACING-01": 1371,
+   "DANGLING-01": 30,
+   "KEEPOUT-IND-01": 9,
+   "DRC-NATIVE-01": 113
+  },
+  "spacing": {
+   "required_mil_all": 20.0,
+   "kinds": {
+    "line-line": 955,
+    "line-via": 338,
+    "line-pad": 63,
+    "via-via": 15
+   },
+   "note": "全部是 rules.json 里 analog/clock 类 20mil 间距规则；工艺 6mil 间距 0 违规"
+  },
+  "warn_by_rule": {
+   "ANGLE-01": 46,
+   "PLACE-DECAP-01": 13
+  },
+  "pass_rules": [
+   "DATA-GEOM-01",
+   "KEEPOUT-XTAL-01",
+   "OVERLAP-01",
+   "WIDTH-CURRENT-01",
+   "WIDTH-RULE-01"
+  ],
+  "keepout_ind_note": "9 条均为 L1(VDDA/VDD)/L2(VDC/VIN)/L3($5N4196/+5V) 自身网焊盘 24mil 接入走廊内连线；RouterGrid 故意豁免该走廊，check 未豁免",
+  "dangling_note": "30 个悬空端点是拆除重布多次 reroute 留下的短桩端（未清理）"
+ },
+ "incidents": [
+  {
+   "what": "用户会话 9d3af69d（GUI）渲染进程 OOM 退出（render-process-gone: oom）",
+   "when": "GND 缝合孔 DRC 反馈迭代（多轮 rebuildAllCopperRegions，每轮重建 300+ 铜区）后期",
+   "impact": "该 GUI 窗口被关闭；此前一次 save 已成功（4479 线/604 孔/2 铺铜 已落盘）",
+   "recovery": "改用无头会话 28ade856 打开同一工程完成收尾（删孤立孔/加短引线/1 次 rebuild/DRC/save）后关闭；未触碰另一用户窗口 21666bde（四层板）；D:/PCB/蓝桥杯模拟题/四层板.eprj2 全程未动"
+  }
+ ],
+ "honest_limits": [
+  "非 GND 仍有 32 条连接未布通（27 个网，集中在 X/Y/Z 电机驱动 STEP/ENABLE/OUT2A、X_RESET、ADC_CH1/CH4、CARD_D2/D3、ECA/ECB、LCD、VDDA、VM）",
+  "GND 仍有 25 个焊盘（23 SMD + 2 TH）+ 26 个缝合孔处于孤立铜岛：铺铜被 4501 条走线切割，近旁已无合法孔位（via-in-pad 也被邻近他网铜挡住）；未用长走线硬连",
+  "analog/clock 类 20mil 间距未在布线器实现（1371 条 SPACING-01 全是该规则；6mil 工艺间距 0 违规）",
+  "PLACE-DECAP-01 13 条 WARN：单面布局后部分去耦距 IC 电源脚 155-459mil",
+  "未铺其它网络铜（VDD/VDDA 等仍走线）；保留 2 层无内层平面",
+  "U12 机械盾脚 EH 的焊盘位置由 EDA 控制（与旋转公式差 425mil），以 EDA 为准"
+ ],
+ "tool_changes_this_round": "xianling/ 无改动（本轮脚本均在 out/17sheng/，未入 git）；沿用上一轮修复后的 router_grid._emit / check.py",
+ "artifacts": [
+  "out/17sheng/placement_v3.json",
+  "out/17sheng/layout_v3.png",
+  "out/17sheng/ledger_layout_v3.json",
+  "out/17sheng/seq3_route.py",
+  "out/17sheng/v3_sig_then_pwr.json",
+  "out/17sheng/v3_rip2.py",
+  "out/17sheng/v3_rip2a.json",
+  "out/17sheng/log_v3_rip2a.txt",
+  "out/17sheng/v3_cov.py",
+  "out/17sheng/v3_pour.py",
+  "out/17sheng/v3_stitch2.py",
+  "out/17sheng/v3_stub_plan.py",
+  "out/17sheng/stub_plan_v3_rip2a.json",
+  "out/17sheng/v3_final_apply.py",
+  "out/17sheng/board_final_v3_rip2a.json",
+  "out/17sheng/board_final_v3_rip2a.png",
+  "out/17sheng/drc_final_v3_rip2a.json",
+  "out/17sheng/gates_final_v3_rip2a.json",
+  "out/17sheng/check_final_v3_rip2a.json",
+  "out/17sheng/ledger_final_v3_rip2a.json"
+ ]
+}

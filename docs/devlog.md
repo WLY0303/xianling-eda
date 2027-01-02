@@ -334,3 +334,17 @@
 - **顺手修的工具 bug（258 tests OK）**：① `RouterGrid`/`NetRouter._emit`：前缀裁剪跨层时丢换层过孔 → 底层去耦焊盘到顶层同网铜的纯换层连接发空（'empty' 失败把 GND/VDD 卡死在几十个孤岛），补回被裁前缀里的换层过孔；② `check.py`：OVAL 焊盘按跑道形（stadium）精确判定（原按椭圆内切，焊盘两端角被误判悬空）；焊盘间距/端点落盘按器件层过滤（底面 SMD 焊盘不与顶层走线比间距，`extract` 增 `clayer`）。
 - **诚实边界**：① 布线只完成 91.1% 连接，剩余 41 条飞线集中在 X/Y/Z 电机驱动（STEP/ENABLE/OUT1A/OUT2A）、TTL_CHx、LCD_*、CARD_D*、GND/VDD 少量孤岛（153 网中 35 网未全通）；② 模拟/时钟 20mil 间距未实现（栅格统一 6mil）；③ 板边间距 10 条待内移器件后重布；④ 未铺铜；⑤ 去耦在底层，需双面贴装；⑥ 本轮未再动 `四层板.eprj2`。
 - **证据/产物**：`docs/evidence/route-17sheng-2027-01-02.json`；`out/17sheng/{placement.json,board_after_layout.json,rules.json,seq2_rip1.json,board_seq2_rip1.json,drc_seq2_rip1.json,check_seq2_rip1_final.json,layout.png}`。
+
+## 2027-01-02（线灵17省赛 v3）按用户反馈重排布局（单面 173 件）+ GND 改「铺铜+缝合孔」+ 拆阻重布 32 条未通
+
+**用户反馈**：① 3D 里器件摆位错、整体乱、中间紧密两边散；② GND 全用走线连在一起是错的，打孔铺铜即可。→ 推翻 v2 布局重新整板摆件，GND 退出布线网络、改双面铺铜+缝合过孔。
+
+- **布局 v3**（`out/17sheng/place_v3.py` → `placement_v3.json`，`apply_layout_v3.py` 清旧铜 → 173 件移动+旋转回读 0 mismatch → save）：**173 件全放顶层（单面贴装）**，旋转 0°162 / 90°9 / 180°1 / 270°1；连接器贴四边（CN1/CN2/CN3..CN6/CN7/LCD1/CARD1/P2..P4/DC1/CN1）+ 中心分区（U18 主控、U5/U7/U11 驱动一行、左侧电源/运放、右侧通讯）。以 `3D Model Transform` 包围盒做 3D 本体校核（rx=90/270 交换宽高，U12 EC11 除外）→ **3D 本体重叠 0、出板 0**；焊盘回读最大偏差 0.02mil（U12 盾脚 EH 例外，EDA 自身不随旋转，以 EDA 为准）。`check` PLACE-DECAP 由 1 条变 **13 条 WARN**（单面后部分去耦距 IC 电源脚 155–459mil）。
+- **布线**（`seq3_route.py` 不布 GND：152 网 → 106 通/46 阻，59 条连接未通；`v3_rip2.py` 改成**按 单/双/三/全 子集拆阻挡网**再重布，接受 26 次 → 未通 59→**32**，用 1502s）。落盘 `apply_route.py v3_rip2a`：433 孔 + 4478 线 0 失败（回读 4479 线：1 条交点切段）。**非 GND MST 347 条连 315 条 = 90.8%**，152 网中 125 全通/9 部分/18 空；未通仍集中在 X/Y/Z 驱动（STEP/ENABLE/OUT2A/X_RESET）、ADC_CH1/CH4、CARD_D2/D3、ECA/ECB、LCD、VDDA、VM。
+- **GND 不再走线**：`v3_pour.py` 建 **GND_TOP + GND_BOT 整板铺铜**（solid，矩形内缩 13mil，(13,13)-(4711.409,3136.606)；fills 初值 233/74）。`v3_stitch2.py`：离线 RouterGrid 找「双面都无他网铜且孔距合法」格，按**原生 DRC 反馈迭代**给仍未连通的 GND 焊盘在近旁补缝合孔（12/24mil，含焊盘内过孔档），未连焊盘数必须严格下降才保留否则整轮回滚 → 接受 171 孔（82+34+28+27，r5 加 22 孔无改善回滚）。`v3_stub_plan.py` + `v3_final_apply.py`：删 39 个孤立 GND 缝合孔，给 7 个被围死焊盘（C19_2/C9_2/CARD1_10/U18_63/U7_18/U9_11/U9_9）补 12–499mil 短引线（22 线 + 4 孔）。最终 **GND 114 焊盘 89 个由铺铜/短引线连通、25 个仍孤立（23 SMD+2 TH），136 个 GND 过孔 26 个孤立**。
+- **最终板**：**4501 线**（顶 2306/底 2195；10mil 3697/12mil 804；其中 GND 短引线 22）+ **569 孔**（全部 12/24；信号 433 + GND 136）+ **2 铺铜**；EDA 飞线 **63**（32 条非 GND 未通 + GND 剩余）；`save` saved=true、磁盘 `PCB.epcb2` 6.55MB。
+- **原生 DRC**：113 叶 = GND 未连通 51（SMD 焊盘 23 + 通孔焊盘 2 + 过孔 26）+ 非 GND 未连通 62（=32 条未通连接端点）；**间距类 0 违规**（v2 的 10 条板框间距在 v3 布局后消失）。
+- **离线 check**（`check_final_v3_rip2a.json`）：overall FAIL，PASS 5 / WARN 59 / FAIL 1523。FAIL = SPACING-01 **1371**（required 全为 20mil：line-line 955 / line-via 338 / line-pad 63 / via-via 15 → 工艺 6mil 间距 0 违规）、DANGLING-01 30、KEEPOUT-IND-01 9（L1/L2/L3 自身网在 24mil 接入走廊内，check 未豁免）、DRC-NATIVE-01 113。WARN = ANGLE-01 46、PLACE-DECAP-01 13。
+- **事故与恢复**：缝合孔多轮 `rebuildAllCopperRegions`（每轮重建 300+ 铜区）把**用户 GUI 会话 9d3af69d 的渲染进程 OOM 打挂**（render-process-gone: oom，该窗口关闭）；崩溃前一次 save 已成功（4479 线/604 孔/2 铺铜）。收尾改用**无头会话 28ade856** 打开同一工程完成并关闭；另一用户窗口 21666bde（四层板）与本轮全程未动 `四层板.eprj2`。
+- **诚实边界**：非 GND 32 条连接未通；GND 25 焊盘 + 26 孔仍孤立（铺铜被 4501 线切碎，近旁无合法孔位）；analog/clock 20mil 间距未实现；PLACE-DECAP 13 WARN；未铺其它网；`xianling/` 本轮无改动（脚本都在 `out/17sheng/`）。
+- **证据**：`docs/evidence/route-17sheng-v3-2027-01-02.json`；渲染图 `out/17sheng/{layout_v3.png,board_final_v3_rip2a.png}`。
