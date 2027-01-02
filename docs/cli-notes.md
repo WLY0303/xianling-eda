@@ -453,3 +453,10 @@ format   (validate)
 
 - `tests/test_guards.py` 11 项：平面层拒布/显式越规/单 16 也拒；preflight 干净板 ok、贴边/出框焊盘与平面层走线报出；verify_routing 全覆盖 ok、空网与白名单、平面层线失败；compare_drc_to_floor 下界/超出；NegRouter 合成板布通 state/export 干净、`_rip` 后必须报 orphan+failed。合成板用直角矩形板框（顺带锁住 `inside_margin` 修复）。
 - 全量 `python -m unittest discover -s tests` → **241 项 OK**；`scripts/validate_samples.py` 13/13。
+
+## 19. 布局策略：布局未定 vs 布局固定（2027-01-02 用户定）
+
+- 动 PCB 之前先判布局状态：**布局未定**（新板 / 还没摆件 / 用户明确允许调布局）→ 可以先做最优布局改正再布线；**布局固定**（用户已给定坐标、已确认不动、或参照板复用过来的布局）→ **一个器件都不许挪/转/增删，只完成布线**。
+- 固定布局下的贴边/出框焊盘（如本板 F1/R14/R15/USB1 造成的 12 条 Board Outline 违规）与被围死的连接（GND R14.2、3V3 R15.1、`$1N98538` R14.1↔R15.2）是**固有残差**，如实报告，不得为了"清 DRC"擅自挪件。
+- 守卫：`preflight.verify_layout_unchanged(base, new)` 按位号逐项比对坐标/旋转/层/焊盘指纹（坐标容差 0.01mil），返回 `ok/moved/added/removed/pads_changed`；固定布局落盘前后各跑一次，`ok:false` 即停手。`tests/test_guards.py::TestLayoutGuard` 4 项锁回归（挪位/旋转/增删/焊盘位移/容差内不报）。
+- 规则落点：`AGENTS.md` 第 9 条、`docs/pcb-routing-sop.md` §0.1、工作区 `.workbuddy/memory/MEMORY.md`。

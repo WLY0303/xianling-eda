@@ -294,3 +294,9 @@
 **卡在哪**：只用 1/2 信号层（SOP）做 PathFinder 软协商，12 轮从 12731 冲突格降到 4588 后卡在 ~4700–4900（108 网），failed_conns 已收敛到 3（= 3 条静态死连接：R14.2 GND / R15.1 3V3 / $1N98538 R14.1↔R15.2）；瓶颈是 2 层容量 + 现代价模型（hw=1.2、present 罚金封顶 5×30、hist 25/轮），不是程序错。另 4 个贴边器件（F1/R14/R15/USB1）用户的决定是**布局完全不动** → Board Outline 12 条 + 3 条死连接记固有。
 **明天做什么**：用户指示再动；可选方向：改 2 层协商代价权重/连接级协商（不碰内层平面）、或把守卫接入 `route`/落盘流水线 CLI、再落盘到用户工程并读门禁。
 **沉淀**：`docs/cli-notes.md` §18；`xianling/preflight.py` + `tests/test_guards.py`（241 tests OK、13/13 samples）；`out/lab_neg_soft.py` 实验脚本；工作区 `.workbuddy/memory/2027-01-02.md`。
+
+## 2027-01-02（续）布局策略守卫：布局固定=只布线不动件
+
+- 用户规则：布局未定可做最优布局改正；布局固定（已给定/已确认）一器件不动、只完成布线，固有残差如实报告。
+- 落地：`AGENTS.md` 第 9 条、`docs/pcb-routing-sop.md` §0.1、`docs/cli-notes.md` §19、`xianling/preflight.py: verify_layout_unchanged()`、`tests/test_guards.py +4`（245 tests OK，13/13 samples）。提交 `3d515eb`。
+- 当前板（线灵梁山·镜像布局）按用户决定 = 布局固定：不挪 F1/R14/R15/USB1；只布 1/2 信号层（`RouterGrid` 平面层守卫已强制），GND/3V3 走平面短桩+过孔。2 层 PathFinder 连接粒度软协商从 conflict_cells 12731 一路降到 ~3400（~23 轮），继续长跑看能否清零；硬障碍定点修复几乎无效（176 里只修 3 条：现有布局把每条冲突连接的 13.5mil 硬通道都占满了）。
