@@ -1,0 +1,56 @@
+{
+ "schemaVersion": "rules/0.1",
+ "process": {
+  "name": "decap-fixture",
+  "layers": 2,
+  "copper_oz": 1.0,
+  "min_width_mil": 3.5,
+  "min_spacing_mil": 6.0,
+  "min_drill_mil": 12.0
+ },
+ "rules": [
+  {
+   "net": "GND",
+   "class": "ground",
+   "width_mil": 10.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "rule_ids": [
+    "CLASS-GND-POUR"
+   ],
+   "reason": "地"
+  },
+  {
+   "net": "+5V",
+   "class": "power",
+   "width_mil": 12.0,
+   "spacing_mil": 6.0,
+   "current_a": 1.0,
+   "via": {
+    "drill_mil": 16.0,
+    "diameter_mil": 28.0
+   },
+   "rule_ids": [
+    "CLASS-PWR-MIN"
+   ],
+   "reason": "电源"
+  },
+  {
+   "net": "SIG",
+   "class": "signal",
+   "width_mil": 6.0,
+   "spacing_mil": 6.0,
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "rule_ids": [
+    "CLASS-SIG-W"
+   ],
+   "reason": "信号"
+  }
+ ]
+}

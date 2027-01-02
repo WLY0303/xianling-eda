@@ -6,7 +6,7 @@
     plan  —— 阶段 3 (W3) 布线规划（已实现：phases/keepouts/tips/steps + playbook）
     route —— 阶段 4 (W4) 辅助布线（已实现：按 plan 逐段落笔 + 回读 + 账本 + 回退重试 + 续跑 + 收尾门禁）
     check —— 阶段 4 (W4) 规则合规校验（已实现：四态 PASS/WARN/FAIL/UNKNOWN，缺数据报 UNKNOWN）
-    mcp   —— 阶段 5 (W5) MCP 服务
+    mcp   —— 阶段 5 (W5) MCP 服务（已实现：xianling/mcp_server.py，7 tools + 3 resources，stdio）
 """
 from __future__ import annotations
 
@@ -768,6 +768,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_snap(args)
     if args.command == "reuse":
         return _cmd_reuse(args)
+    if args.command == "mcp":
+        from .mcp_server import main as mcp_main
+
+        return mcp_main(["--transport", args.transport, "--port", str(args.port)])
     print(f"xianling {args.command}: " + _STUB.format(phase=args.phase), file=sys.stderr)
     return 2
 

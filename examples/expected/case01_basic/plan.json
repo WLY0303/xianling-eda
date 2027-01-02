@@ -1,0 +1,998 @@
+{
+ "planVersion": "plan/0.2",
+ "project": "/线灵555练习板",
+ "rulesDigest": "sha256:b5467c21e3f0710b",
+ "boardDigest": "sha256:d1cd80407621b6a8",
+ "phaseOrder": [
+  "power",
+  "clock",
+  "diff",
+  "analog",
+  "signal",
+  "ground"
+ ],
+ "summary": {
+  "nets": 7,
+  "phases": 6,
+  "steps": 11,
+  "steps_by_kind": {
+   "route": 6,
+   "via": 3,
+   "pour": 1,
+   "finish": 1
+  },
+  "keepouts": 0,
+  "keepouts_by_rule": {},
+  "tips": 3,
+  "tips_by_severity": {
+   "INFO": 3,
+   "WARN": 0,
+   "FAIL": 0
+  },
+  "channels": {
+   "checked": 6,
+   "ok": 6,
+   "tight": 0,
+   "crowded": 0
+  },
+  "via_budget_total": 9,
+  "layer_changes": 3
+ },
+ "layer_plan": {
+  "layers": [
+   {
+    "layer": 1,
+    "name": "Top",
+    "role": "route: 全部信号 / 电源主干与扇出"
+   },
+   {
+    "layer": 2,
+    "name": "Bottom",
+    "role": "pour: GND 底铺铜（参考平面靠底层铺铜，差分/时钟路径短且不跨分割）"
+   }
+  ],
+  "net_layers": {
+   "CONT": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "DIS": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "GND": {
+    "class": "ground",
+    "route": null,
+    "plane": 2,
+    "plane_name": "BOT_GND"
+   },
+   "LEDA": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "OUT": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "THRES": {
+    "class": "signal",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   },
+   "VCC": {
+    "class": "power",
+    "route": 1,
+    "plane": null,
+    "plane_name": null
+   }
+  },
+  "plane_map": {
+   "GND": 2
+  },
+  "pours": [
+   {
+    "net": "GND",
+    "layer": 2,
+    "name": "BOT_GND",
+    "role": "pour"
+   }
+  ],
+  "reference_note": "2 层：Top 走全部线；Bottom 走 GND 铺铜作参考平面（无内层平面，差分/时钟路径尽量短且不跨分割）。",
+  "diff_layer_policy": "差分对同层（外层微带）；换层只用 Bottom(2) 短跳，每对 ≤2 孔，换层孔旁补 GND 回流缝合孔",
+  "rule_ids": [
+   "LAYER-PLAN-01"
+  ],
+  "source": "docs/pcb-routing-sop.md §1（Top–IN1 GND–IN2 +5V–Bottom；内层整板平面不分割）；EDA 层号约定 1=Top、2=Bottom、15=IN1、16=IN2（docs/cli-notes.md）"
+ },
+ "phases": [
+  {
+   "id": "P0",
+   "key": "power",
+   "label": "P0 大电流功率 / 电源回路",
+   "order": 0,
+   "classes": [
+    "power"
+   ],
+   "count": 1,
+   "nets": [
+    "VCC"
+   ],
+   "reason": "大电流/电源主干线宽最大、最先占通道，避免被细线堵死"
+  },
+  {
+   "id": "P1",
+   "key": "clock",
+   "label": "P1 时钟 / 晶振",
+   "order": 1,
+   "classes": [
+    "clock"
+   ],
+   "count": 0,
+   "nets": [],
+   "reason": "时钟/晶振走最短最直，先于普通信号锁定路径"
+  },
+  {
+   "id": "P2",
+   "key": "diff",
+   "label": "P2 高速差分 / 高速信号",
+   "order": 2,
+   "classes": [
+    "diff",
+    "highspeed"
+   ],
+   "count": 0,
+   "nets": [],
+   "reason": "差分对同层并行紧耦合、等长，优先于单端信号"
+  },
+  {
+   "id": "P3",
+   "key": "analog",
+   "label": "P3 模拟敏感",
+   "order": 3,
+   "classes": [
+    "analog"
+   ],
+   "count": 0,
+   "nets": [],
+   "reason": "模拟敏感线远离数字/功率干扰源，优先独占通道"
+  },
+  {
+   "id": "P4",
+   "key": "signal",
+   "label": "P4 普通 IO / 控制",
+   "order": 4,
+   "classes": [
+    "signal",
+    "other"
+   ],
+   "count": 5,
+   "nets": [
+    "CONT",
+    "DIS",
+    "LEDA",
+    "OUT",
+    "THRES"
+   ],
+   "reason": "普通 IO / 控制线最后布，可换层或绕行"
+  },
+  {
+   "id": "P5",
+   "key": "ground",
+   "label": "P5 地 / 测试点 / 铺铜",
+   "order": 5,
+   "classes": [
+    "ground"
+   ],
+   "count": 1,
+   "nets": [
+    "GND"
+   ],
+   "reason": "地以整板铺铜 + 扇出过孔收尾，不参与抢通道"
+  }
+ ],
+ "keepouts": [],
+ "tips": [
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "VCC：12mil 主干先行，电流 1A；就近打过孔接平面/内层，不绕长线",
+   "related_nets": [
+    "VCC"
+   ]
+  },
+  {
+   "rule_id": "PHASE-ORDER-01",
+   "severity": "INFO",
+   "text": "GND：内层整板地平面 + 底层地铺铜，缝合孔按 4mm 网格沿板边一圈并就近补回流孔；内层参考平面不分割，差分/时钟不跨分割",
+   "related_nets": [
+    "GND"
+   ]
+  },
+  {
+   "rule_id": "CHECK-GATE-01",
+   "severity": "INFO",
+   "text": "收尾门禁：重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0；原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]；官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil；回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规；目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+  }
+ ],
+ "channels": {
+  "summary": {
+   "method": "网格占用 + 横截面容量粗判：取网络引脚 bbox 中线竖/横两个截面，选净空较小者；需求=穿过截面的各网络 pitch 之和，利用率=需求/净空",
+   "grid_mil": 25.0,
+   "safety_spacing_mil": 6.0,
+   "board_extent_mil": [
+    0.0,
+    0.0,
+    1345.25,
+    1080.0
+   ],
+   "grid_cells": [
+    54,
+    44
+   ],
+   "checked": 6,
+   "ok": 6,
+   "tight": 0,
+   "crowded": 0,
+   "rule_ids": [
+    "CHANNEL-EST-01"
+   ],
+   "source": "网格占用 + 横截面容量粗判（线灵规划近似，非布线求解器）；6mil 取嘉立创免费工艺 Safe Spacing 默认值；器件缺 bbox 时按中心 ±50mil 名义占位（标注 nominal）"
+  },
+  "items": [
+   {
+    "net": "CONT",
+    "class": "signal",
+    "bbox": [
+     850.0,
+     655.5,
+     1022.4,
+     700.0
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 687.5,
+     "span_mil": [
+      900.0,
+      1000.0
+     ],
+     "bounded_by": [
+      "U1",
+      "C2"
+     ]
+    },
+    "free_width_mil": 100.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 6,
+    "demand_nets": 1,
+    "demand_mil": 16.0,
+    "utilization": 0.16,
+    "status": "ok",
+    "crossing_nets": [
+     "CONT"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "DIS",
+    "class": "signal",
+    "bbox": [
+     629.7,
+     655.5,
+     690.3,
+     950.0
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 662.5,
+     "span_mil": [
+      700.0,
+      925.0
+     ],
+     "bounded_by": [
+      "U1",
+      "R2"
+     ]
+    },
+    "free_width_mil": 225.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 14,
+    "demand_nets": 3,
+    "demand_mil": 50.0,
+    "utilization": 0.22,
+    "status": "ok",
+    "crossing_nets": [
+     "DIS",
+     "THRES",
+     "VCC"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "LEDA",
+    "class": "signal",
+    "bbox": [
+     1029.7,
+     344.5,
+     1329.5,
+     344.6
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 337.5,
+     "span_mil": [
+      1050.0,
+      1250.0
+     ],
+     "bounded_by": [
+      "R3",
+      "LED1"
+     ]
+    },
+    "free_width_mil": 200.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 12,
+    "demand_nets": 0,
+    "demand_mil": 0.0,
+    "utilization": 0.0,
+    "status": "ok",
+    "crossing_nets": [],
+    "suggestions": []
+   },
+   {
+    "net": "OUT",
+    "class": "signal",
+    "bbox": [
+     750.0,
+     344.5,
+     970.3,
+     344.5
+    ],
+    "scan": {
+     "axis": "h",
+     "at_mil": 337.5,
+     "span_mil": [
+      900.0,
+      950.0
+     ],
+     "bounded_by": [
+      "U1",
+      "R3"
+     ]
+    },
+    "free_width_mil": 50.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 3,
+    "demand_nets": 0,
+    "demand_mil": 0.0,
+    "utilization": 0.0,
+    "status": "ok",
+    "crossing_nets": [],
+    "suggestions": []
+   },
+   {
+    "net": "THRES",
+    "class": "signal",
+    "bbox": [
+     320.6,
+     344.5,
+     750.0,
+     950.0
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 537.5,
+     "span_mil": [
+      700.0,
+      1100.0
+     ],
+     "bounded_by": [
+      "U1",
+      "BOARD_EDGE"
+     ]
+    },
+    "free_width_mil": 400.0,
+    "lane_pitch_mil": 16.0,
+    "capacity_lanes": 25,
+    "demand_nets": 1,
+    "demand_mil": 16.0,
+    "utilization": 0.04,
+    "status": "ok",
+    "crossing_nets": [
+     "THRES"
+    ],
+    "suggestions": []
+   },
+   {
+    "net": "VCC",
+    "class": "power",
+    "bbox": [
+     550.0,
+     344.5,
+     850.0,
+     800.0
+    ],
+    "scan": {
+     "axis": "v",
+     "at_mil": 712.5,
+     "span_mil": [
+      700.0,
+      925.0
+     ],
+     "bounded_by": [
+      "U1",
+      "R2"
+     ]
+    },
+    "free_width_mil": 225.0,
+    "lane_pitch_mil": 18.0,
+    "capacity_lanes": 12,
+    "demand_nets": 2,
+    "demand_mil": 34.0,
+    "utilization": 0.15,
+    "status": "ok",
+    "crossing_nets": [
+     "THRES",
+     "VCC"
+    ],
+    "suggestions": []
+   }
+  ]
+ },
+ "via_budget": {
+  "total": 9,
+  "by_net": {
+   "CONT": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "DIS": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 3,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "GND": {
+    "class": "ground",
+    "budget": 3,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "3 个 SMD 焊盘各 1 个扇出过孔到地平面（通孔焊盘免打孔）"
+   },
+   "LEDA": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "OUT": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 2,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "THRES": {
+    "class": "signal",
+    "budget": 1,
+    "pads": 4,
+    "via": {
+     "drill_mil": 12.0,
+     "diameter_mil": 24.0
+    },
+    "reason": "换层预留 1 个（同层直连用 0）"
+   },
+   "VCC": {
+    "class": "power",
+    "budget": 1,
+    "pads": 3,
+    "via": {
+     "drill_mil": 16.0,
+     "diameter_mil": 28.0
+    },
+    "reason": "1 个 SMD 焊盘/分支就近打孔（16/28mil）"
+   }
+  },
+  "rule_ids": [
+   "VIA-BUDGET-01"
+  ],
+  "note": "过孔预算=规划上限（非落板计数）；落板以 DRC/连通为准"
+ },
+ "layer_changes": [
+  {
+   "net": "GND",
+   "ref": "C1",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 2,
+   "at": [
+    429.4,
+    500.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 7,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "C2",
+   "pin": "2",
+   "from_layer": 1,
+   "to_layer": 2,
+   "at": [
+    1107.6,
+    700.0
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 8,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  },
+  {
+   "net": "GND",
+   "ref": "LED1",
+   "pin": "1",
+   "from_layer": 1,
+   "to_layer": 2,
+   "at": [
+    1240.5,
+    344.4
+   ],
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "step": 9,
+   "reason": "SMD 焊盘短桩扇出后换层到平面（无盘中孔）"
+  }
+ ],
+ "steps": [
+  {
+   "seq": 1,
+   "net": "VCC",
+   "kind": "route",
+   "class": "power",
+   "layer": 1,
+   "from": [
+    550.0,
+    655.5
+   ],
+   "to": [
+    850.0,
+    344.5
+   ],
+   "waypoints": [
+    [
+     550.0,
+     655.5
+    ],
+    [
+     570.3,
+     800.0
+    ],
+    [
+     850.0,
+     344.5
+    ]
+   ],
+   "width_mil": 12.0,
+   "via_count": 0,
+   "depends_on": [],
+   "rule_ids": [
+    "IPC-2221-W-EXT",
+    "PROC-MIN-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "power 网络：宽 12mil / 间距 6mil，层 1（IPC-2221-W-EXT/PROC-MIN-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 3 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 3,
+   "estimated_length_mil": 680.44,
+   "phase": "P0"
+  },
+  {
+   "seq": 2,
+   "net": "CONT",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    850.0,
+    655.5
+   ],
+   "to": [
+    1022.4,
+    700.0
+   ],
+   "waypoints": [
+    [
+     850.0,
+     655.5
+    ],
+    [
+     1022.4,
+     700.0
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    1
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 10mil / 间距 6mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 178.05,
+   "phase": "P4"
+  },
+  {
+   "seq": 3,
+   "net": "DIS",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    629.7,
+    800.0
+   ],
+   "to": [
+    690.3,
+    950.0
+   ],
+   "waypoints": [
+    [
+     629.7,
+     800.0
+    ],
+    [
+     650.0,
+     655.5
+    ],
+    [
+     690.3,
+     950.0
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    2
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 10mil / 间距 6mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 3 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 3,
+   "estimated_length_mil": 443.16,
+   "phase": "P4"
+  },
+  {
+   "seq": 4,
+   "net": "LEDA",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    1029.7,
+    344.5
+   ],
+   "to": [
+    1329.5,
+    344.6
+   ],
+   "waypoints": [
+    [
+     1029.7,
+     344.5
+    ],
+    [
+     1329.5,
+     344.6
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    3
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 10mil / 间距 6mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 299.8,
+   "phase": "P4"
+  },
+  {
+   "seq": 5,
+   "net": "OUT",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    750.0,
+    344.5
+   ],
+   "to": [
+    970.3,
+    344.5
+   ],
+   "waypoints": [
+    [
+     750.0,
+     344.5
+    ],
+    [
+     970.3,
+     344.5
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    4
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 10mil / 间距 6mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 2 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 2,
+   "estimated_length_mil": 220.3,
+   "phase": "P4"
+  },
+  {
+   "seq": 6,
+   "net": "THRES",
+   "kind": "route",
+   "class": "signal",
+   "layer": 1,
+   "from": [
+    320.6,
+    500.0
+   ],
+   "to": [
+    749.7,
+    950.0
+   ],
+   "waypoints": [
+    [
+     320.6,
+     500.0
+    ],
+    [
+     650.0,
+     344.5
+    ],
+    [
+     750.0,
+     655.5
+    ],
+    [
+     749.7,
+     950.0
+    ]
+   ],
+   "width_mil": 10.0,
+   "via_count": 0,
+   "depends_on": [
+    5
+   ],
+   "rule_ids": [
+    "CLASS-SIG-W",
+    "PROC-MIN-S",
+    "PROC-VIA"
+   ],
+   "reason": "signal 网络：宽 10mil / 间距 6mil，层 1（CLASS-SIG-W/PROC-MIN-S/PROC-VIA）；按最近邻串联 4 个焊盘点，建议路径点见 waypoints（规划级，落板可微调）",
+   "keepout_refs": [],
+   "pin_count": 4,
+   "estimated_length_mil": 985.44,
+   "phase": "P4"
+  },
+  {
+   "seq": 7,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 2,
+   "from": [
+    399.4,
+    500.0
+   ],
+   "to": [
+    429.4,
+    500.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    6
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C1.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 BOT_GND（层 2）",
+   "keepout_refs": [],
+   "ref": "C1",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 8,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 2,
+   "from": [
+    1077.6,
+    700.0
+   ],
+   "to": [
+    1107.6,
+    700.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    7
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "C2.2 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 BOT_GND（层 2）",
+   "keepout_refs": [],
+   "ref": "C2",
+   "pin": "2",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 9,
+   "net": "GND",
+   "kind": "via",
+   "class": "ground",
+   "layer": 2,
+   "from": [
+    1270.5,
+    344.4
+   ],
+   "to": [
+    1240.5,
+    344.4
+   ],
+   "width_mil": 12.0,
+   "via_count": 1,
+   "depends_on": [
+    8
+   ],
+   "rule_ids": [
+    "CLASS-GND-POUR",
+    "PROC-MIN-S",
+    "PROC-VIA",
+    "FANOUT-01"
+   ],
+   "reason": "LED1.1 SMD 焊盘短桩 30mil 引出后打 1 个过孔（无盘中孔），接 BOT_GND（层 2）",
+   "keepout_refs": [],
+   "ref": "LED1",
+   "pin": "1",
+   "via": {
+    "drill_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "estimated_length_mil": 30.0,
+   "phase": "P5"
+  },
+  {
+   "seq": 10,
+   "net": "GND",
+   "kind": "pour",
+   "class": "ground",
+   "layer": 2,
+   "from": [
+    0.0,
+    0.0
+   ],
+   "to": [
+    1345.25,
+    1080.0
+   ],
+   "width_mil": 12.0,
+   "via_count": 0,
+   "depends_on": [
+    9
+   ],
+   "rule_ids": [
+    "LAYER-PLAN-01",
+    "CLASS-GND-POUR"
+   ],
+   "reason": "底层铺铜 BOT_GND：GND（层 2）；内层参考平面不分割；铺铜后按缝合孔规范补 GND 缝合孔（4mm 网格 + 换层孔就近回流，docs/pcb-routing-sop.md §4）",
+   "keepout_refs": [],
+   "pour_name": "BOT_GND",
+   "pour_role": "pour",
+   "phase": "P5"
+  },
+  {
+   "seq": 11,
+   "net": "",
+   "kind": "finish",
+   "layer": 0,
+   "depends_on": [
+    10
+   ],
+   "rule_ids": [
+    "CHECK-GATE-01"
+   ],
+   "reason": "收尾门禁：重算飞线 0 → 原生 DRC 0 → 官方等长 ≤10mil → 回读复核 0 违规 → 整板/局部目检",
+   "keepout_refs": [],
+   "gates": [
+    "重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0",
+    "原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]",
+    "官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil",
+    "回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规",
+    "目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+   ],
+   "phase": "P5"
+  }
+ ]
+}

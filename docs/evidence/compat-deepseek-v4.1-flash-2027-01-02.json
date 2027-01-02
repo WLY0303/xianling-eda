@@ -1,0 +1,65 @@
+{
+ "tool": "compat_probe",
+ "label": "DeepSeek-V4.1-Flash @ WorkBuddy 5.13.2",
+ "date": "2027-01-02 10:45:31",
+ "version": {
+  "xianling": "0.1.0",
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0"
+ },
+ "git": {
+  "head": "fff60d4906311add7a3fc6cf6913fdd6c9b5cbcf",
+  "dirty": true
+ },
+ "commands": [
+  "python examples/cases/run_cases.py --report <tmp>/cases.json --out <tmp>/out",
+  "python scripts/mcp_e2e.py --report <tmp>/mcp.json"
+ ],
+ "ok": true,
+ "cases": {
+  "exit": 0,
+  "ok": true,
+  "passed": 3,
+  "total": 3,
+  "assertsPassed": 40,
+  "assertsTotal": 40,
+  "perCase": [
+   {
+    "case": "case01_basic",
+    "ok": true,
+    "checks": "18/18"
+   },
+   {
+    "case": "case02_violation",
+    "ok": true,
+    "checks": "11/11"
+   },
+   {
+    "case": "case03_rework",
+    "ok": true,
+    "checks": "11/11"
+   }
+  ],
+  "outputsSha256": "30cb5f2128a81a2abc5abc4b778f6038bdfb419af26caac6e04c85b665cb8194",
+  "outputFiles": [
+   "case01_basic/check.json",
+   "case01_basic/journal.json",
+   "case01_basic/plan.json",
+   "case01_basic/playbook.json",
+   "case01_basic/rules.json",
+   "case02_violation/check_decap_far.json",
+   "case02_violation/check_thin_vcc.json",
+   "case03_rework/check_overlap.json",
+   "case03_rework/journal_rework.json"
+  ]
+ },
+ "mcp": {
+  "mode": "write",
+  "exit": 0,
+  "ok": true,
+  "stepsPassed": 17,
+  "stepsTotal": 17,
+  "assertsPassed": 46,
+  "assertsTotal": 46
+ }
+}

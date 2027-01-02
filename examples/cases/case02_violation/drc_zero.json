@@ -1,0 +1,5 @@
+{
+ "source": "555 最终板真实 DRC：route-555 真实 EDA 收尾门禁 drc PASS 0 违规（docs/evidence/route-555-2027-01-01.json leg2）；反例只看线宽/去耦规则，DRC 取 0 违规占位",
+ "violations": 0,
+ "details": []
+}

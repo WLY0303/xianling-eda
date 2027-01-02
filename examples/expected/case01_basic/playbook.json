@@ -1,0 +1,350 @@
+{
+ "playbookVersion": "playbook/0.1",
+ "planVersion": "plan/0.2",
+ "project": "/线灵555练习板",
+ "rulesDigest": "sha256:b5467c21e3f0710b",
+ "boardDigest": "sha256:d1cd80407621b6a8",
+ "phaseOrder": [
+  "power",
+  "clock",
+  "diff",
+  "analog",
+  "signal",
+  "ground"
+ ],
+ "dryRun": {
+  "executed": false,
+  "note": "本文件是规划级命令序列：xianling plan --dry-run 只校验不落笔；真正落笔由 W4 xianling route 执行"
+ },
+ "ops": [
+  {
+   "seq": 1,
+   "step": 1,
+   "phase": "P0",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 550.0,
+    "y1": 655.5,
+    "x2": 570.3,
+    "y2": 800.0,
+    "width_mil": 12.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "VCC",
+    "layer": 1,
+    "length_mil": 145.92
+   }
+  },
+  {
+   "seq": 2,
+   "step": 1,
+   "phase": "P0",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "VCC",
+    "layer": 1,
+    "x1": 570.3,
+    "y1": 800.0,
+    "x2": 850.0,
+    "y2": 344.5,
+    "width_mil": 12.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "VCC",
+    "layer": 1,
+    "length_mil": 534.52
+   }
+  },
+  {
+   "seq": 3,
+   "step": 2,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "CONT",
+    "layer": 1,
+    "x1": 850.0,
+    "y1": 655.5,
+    "x2": 1022.4,
+    "y2": 700.0,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "CONT",
+    "layer": 1,
+    "length_mil": 178.05
+   }
+  },
+  {
+   "seq": 4,
+   "step": 3,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "DIS",
+    "layer": 1,
+    "x1": 629.7,
+    "y1": 800.0,
+    "x2": 650.0,
+    "y2": 655.5,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "DIS",
+    "layer": 1,
+    "length_mil": 145.92
+   }
+  },
+  {
+   "seq": 5,
+   "step": 3,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "DIS",
+    "layer": 1,
+    "x1": 650.0,
+    "y1": 655.5,
+    "x2": 690.3,
+    "y2": 950.0,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "DIS",
+    "layer": 1,
+    "length_mil": 297.24
+   }
+  },
+  {
+   "seq": 6,
+   "step": 4,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1029.7,
+    "y1": 344.5,
+    "x2": 1329.5,
+    "y2": 344.6,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "LEDA",
+    "layer": 1,
+    "length_mil": 299.8
+   }
+  },
+  {
+   "seq": 7,
+   "step": 5,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 344.5,
+    "x2": 970.3,
+    "y2": 344.5,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "OUT",
+    "layer": 1,
+    "length_mil": 220.3
+   }
+  },
+  {
+   "seq": 8,
+   "step": 6,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 320.6,
+    "y1": 500.0,
+    "x2": 650.0,
+    "y2": 344.5,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "THRES",
+    "layer": 1,
+    "length_mil": 364.26
+   }
+  },
+  {
+   "seq": 9,
+   "step": 6,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 650.0,
+    "y1": 344.5,
+    "x2": 750.0,
+    "y2": 655.5,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "THRES",
+    "layer": 1,
+    "length_mil": 326.68
+   }
+  },
+  {
+   "seq": 10,
+   "step": 6,
+   "phase": "P4",
+   "command": "pcb_PrimitiveLine.create",
+   "args": {
+    "net": "THRES",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 655.5,
+    "x2": 749.7,
+    "y2": 950.0,
+    "width_mil": 10.0,
+    "locked": false
+   },
+   "expect": {
+    "primitive": "line",
+    "net": "THRES",
+    "layer": 1,
+    "length_mil": 294.5
+   }
+  },
+  {
+   "seq": 11,
+   "step": 7,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 429.4,
+    "y": 500.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 2
+   },
+   "note": "C1.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 12,
+   "step": 8,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1107.6,
+    "y": 700.0,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 2
+   },
+   "note": "C2.2 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 13,
+   "step": 9,
+   "phase": "P5",
+   "command": "pcb_PrimitiveVia.create",
+   "args": {
+    "net": "GND",
+    "x": 1240.5,
+    "y": 344.4,
+    "hole_mil": 12.0,
+    "diameter_mil": 24.0
+   },
+   "expect": {
+    "primitive": "via",
+    "net": "GND",
+    "layer_from": 1,
+    "layer_to": 2
+   },
+   "note": "LED1.1 SMD 焊盘短桩 30mil 后打孔（无盘中孔）"
+  },
+  {
+   "seq": 14,
+   "step": 10,
+   "phase": "P5",
+   "command": "pcb_PrimitivePour.create",
+   "args": {
+    "net": "GND",
+    "layer": 2,
+    "name": "BOT_GND",
+    "role": "pour",
+    "boundary": [
+     0.0,
+     0.0,
+     1345.25,
+     1080.0
+    ],
+    "outline_polygon": {
+     "polygon": [
+      "R",
+      280,
+      20,
+      1120,
+      1080,
+      0,
+      0
+     ]
+    }
+   },
+   "expect": {
+    "primitive": "pour",
+    "net": "GND",
+    "layer": 2
+   }
+  },
+  {
+   "seq": 15,
+   "step": 11,
+   "phase": "P5",
+   "command": "pcb_Document.save",
+   "args": {},
+   "note": "保存后按 gates 顺序验证：startCalculatingRatline → getRatlines().total==0 → pcb_Drc.check → getNetLength → 回读 dump"
+  }
+ ],
+ "gates": [
+  "重算飞线：pcb_Document.startCalculatingRatline() 后 getRatlines().total == 0",
+  "原生 DRC：pcb_Drc.check(true, false, true) → passed:true / details:[]",
+  "官方等长：pcb_Net.getNetLength() 差分对长度差 ≤10mil",
+  "回读复核：dump 实际板（lines/vias/pours）离线校验 0 违规",
+  "目检：整板 + 局部放大（差分紧耦合 / 无直角 / 缝合孔成网 / 过孔不贴焊盘）"
+ ]
+}

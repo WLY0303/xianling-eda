@@ -1,0 +1,481 @@
+{
+ "journalVersion": "journal/0.2",
+ "tool": "xianling route",
+ "planVersion": "plan/0.2",
+ "planDigest": "sha256:3106e5227670ed33",
+ "rulesDigest": "sha256:b5467c21e3f0710b",
+ "boardDigest": "sha256:d1cd80407621b6a8",
+ "project": null,
+ "mode": "sim",
+ "options": {
+  "pathsDigest": "sha256:ed8acb749c2db5c1",
+  "max_retries": 2,
+  "on_error": "stop"
+ },
+ "baseline": {
+  "nets": {
+   "OUT": [
+    "4624ca99f53fd6d9",
+    "74c44ff67bc9dbbd",
+    "7b8408fa7e148311"
+   ]
+  },
+  "lineCount": 3,
+  "viaCount": 0,
+  "pourCount": 0,
+  "state": {
+   "lines": {
+    "4624ca99f53fd6d9": {
+     "id": "4624ca99f53fd6d9",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 750.0,
+     "y1": 344.5,
+     "x2": 750.0,
+     "y2": 250.0,
+     "w": 10.0
+    },
+    "7b8408fa7e148311": {
+     "id": "7b8408fa7e148311",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 750.0,
+     "y1": 250.0,
+     "x2": 970.3,
+     "y2": 250.0,
+     "w": 10.0
+    },
+    "74c44ff67bc9dbbd": {
+     "id": "74c44ff67bc9dbbd",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 970.3,
+     "y1": 250.0,
+     "x2": 970.3,
+     "y2": 344.5,
+     "w": 10.0
+    }
+   },
+   "vias": {},
+   "pours": {}
+  }
+ },
+ "steps": [
+  {
+   "seq": 1,
+   "kind": "route",
+   "net": "OUT",
+   "class": "signal",
+   "phase": "P4",
+   "status": "done",
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "detours": [],
+   "paths_overridden": true,
+   "actions": {
+    "segments": 4,
+    "lines": 4,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 3,
+    "retries": 0,
+    "rollbacks": 0
+   }
+  },
+  {
+   "seq": 2,
+   "kind": "finish",
+   "net": "",
+   "class": "",
+   "phase": "P5",
+   "status": "done",
+   "rounds": [],
+   "detours": [],
+   "paths_overridden": false,
+   "actions": {
+    "segments": 0,
+    "lines": 0,
+    "vias": 0,
+    "pours": 0,
+    "deleted": 0,
+    "retries": 0,
+    "rollbacks": 0
+   },
+   "gates_ok": true,
+   "gates": {
+    "ratlines": "PASS",
+    "drc": "PASS",
+    "net_length": "NA",
+    "readback": "PASS",
+    "offline_check": "NA",
+    "manual": "TODO"
+   }
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "step": 1,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "delete",
+   "params": {
+    "reason": "先删后画：删除该网络基线旧线",
+    "ids": [
+     "4624ca99f53fd6d9",
+     "74c44ff67bc9dbbd",
+     "7b8408fa7e148311"
+    ]
+   },
+   "attempt": 1,
+   "add": [],
+   "delete": [],
+   "removed": [
+    "4624ca99f53fd6d9",
+    "74c44ff67bc9dbbd",
+    "7b8408fa7e148311"
+   ],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "gone": [
+     "4624ca99f53fd6d9",
+     "74c44ff67bc9dbbd",
+     "7b8408fa7e148311"
+    ],
+    "still_present": []
+   },
+   "status": "ok",
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 0,
+     "vias": 0,
+     "pours": 0
+    },
+    "disk": {
+     "sim": true,
+     "changed": true
+    }
+   },
+   "note": "先删后画：删除该网络基线旧线"
+  },
+  {
+   "round": 2,
+   "step": 1,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "line",
+   "params": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 344.5,
+    "x2": 750.0,
+    "y2": 250.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "sim-L-01001"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 94.5,
+    "total_mil": 94.5,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 94.5,
+    "delta_net_mil": 94.5,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 1,
+     "vias": 0,
+     "pours": 0
+    },
+    "disk": {
+     "sim": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "round": 3,
+   "step": 1,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "line",
+   "params": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 250.0,
+    "x2": 820.0,
+    "y2": 250.0,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "sim-L-01002"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 70.0,
+    "total_mil": 70.0,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 70.0,
+    "delta_net_mil": 70.0,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 2,
+     "vias": 0,
+     "pours": 0
+    },
+    "disk": {
+     "sim": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "round": 4,
+   "step": 1,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "line",
+   "params": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 820.0,
+    "y1": 250.0,
+    "x2": 914.5,
+    "y2": 344.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "sim-L-01003"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 133.643,
+    "total_mil": 133.643,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 133.643,
+    "delta_net_mil": 133.643,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 3,
+     "vias": 0,
+     "pours": 0
+    },
+    "disk": {
+     "sim": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "round": 5,
+   "step": 1,
+   "phase": "P4",
+   "net": "OUT",
+   "op": "line",
+   "params": {
+    "net": "OUT",
+    "layer": 1,
+    "x1": 914.5,
+    "y1": 344.5,
+    "x2": 970.3,
+    "y2": 344.5,
+    "width": 10.0
+   },
+   "attempt": 1,
+   "add": [
+    "sim-L-01004"
+   ],
+   "delete": [],
+   "removed": [],
+   "resplit": [],
+   "collision": [],
+   "readback": {
+    "covered": true,
+    "covered_mil": 55.8,
+    "total_mil": 55.8,
+    "created": null,
+    "created_present": false
+   },
+   "status": "ok",
+   "length_check": {
+    "created_mil": 55.8,
+    "delta_net_mil": 55.8,
+    "consistent": true
+   },
+   "persist": {
+    "saved": true,
+    "err": null,
+    "missing": [],
+    "counts": {
+     "lines": 4,
+     "vias": 0,
+     "pours": 0
+    },
+    "disk": {
+     "sim": true,
+     "changed": true
+    }
+   }
+  }
+ ],
+ "gates": {
+  "ratlines": {
+   "status": "PASS",
+   "value": 0,
+   "sample": []
+  },
+  "drc": {
+   "status": "PASS",
+   "violations": 0,
+   "leaves": []
+  },
+  "net_length": {
+   "status": "NA",
+   "note": "rules.json 无差分对，跳过官方等长门禁"
+  },
+  "readback": {
+   "status": "PASS",
+   "reconcile": {
+    "ledgerIds": 4,
+    "actualIds": 4,
+    "missing": [],
+    "unexpected": [],
+    "resplit_total": 0
+   }
+  },
+  "offline_check": {
+   "status": "NA",
+   "note": "后端不提供焊盘快照（sim 演练）；合规校验用 xianling check 对真实快照执行"
+  },
+  "manual": {
+   "status": "TODO",
+   "note": "人工目检（SOP §5 G6）：整板+局部放大看差分并行/无直角/缝合孔成网/过孔不贴焊盘"
+  },
+  "ok": true
+ },
+ "interrupted": false,
+ "final": {
+  "nets": {
+   "OUT": [
+    "sim-L-01001",
+    "sim-L-01002",
+    "sim-L-01003",
+    "sim-L-01004"
+   ]
+  },
+  "lineCount": 4,
+  "viaCount": 0,
+  "pourCount": 0,
+  "reconcile": {
+   "by_primitiveId": true,
+   "ledgerIds": 4,
+   "actualIds": 4,
+   "missing": [],
+   "unexpected": [],
+   "resplit_total": 0,
+   "netsConsistent": true,
+   "ok": true
+  },
+  "state": {
+   "lines": {
+    "sim-L-01001": {
+     "id": "sim-L-01001",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 750.0,
+     "y1": 344.5,
+     "x2": 750.0,
+     "y2": 250.0,
+     "w": 10.0
+    },
+    "sim-L-01002": {
+     "id": "sim-L-01002",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 750.0,
+     "y1": 250.0,
+     "x2": 820.0,
+     "y2": 250.0,
+     "w": 10.0
+    },
+    "sim-L-01003": {
+     "id": "sim-L-01003",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 820.0,
+     "y1": 250.0,
+     "x2": 914.5,
+     "y2": 344.5,
+     "w": 10.0
+    },
+    "sim-L-01004": {
+     "id": "sim-L-01004",
+     "net": "OUT",
+     "layer": 1,
+     "x1": 914.5,
+     "y1": 344.5,
+     "x2": 970.3,
+     "y2": 344.5,
+     "w": 10.0
+    }
+   },
+   "vias": {},
+   "pours": {}
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,328 @@
+{
+ "tool": "examples/cases/run_cases.py",
+ "python": "3.13.14",
+ "cases": [
+  {
+   "case": "case01_basic",
+   "ok": true,
+   "steps": [
+    {
+     "id": "rule",
+     "cmd": "python -m xianling rule examples/cases/case01_basic/netlist.json --stackup jlc-2l-1.6 --currents {\"VCC\":1.0} -o out/cases/case01_basic/rules.json",
+     "exit": 0,
+     "expectExit": 0,
+     "ok": true,
+     "stdoutTail": [
+      "rules: 7 nets -> out\\cases\\case01_basic\\rules.json",
+      "classes: ground=1, power=1, signal=5"
+     ]
+    },
+    {
+     "id": "plan",
+     "cmd": "python -m xianling plan out/cases/case01_basic/rules.json --board examples/cases/case01_basic/board.json -o out/cases/case01_basic/plan.json --emit-playbook out/cases/case01_basic/playbook.json",
+     "exit": 0,
+     "expectExit": 0,
+     "ok": true,
+     "stdoutTail": [
+      "channels: checked 6 (ok 6 / tight 0 / crowded 0)",
+      "via budget: 9 vias; layer changes: 3",
+      "steps: 11 (route 6 / via 3 / pour 1 / finish 1); playbook ops: 15",
+      "digests: rules sha256:b5467c21e3f0710b / board sha256:d1cd80407621b6a8"
+     ]
+    },
+    {
+     "id": "route",
+     "cmd": "python -m xianling route out/cases/case01_basic/plan.json --rules out/cases/case01_basic/rules.json --paths examples/cases/case01_basic/paths.json -o out/cases/case01_basic/journal.json",
+     "exit": 0,
+     "expectExit": 0,
+     "ok": true,
+     "stdoutTail": [
+      "rounds: 39（ok 39 / failed 0）；重试 0；回退 0",
+      "final: lines 35 / vias 3 / pours 1；对账 OK（账本 39 id ↔ 画布 39 id，切段豁免 0，missing 0，unexpected 0）",
+      "gates: ratlines PASS | drc PASS | net_length NA | readback PASS | offline_check NA | manual TODO",
+      "result: OK（步骤 11/11 完成）"
+     ]
+    },
+    {
+     "id": "check",
+     "cmd": "python -m xianling check examples/cases/case01_basic/board_final.json --rules out/cases/case01_basic/rules.json --journal examples/cases/case01_basic/journal_live_drc.json --json -o out/cases/case01_basic/check.json",
+     "exit": 0,
+     "expectExit": 0,
+     "ok": true,
+     "stdoutTail": [
+      "   \"message\": \"7 个网络的走线宽度 ≥ 规则 width_mil\"",
+      "  }",
+      " ]",
+      "}"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "id": "expected:examples/expected/case01_basic/rules.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "expected:examples/expected/case01_basic/plan.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "expected:examples/expected/case01_basic/playbook.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "expected:examples/expected/case01_basic/journal.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "expected:examples/expected/case01_basic/check.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "rules:7-nets",
+     "ok": true,
+     "note": "7 nets"
+    },
+    {
+     "id": "rules:VCC-power-12mil-1A",
+     "ok": true,
+     "note": "VCC=power 12.0mil 1.0A"
+    },
+    {
+     "id": "rules:classes",
+     "ok": true,
+     "note": "power 1 / signal 5 / ground 1"
+    },
+    {
+     "id": "plan:11-steps",
+     "ok": true,
+     "note": "{\"route\": 6, \"via\": 3, \"pour\": 1, \"finish\": 1}"
+    },
+    {
+     "id": "plan:reproducible-digest",
+     "ok": true,
+     "note": "sha256:b5467c21e3f0710b / sha256:d1cd80407621b6a8"
+    },
+    {
+     "id": "route:mode-sim",
+     "ok": true,
+     "note": "sim"
+    },
+    {
+     "id": "route:11-steps-done",
+     "ok": true,
+     "note": "11/11 done"
+    },
+    {
+     "id": "route:final-35-3-1",
+     "ok": true,
+     "note": "lines 35 / vias 3 / pours 1"
+    },
+    {
+     "id": "route:reconcile-39-39",
+     "ok": true,
+     "note": "ledger 39 ↔ canvas 39"
+    },
+    {
+     "id": "route:no-retry-no-rollback",
+     "ok": true,
+     "note": "重试 0 / 回退 0"
+    },
+    {
+     "id": "check:overall-PASS",
+     "ok": true,
+     "note": "{\"PASS\": 9, \"WARN\": 0, \"FAIL\": 0, \"UNKNOWN\": 0}"
+    },
+    {
+     "id": "check:native-drc-0",
+     "ok": true,
+     "note": "DRC 0 违规（来自 555 真实落板账本收尾门禁）"
+    },
+    {
+     "id": "check:no-FAIL-item",
+     "ok": true,
+     "note": "无 FAIL/UNKNOWN 条目"
+    }
+   ],
+   "checksPassed": 18,
+   "checksTotal": 18
+  },
+  {
+   "case": "case02_violation",
+   "ok": true,
+   "steps": [
+    {
+     "id": "check:thin-vcc",
+     "cmd": "python -m xianling check examples/cases/case02_violation/board_thin_vcc.json --rules examples/cases/case02_violation/rules_3a.json --drc examples/cases/case02_violation/drc_zero.json --json -o out/cases/case02_violation/check_thin_vcc.json",
+     "exit": 1,
+     "expectExit": 1,
+     "ok": true,
+     "stdoutTail": [
+      "   \"message\": \"线-线/线-过孔/过孔-过孔 间距全部 ≥ max(6mil, 双方 spacing_mil)（35 段 / 3 孔）\"",
+      "  }",
+      " ]",
+      "}"
+     ]
+    },
+    {
+     "id": "check:decap-far",
+     "cmd": "python -m xianling check examples/cases/case02_violation/board_decap_far.json --rules examples/cases/case02_violation/rules_decap.json --drc examples/cases/case02_violation/drc_zero.json --json -o out/cases/case02_violation/check_decap_far.json",
+     "exit": 0,
+     "expectExit": 0,
+     "ok": true,
+     "stdoutTail": [
+      "   \"message\": \"3 个网络的走线宽度 ≥ 规则 width_mil\"",
+      "  }",
+      " ]",
+      "}"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "id": "expected:examples/expected/case02_violation/check_thin_vcc.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "expected:examples/expected/case02_violation/check_decap_far.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "thin:overall-FAIL-exit1",
+     "ok": true,
+     "note": "{\"PASS\": 7, \"WARN\": 0, \"FAIL\": 2, \"UNKNOWN\": 0}"
+    },
+    {
+     "id": "thin:WIDTH-CURRENT-01-FAIL",
+     "ok": true,
+     "note": "VCC（3A）有 8/8 段走线宽 7.874mil < 规则要求 54mil（IPC-2221-W-EXT, PROC-MIN-W, PROC-MIN-S, "
+    },
+    {
+     "id": "thin:fix-gives-54mil",
+     "ok": true,
+     "note": "把 VCC 走线加宽到 ≥54mil（按 3A/外层 IPC-2221 ΔT10 计算）；或换 2oz 铜 / 多根并行"
+    },
+    {
+     "id": "thin:WIDTH-RULE-01-FAIL",
+     "ok": true,
+     "note": "把 VCC 走线加宽到 54mil（规则来源：IPC-2221-W-EXT, PROC-MIN-W, PROC-MIN-"
+    },
+    {
+     "id": "thin:no-other-FAIL",
+     "ok": true,
+     "note": "{\"PASS\": 7, \"WARN\": 0, \"FAIL\": 2, \"UNKNOWN\": 0}"
+    },
+    {
+     "id": "decap:overall-WARN",
+     "ok": true,
+     "note": "{\"PASS\": 8, \"WARN\": 1, \"FAIL\": 0, \"UNKNOWN\": 0}"
+    },
+    {
+     "id": "decap:PLACE-DECAP-01-WARN-430mil",
+     "ok": true,
+     "note": "去耦电容 C1 距最近 IC 电源脚 U1.1（+5V）430.0mil > 150mil（推荐 ≤100mil）"
+    },
+    {
+     "id": "decap:fix-suggests-100mil",
+     "ok": true,
+     "note": "下次布局把 C1 挪到 U1.1 电源脚 100mil 内并就近打孔；若 C1 是端口/输入滤波大电容，可按用途判读"
+    },
+    {
+     "id": "decap:no-FAIL",
+     "ok": true,
+     "note": "{\"PASS\": 8, \"WARN\": 1, \"FAIL\": 0, \"UNKNOWN\": 0}"
+    }
+   ],
+   "checksPassed": 11,
+   "checksTotal": 11
+  },
+  {
+   "case": "case03_rework",
+   "ok": true,
+   "steps": [
+    {
+     "id": "rework",
+     "cmd": "python examples/cases/case03_rework/run_rework.py --out out/cases/case03_rework/journal_rework.json --check-out out/cases/case03_rework/check_overlap.json",
+     "exit": 0,
+     "expectExit": 0,
+     "ok": true,
+     "stdoutTail": [
+      "  对账: OK（ledger 4 ↔ canvas 4，missing 0 / unexpected 0）",
+      "反面（不删就叠画）: check exit=1（预期 1）/ overall FAIL / OVERLAP-01 FAIL 2 条",
+      "  - OUT 同网同层共线重叠 70.0mil（line:7b8408fa7e148311×line:rework-new-2，层 1）；EDA 会合并、逐段求和会虚增线长  fix: 删掉重叠段，在分叉点/过孔处严格分段重画（先删后画；SOP §6.1）",
+      "  - OUT 同网同层共线重叠 94.5mil（line:4624ca99f53fd6d9×line:rework-new-1，层 1）；EDA 会合并、逐段求和会虚增线长  fix: 删掉重叠段，在分叉点/过孔处严格分段重画（先删后画；SOP §6.1）"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "id": "expected:examples/expected/case03_rework/journal_rework.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "expected:examples/expected/case03_rework/check_overlap.json",
+     "ok": true,
+     "note": "逐值相等"
+    },
+    {
+     "id": "rework:baseline-3-old",
+     "ok": true,
+     "note": "3 段旧铜"
+    },
+    {
+     "id": "rework:delete-then-draw",
+     "ok": true,
+     "note": "删旧 3 / 画新 4"
+    },
+    {
+     "id": "rework:rounds-delete+4line",
+     "ok": true,
+     "note": "5 轮（首轮 delete）全 ok"
+    },
+    {
+     "id": "rework:old-copper-gone",
+     "ok": true,
+     "note": "最终 4 段，旧铜残留 0"
+    },
+    {
+     "id": "rework:reconcile-4-4",
+     "ok": true,
+     "note": "ledger 4 ↔ canvas 4"
+    },
+    {
+     "id": "overlap:FAIL-exit1",
+     "ok": true,
+     "note": "OVERLAP-01 FAIL 2 条 / FAIL"
+    },
+    {
+     "id": "overlap:70-and-94.5mil",
+     "ok": true,
+     "note": "OUT 同网同层共线重叠 70.0mil（line:7b8408fa7e148311×line:rework-new-2，层 1）；EDA 会合并、逐段求和会虚增线长 | OUT 同网同层共线重叠 94.5mil（lin"
+    },
+    {
+     "id": "overlap:fix-says-delete-first",
+     "ok": true,
+     "note": "删掉重叠段，在分叉点/过孔处严格分段重画（先删后画；SOP §6.1）"
+    },
+    {
+     "id": "overlap:no-spacing-noise",
+     "ok": true,
+     "note": "反例只报重叠+折角，不混入间距噪声"
+    }
+   ],
+   "checksPassed": 11,
+   "checksTotal": 11
+  }
+ ],
+ "passed": 3,
+ "total": 3,
+ "ok": true
+}

@@ -1,0 +1,468 @@
+{
+ "source": {
+  "projectFile": "555_rework_stale",
+  "note": "反面对照夹具：555 器件 + 旧 OUT 3 段铜 + 新 OUT 4 段（不删旧段=叠画）"
+ },
+ "board": {
+  "project": {
+   "name": "/线灵555练习板",
+   "uuid": "f2f260c4a7c43227f56dbb8c0d93e0b71d84d3f146ac4e3a3a78867d2ee2a761"
+  },
+  "components": [
+   {
+    "designator": "C1",
+    "name": "={Value}",
+    "footprint": "C0805",
+    "footprintUuid": "e90537f613eaf18e",
+    "x": 360.0,
+    "y": 500.0,
+    "rotation": 0,
+    "layer": 1,
+    "supplierId": "C396737",
+    "bbox": [
+     292.85,
+     473.45,
+     427.15,
+     526.55
+    ],
+    "pads": [
+     {
+      "padNumber": "2",
+      "net": "GND",
+      "primitiveId": "7696ac71543be750e15",
+      "x": 399.4,
+      "y": 500.0,
+      "w": 55.5,
+      "h": 53.1,
+      "shape": "RECT",
+      "through": false
+     },
+     {
+      "padNumber": "1",
+      "net": "THRES",
+      "primitiveId": "7696ac71543be750e16",
+      "x": 320.6,
+      "y": 500.0,
+      "w": 55.5,
+      "h": 53.1,
+      "shape": "RECT",
+      "through": false
+     }
+    ]
+   },
+   {
+    "designator": "C2",
+    "name": "={Value}",
+    "footprint": "C0603",
+    "footprintUuid": "69f890ec2cc4cdb8",
+    "x": 1050.0,
+    "y": 700.0,
+    "rotation": 0,
+    "layer": 1,
+    "supplierId": "C342974",
+    "bbox": [
+     1006.65,
+     682.3,
+     1093.35,
+     717.7
+    ],
+    "pads": [
+     {
+      "padNumber": "2",
+      "net": "GND",
+      "primitiveId": "ba089f0b2b1f04f9e14",
+      "x": 1077.6,
+      "y": 700.0,
+      "w": 31.5,
+      "h": 35.4,
+      "shape": "RECT",
+      "through": false
+     },
+     {
+      "padNumber": "1",
+      "net": "CONT",
+      "primitiveId": "ba089f0b2b1f04f9e15",
+      "x": 1022.4,
+      "y": 700.0,
+      "w": 31.5,
+      "h": 35.4,
+      "shape": "RECT",
+      "through": false
+     }
+    ]
+   },
+   {
+    "designator": "LED1",
+    "name": "={Manufacturer Part}",
+    "footprint": "LED0603-RD_RED",
+    "footprintUuid": "ae2a86af5a1d1257",
+    "x": 1300.0,
+    "y": 344.5,
+    "rotation": 0,
+    "layer": 1,
+    "supplierId": "C9900008041",
+    "bbox": [
+     1254.75,
+     328.65,
+     1345.25,
+     360.35
+    ],
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "GND",
+      "primitiveId": "e5084a114fa10dc6e21",
+      "x": 1270.5,
+      "y": 344.4,
+      "w": 31.5,
+      "h": 31.5,
+      "shape": "RECT",
+      "through": false
+     },
+     {
+      "padNumber": "2",
+      "net": "LEDA",
+      "primitiveId": "e5084a114fa10dc6e22",
+      "x": 1329.5,
+      "y": 344.6,
+      "w": 31.5,
+      "h": 31.5,
+      "shape": "RECT",
+      "through": false
+     }
+    ]
+   },
+   {
+    "designator": "R1",
+    "name": "={Value}",
+    "footprint": "R0603",
+    "footprintUuid": "2019ee80ee6fe6c7",
+    "x": 600.0,
+    "y": 800.0,
+    "rotation": 0,
+    "layer": 1,
+    "supplierId": "C21190",
+    "bbox": [
+     554.4,
+     783.0,
+     645.6,
+     817.0
+    ],
+    "pads": [
+     {
+      "padNumber": "2",
+      "net": "DIS",
+      "primitiveId": "3969bce4289a54bbe7",
+      "x": 629.7,
+      "y": 800.0,
+      "w": 31.8,
+      "h": 34.0,
+      "shape": "RECT",
+      "through": false
+     },
+     {
+      "padNumber": "1",
+      "net": "VCC",
+      "primitiveId": "3969bce4289a54bbe8",
+      "x": 570.3,
+      "y": 800.0,
+      "w": 31.8,
+      "h": 34.0,
+      "shape": "RECT",
+      "through": false
+     }
+    ]
+   },
+   {
+    "designator": "R2",
+    "name": "={Value}",
+    "footprint": "R0603",
+    "footprintUuid": "2019ee80ee6fe6c7",
+    "x": 720.0,
+    "y": 950.0,
+    "rotation": 0,
+    "layer": 1,
+    "supplierId": "C25819",
+    "bbox": [
+     674.4,
+     933.0,
+     765.6,
+     967.0
+    ],
+    "pads": [
+     {
+      "padNumber": "2",
+      "net": "THRES",
+      "primitiveId": "eef141e4c3cf2042e7",
+      "x": 749.7,
+      "y": 950.0,
+      "w": 31.8,
+      "h": 34.0,
+      "shape": "RECT",
+      "through": false
+     },
+     {
+      "padNumber": "1",
+      "net": "DIS",
+      "primitiveId": "eef141e4c3cf2042e8",
+      "x": 690.3,
+      "y": 950.0,
+      "w": 31.8,
+      "h": 34.0,
+      "shape": "RECT",
+      "through": false
+     }
+    ]
+   },
+   {
+    "designator": "R3",
+    "name": "={Value}",
+    "footprint": "R0603",
+    "footprintUuid": "2019ee80ee6fe6c7",
+    "x": 1000.0,
+    "y": 344.5,
+    "rotation": 0,
+    "layer": 1,
+    "supplierId": "C227500",
+    "bbox": [
+     954.4,
+     327.5,
+     1045.6,
+     361.5
+    ],
+    "pads": [
+     {
+      "padNumber": "2",
+      "net": "LEDA",
+      "primitiveId": "bf8ba2cf52e20b38e7",
+      "x": 1029.7,
+      "y": 344.5,
+      "w": 31.8,
+      "h": 34.0,
+      "shape": "RECT",
+      "through": false
+     },
+     {
+      "padNumber": "1",
+      "net": "OUT",
+      "primitiveId": "bf8ba2cf52e20b38e8",
+      "x": 970.3,
+      "y": 344.5,
+      "w": 31.8,
+      "h": 34.0,
+      "shape": "RECT",
+      "through": false
+     }
+    ]
+   },
+   {
+    "designator": "U1",
+    "name": "={Manufacturer Part}",
+    "footprint": "PDIP-8_L9.6-W6.4-P2.54-LS7.9-BL-1",
+    "footprintUuid": "8e0e7b2d107ef8ac",
+    "x": 700.0,
+    "y": 500.0,
+    "rotation": 0,
+    "layer": 1,
+    "supplierId": "C2859604",
+    "bbox": [
+     518.5,
+     313.0,
+     881.5,
+     687.0
+    ],
+    "pads": [
+     {
+      "padNumber": "8",
+      "net": "VCC",
+      "primitiveId": "ad8ba610ed9b49d6e34",
+      "x": 550.0,
+      "y": 655.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "ELLIPSE",
+      "through": true
+     },
+     {
+      "padNumber": "7",
+      "net": "DIS",
+      "primitiveId": "ad8ba610ed9b49d6e35",
+      "x": 650.0,
+      "y": 655.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "ELLIPSE",
+      "through": true
+     },
+     {
+      "padNumber": "6",
+      "net": "THRES",
+      "primitiveId": "ad8ba610ed9b49d6e36",
+      "x": 750.0,
+      "y": 655.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "ELLIPSE",
+      "through": true
+     },
+     {
+      "padNumber": "5",
+      "net": "CONT",
+      "primitiveId": "ad8ba610ed9b49d6e37",
+      "x": 850.0,
+      "y": 655.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "ELLIPSE",
+      "through": true
+     },
+     {
+      "padNumber": "4",
+      "net": "VCC",
+      "primitiveId": "ad8ba610ed9b49d6e38",
+      "x": 850.0,
+      "y": 344.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "ELLIPSE",
+      "through": true
+     },
+     {
+      "padNumber": "3",
+      "net": "OUT",
+      "primitiveId": "ad8ba610ed9b49d6e39",
+      "x": 750.0,
+      "y": 344.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "ELLIPSE",
+      "through": true
+     },
+     {
+      "padNumber": "2",
+      "net": "THRES",
+      "primitiveId": "ad8ba610ed9b49d6e40",
+      "x": 650.0,
+      "y": 344.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "ELLIPSE",
+      "through": true
+     },
+     {
+      "padNumber": "1",
+      "net": "GND",
+      "primitiveId": "ad8ba610ed9b49d6e41",
+      "x": 550.0,
+      "y": 344.5,
+      "w": 63.0,
+      "h": 63.0,
+      "shape": "RECT",
+      "through": true
+     }
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "id": "4624ca99f53fd6d9",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750,
+    "y1": 344.5,
+    "x2": 750,
+    "y2": 250,
+    "width": 10
+   },
+   {
+    "id": "7b8408fa7e148311",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750,
+    "y1": 250,
+    "x2": 970.3,
+    "y2": 250,
+    "width": 10
+   },
+   {
+    "id": "74c44ff67bc9dbbd",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 970.3,
+    "y1": 250,
+    "x2": 970.3,
+    "y2": 344.5,
+    "width": 10
+   },
+   {
+    "id": "rework-new-1",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 344.5,
+    "x2": 750.0,
+    "y2": 250.0,
+    "width": 10.0
+   },
+   {
+    "id": "rework-new-2",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 250.0,
+    "x2": 820.0,
+    "y2": 250.0,
+    "width": 10.0
+   },
+   {
+    "id": "rework-new-3",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 820.0,
+    "y1": 250.0,
+    "x2": 914.5,
+    "y2": 344.5,
+    "width": 10.0
+   },
+   {
+    "id": "rework-new-4",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 914.5,
+    "y1": 344.5,
+    "x2": 970.3,
+    "y2": 344.5,
+    "width": 10.0
+   }
+  ],
+  "vias": [],
+  "outlines": [
+   {
+    "id": "76136b7422572176",
+    "net": null,
+    "layer": 11,
+    "width": 10,
+    "polygon": {
+     "polygon": [
+      "R",
+      280,
+      20,
+      1120,
+      1080,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "nets": [
+   "VCC",
+   "DIS",
+   "THRES",
+   "CONT",
+   "OUT",
+   "LEDA",
+   "GND"
+  ]
+ }
+}

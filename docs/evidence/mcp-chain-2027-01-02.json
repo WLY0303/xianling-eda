@@ -1,0 +1,987 @@
+{
+ "evidence": "W5 MCP stdio 协议级实测：对话改板调用链（读板→分类→四层规则+USB 90Ω→写回门禁→写回真实副本→规划→查供电线太细→route 预览/门禁）",
+ "date": "2027-01-02 10:45:28",
+ "version": "xianling 0.1.0",
+ "env": {
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "mcpSdk": "2.4.1",
+  "transport": "stdio",
+  "serverCmd": "C:\\Users\\WLY\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe -m xianling mcp --transport stdio",
+  "serverInfo": {
+   "name": "xianling",
+   "version": ""
+  },
+  "resources": {
+   "xianling://stackups": {
+    "bytes": 4246,
+    "keys": [
+     "note",
+     "schemaVersion",
+     "sources",
+     "stackups"
+    ]
+   },
+   "xianling://constraints": {
+    "bytes": 4900,
+    "keys": [
+     "currents",
+     "interface_impedance",
+     "note",
+     "rules",
+     "schemaVersion"
+    ]
+   },
+   "xianling://netclass-rules": {
+    "bytes": 2844,
+    "keys": [
+     "diff",
+     "fallback",
+     "note",
+     "priority",
+     "rules",
+     "schemaVersion"
+    ]
+   }
+  }
+ },
+ "summary": {
+  "ok": true,
+  "stepsTotal": 17,
+  "stepsPassed": 17,
+  "assertsTotal": 46,
+  "assertsPassed": 46
+ },
+ "steps": [
+  {
+   "step": 1,
+   "label": "initialize 握手",
+   "tool": null,
+   "arguments": null,
+   "ok": true,
+   "asserts": [
+    {
+     "id": "server-name",
+     "ok": true,
+     "note": "xianling"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "step": 2,
+   "label": "tools/list",
+   "tool": null,
+   "arguments": null,
+   "ok": true,
+   "asserts": [
+    {
+     "id": "7-tools",
+     "ok": true,
+     "note": "xianling_read_board, xianling_classify_nets, xianling_rule, xianling_apply_rules, xianling_plan, xianling_check, xianling_route"
+    }
+   ],
+   "note": "",
+   "result": {
+    "tools": [
+     "xianling_read_board",
+     "xianling_classify_nets",
+     "xianling_rule",
+     "xianling_apply_rules",
+     "xianling_plan",
+     "xianling_check",
+     "xianling_route"
+    ]
+   }
+  },
+  {
+   "step": 3,
+   "label": "resources/list",
+   "tool": null,
+   "arguments": null,
+   "ok": true,
+   "asserts": [
+    {
+     "id": "3-resources",
+     "ok": true,
+     "note": "xianling://stackups, xianling://constraints, xianling://netclass-rules"
+    }
+   ],
+   "note": "",
+   "result": {
+    "resources": [
+     "xianling://stackups",
+     "xianling://constraints",
+     "xianling://netclass-rules"
+    ]
+   }
+  },
+  {
+   "step": 4,
+   "label": "resources/read xianling://stackups",
+   "tool": null,
+   "arguments": null,
+   "ok": true,
+   "asserts": [
+    {
+     "id": "json-dict",
+     "ok": true,
+     "note": "4 keys"
+    }
+   ],
+   "note": "",
+   "result": {
+    "bytes": 4246,
+    "keys": [
+     "note",
+     "schemaVersion",
+     "sources",
+     "stackups"
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "label": "resources/read xianling://constraints",
+   "tool": null,
+   "arguments": null,
+   "ok": true,
+   "asserts": [
+    {
+     "id": "json-dict",
+     "ok": true,
+     "note": "5 keys"
+    }
+   ],
+   "note": "",
+   "result": {
+    "bytes": 4900,
+    "keys": [
+     "currents",
+     "interface_impedance",
+     "note",
+     "rules",
+     "schemaVersion"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "label": "resources/read xianling://netclass-rules",
+   "tool": null,
+   "arguments": null,
+   "ok": true,
+   "asserts": [
+    {
+     "id": "json-dict",
+     "ok": true,
+     "note": "6 keys"
+    }
+   ],
+   "note": "",
+   "result": {
+    "bytes": 2844,
+    "keys": [
+     "diff",
+     "fallback",
+     "note",
+     "priority",
+     "rules",
+     "schemaVersion"
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "label": "read_board（usbhub 样例）",
+   "tool": "xianling_read_board",
+   "arguments": {
+    "board_file": "examples/usbhub/board.json",
+    "netlist_file": "examples/usbhub/netlist.json"
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "board-29-comps",
+     "ok": true,
+     "note": "29"
+    },
+    {
+     "id": "board-20-nets",
+     "ok": true,
+     "note": "20"
+    },
+    {
+     "id": "netlist-20-nets",
+     "ok": true,
+     "note": "20"
+    }
+   ],
+   "note": "",
+   "result": {
+    "board": {
+     "project": "线灵USB拓展坞",
+     "pcb": "PCB",
+     "components": 29,
+     "pads": 118,
+     "padsWithGeometry": 118,
+     "nets": 20,
+     "netNames": [
+      "+5V",
+      "CC1",
+      "CC2",
+      "GND",
+      "OSC_IN",
+      "OSC_OUT",
+      "PWR_LED",
+      "USB1_DN",
+      "USB1_DP",
+      "USB2_DN",
+      "USB2_DP",
+      "USB3_DN",
+      "USB3_DP",
+      "USB4_DN",
+      "USB4_DP",
+      "USB_DN",
+      "USB_DP",
+      "VBUS_IN",
+      "VDD18",
+      "VDD33"
+     ],
+     "lines": 245,
+     "vias": 159,
+     "outlines": 1,
+     "designators": [
+      "C1",
+      "C10",
+      "C11",
+      "C12",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "F1",
+      "LED1",
+      "R1",
+      "R2",
+      "R3",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "USB1",
+      "USB2",
+      "USB3",
+      "USB4",
+      "USB5",
+      "Y1"
+     ]
+    },
+    "netlist": {
+     "components": 29,
+     "nets": 20,
+     "pins": 118,
+     "netNames": [
+      "+5V",
+      "CC1",
+      "CC2",
+      "GND",
+      "OSC_IN",
+      "OSC_OUT",
+      "PWR_LED",
+      "USB1_DN",
+      "USB1_DP",
+      "USB2_DN",
+      "USB2_DP",
+      "USB3_DN",
+      "USB3_DP",
+      "USB4_DN",
+      "USB4_DP",
+      "USB_DN",
+      "USB_DP",
+      "VBUS_IN",
+      "VDD18",
+      "VDD33"
+     ]
+    }
+   }
+  },
+  {
+   "step": 8,
+   "label": "classify_nets（20 网）",
+   "tool": "xianling_classify_nets",
+   "arguments": {
+    "netlist": "examples/usbhub/netlist.json"
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "counts",
+     "ok": true,
+     "note": "{\"power\": 4, \"signal\": 3, \"ground\": 1, \"clock\": 2, \"diff\": 10}"
+    },
+    {
+     "id": "usb-dp-diff",
+     "ok": true,
+     "note": "diff"
+    }
+   ],
+   "note": "",
+   "result": {
+    "counts": {
+     "power": 4,
+     "signal": 3,
+     "ground": 1,
+     "clock": 2,
+     "diff": 10
+    },
+    "sample": {
+     "+5V": {
+      "class": "power",
+      "confidence": "high",
+      "reason": "NC-PWR-01：工程命名惯例：3V3 / 5V / +5V0 / 12V 等电压命名"
+     },
+     "USB_DP": {
+      "class": "diff",
+      "confidence": "high",
+      "pair": "USB",
+      "pair_role": "p",
+      "reason": "成对命名 USB_DP/USB_DN（NC-DIFF-01）",
+      "pair_peer": "USB_DN"
+     },
+     "OSC_IN": {
+      "class": "clock",
+      "confidence": "high",
+      "reason": "NC-CLK-01：工程命名惯例：OSC_IN/OSC_OUT/XTAL/CLK 等时钟与晶振网络名"
+     }
+    }
+   }
+  },
+  {
+   "step": 9,
+   "label": "rule（jlc-4l-3313 / USB 90Ω / +5V 1A）",
+   "tool": "xianling_rule",
+   "arguments": {
+    "netlist": "examples/usbhub/netlist.json",
+    "stackup": "jlc-4l-3313",
+    "currents": "{\"+5V\":1.0,\"VBUS_IN\":0.5}",
+    "targets": "{\"USB_DP\":90,\"USB_DN\":90}"
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "20-nets",
+     "ok": true,
+     "note": "20"
+    },
+    {
+     "id": "usb-target-90",
+     "ok": true,
+     "note": "90.0"
+    },
+    {
+     "id": "usb-achieved",
+     "ok": true,
+     "note": "W 5.8mil / S 6.0mil → 89.6Ω"
+    },
+    {
+     "id": "+5V-12mil",
+     "ok": true,
+     "note": "12.0"
+    }
+   ],
+   "note": "",
+   "result": {
+    "summary": {
+     "nets": 20,
+     "classes": {
+      "power": 4,
+      "signal": 3,
+      "ground": 1,
+      "clock": 2,
+      "diff": 10
+     },
+     "diffPairs": [
+      "USB",
+      "USB1",
+      "USB2",
+      "USB3",
+      "USB4"
+     ]
+    },
+    "rulesDigest": "sha256:f39c532038e2d873",
+    "key": {
+     "+5V": {
+      "class": "power",
+      "width_mil": 12.0,
+      "spacing_mil": 3.5,
+      "current_a": 1.0,
+      "rule_ids": [
+       "IPC-2221-W-EXT",
+       "PROC-MIN-W",
+       "PROC-MIN-S",
+       "PROC-VIA"
+      ]
+     },
+     "USB_DN": {
+      "class": "diff",
+      "width_mil": 5.8,
+      "spacing_mil": 6.0,
+      "current_a": null,
+      "rule_ids": [
+       "DIFF-MICROSTRIP",
+       "DIFF-TARGET-IF",
+       "PROC-VIA"
+      ],
+      "diff": {
+       "width_mil": 5.8,
+       "gap_mil": 6.0,
+       "target_ohm": 90.0,
+       "achieved_ohm": 89.6
+      }
+     },
+     "USB_DP": {
+      "class": "diff",
+      "width_mil": 5.8,
+      "spacing_mil": 6.0,
+      "current_a": null,
+      "rule_ids": [
+       "DIFF-MICROSTRIP",
+       "DIFF-TARGET-IF",
+       "PROC-VIA"
+      ],
+      "diff": {
+       "width_mil": 5.8,
+       "gap_mil": 6.0,
+       "target_ohm": 90.0,
+       "achieved_ohm": 89.6
+      }
+     },
+     "VBUS_IN": {
+      "class": "power",
+      "width_mil": 5.0,
+      "spacing_mil": 3.5,
+      "current_a": 0.5,
+      "rule_ids": [
+       "IPC-2221-W-EXT",
+       "PROC-MIN-W",
+       "PROC-MIN-S",
+       "PROC-VIA"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "step": 10,
+   "label": "rule（供电 2A 复核：+5V→31mil）",
+   "tool": "xianling_rule",
+   "arguments": {
+    "currents": "{\"+5V\":2.0,\"VBUS_IN\":1.0,...}"
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "+5V-2A-31mil",
+     "ok": true,
+     "note": "31.0"
+    },
+    {
+     "id": "VBUS_IN-1A-12mil",
+     "ok": true,
+     "note": "12.0"
+    }
+   ],
+   "note": "",
+   "result": {
+    "key": {
+     "+5V": {
+      "class": "power",
+      "width_mil": 31.0,
+      "spacing_mil": 3.5,
+      "current_a": 2.0,
+      "rule_ids": [
+       "IPC-2221-W-EXT",
+       "PROC-MIN-W",
+       "PROC-MIN-S",
+       "PROC-VIA"
+      ]
+     },
+     "USB_DN": {
+      "class": "diff",
+      "width_mil": 5.8,
+      "spacing_mil": 6.0,
+      "current_a": null,
+      "rule_ids": [
+       "DIFF-MICROSTRIP",
+       "DIFF-TARGET-IF",
+       "PROC-VIA"
+      ],
+      "diff": {
+       "width_mil": 5.8,
+       "gap_mil": 6.0,
+       "target_ohm": 90.0,
+       "achieved_ohm": 89.6
+      }
+     },
+     "USB_DP": {
+      "class": "diff",
+      "width_mil": 5.8,
+      "spacing_mil": 6.0,
+      "current_a": null,
+      "rule_ids": [
+       "DIFF-MICROSTRIP",
+       "DIFF-TARGET-IF",
+       "PROC-VIA"
+      ],
+      "diff": {
+       "width_mil": 5.8,
+       "gap_mil": 6.0,
+       "target_ohm": 90.0,
+       "achieved_ohm": 89.6
+      }
+     },
+     "VBUS_IN": {
+      "class": "power",
+      "width_mil": 12.0,
+      "spacing_mil": 3.5,
+      "current_a": 1.0,
+      "rule_ids": [
+       "IPC-2221-W-EXT",
+       "PROC-MIN-W",
+       "PROC-MIN-S",
+       "PROC-VIA"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "step": 11,
+   "label": "apply_rules 默认（dry_run 默认 true）",
+   "tool": "xianling_apply_rules",
+   "arguments": {
+    "rules": "<usbhub 规则>"
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "dryRun",
+     "ok": true,
+     "note": "True"
+    },
+    {
+     "id": "written-false",
+     "ok": true,
+     "note": "False"
+    },
+    {
+     "id": "has-plan",
+     "ok": true,
+     "note": "23"
+    }
+   ],
+   "note": "",
+   "result": {
+    "dryRun": true,
+    "written": false,
+    "planLines": 23,
+    "planHead": [
+     "网络类 7 个、差分对 5 个；规则条目 Track 5 / Via 2 / Spacing 2；差分规则改写",
+     "  - 网络类 XL_POWER_5mil（power）：VBUS_IN；Track=XL_W_5mil（5mil）；Via=XL_VIA_16_28（16/28mil）；Spacing=default",
+     "  - 网络类 XL_POWER_10mil（power）：VDD18, VDD33；Track=XL_W_10mil（10mil）；Via=XL_VIA_16_28（16/28mil）；Spacing=default",
+     "  - 网络类 XL_POWER_12mil（power）：+5V；Track=XL_W_12mil（12mil）；Via=XL_VIA_16_28（16/28mil）；Spacing=default",
+     "  - 网络类 XL_GROUND（ground）：GND；Track=XL_W_10mil（10mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=default",
+     "  - 网络类 XL_DIFF（diff）：USB1_DN, USB1_DP, USB2_DN, USB2_DP, USB3_DN, USB3_DP, USB4_DN, USB4_DP, USB_DN, USB_DP；Track=XL_W_5.8mil（5.8mil）；Via=XL_VIA_12_24（12/24mil）；Spacing=XL_SP_6mil"
+    ],
+    "note": "写操作默认演练：未写工程；真正写回需 confirm=true 且 dry_run=false 并给 project"
+   }
+  },
+  {
+   "step": 12,
+   "label": "apply_rules confirm=true 但 dry_run=true → 仍不写",
+   "tool": "xianling_apply_rules",
+   "arguments": {
+    "confirm": true
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "dryRun",
+     "ok": true,
+     "note": "True"
+    },
+    {
+     "id": "written-false",
+     "ok": true,
+     "note": "False"
+    }
+   ],
+   "note": "",
+   "result": {
+    "dryRun": true,
+    "written": false,
+    "note": "dry_run=true：即使 confirm=true 也只预览不写；真正写回需 confirm=true 且 dry_run=false 并给 project"
+   }
+  },
+  {
+   "step": 13,
+   "label": "apply_rules 真写回（555 临时副本，confirm+非 dry_run）",
+   "tool": "xianling_apply_rules",
+   "arguments": {
+    "project": "<临时副本>/线灵555练习板.eprj3",
+    "confirm": true,
+    "dry_run": false
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "written",
+     "ok": true,
+     "note": "True"
+    },
+    {
+     "id": "readback-all-ok",
+     "ok": true,
+     "note": "13/13"
+    },
+    {
+     "id": "drc-ok",
+     "ok": true,
+     "note": "{\"checked\": true, \"ratlines\": 0, \"violations\": 0, \"names\": []}"
+    }
+   ],
+   "note": "写回前快照、写后回读校验、原生 DRC 门禁同 CLI --write-back",
+   "result": {
+    "ok": true,
+    "written": true,
+    "verification": {
+     "ok": 13,
+     "total": 13
+    },
+    "drc": {
+     "checked": true,
+     "ratlines": 0,
+     "violations": 0,
+     "names": []
+    },
+    "rolledBack": null
+   }
+  },
+  {
+   "step": 14,
+   "label": "plan（usbhub 施工规划图 + playbook）",
+   "tool": "xianling_plan",
+   "arguments": {
+    "rules": "<usbhub 规则>",
+    "board": "examples/usbhub/board.json",
+    "emit_playbook": true
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "20-nets",
+     "ok": true,
+     "note": "20"
+    },
+    {
+     "id": "63-steps",
+     "ok": true,
+     "note": "63"
+    },
+    {
+     "id": "playbook-86-ops",
+     "ok": true,
+     "note": "86"
+    },
+    {
+     "id": "tips-23",
+     "ok": true,
+     "note": "23"
+    }
+   ],
+   "note": "",
+   "result": {
+    "summary": {
+     "nets": 20,
+     "phases": 6,
+     "steps": 63,
+     "steps_by_kind": {
+      "route": 18,
+      "via": 41,
+      "pour": 3,
+      "finish": 1
+     },
+     "keepouts": 18,
+     "keepouts_by_rule": {
+      "KEEPOUT-XTAL-01": 1,
+      "PLACE-DECAP-01": 12,
+      "ROUTE-DIFF-01": 5
+     },
+     "tips": 23,
+     "tips_by_severity": {
+      "INFO": 13,
+      "WARN": 10,
+      "FAIL": 0
+     },
+     "channels": {
+      "checked": 18,
+      "ok": 18,
+      "tight": 0,
+      "crowded": 0
+     },
+     "via_budget_total": 61,
+     "layer_changes": 41
+    },
+    "playbookOps": 86,
+    "planDigest": "sha256:097f71e9ab63b4d4"
+   }
+  },
+  {
+   "step": 15,
+   "label": "check（供电 2A 规则 → 查供电线太细）",
+   "tool": "xianling_check",
+   "arguments": {
+    "board": "examples/usbhub/board.json",
+    "rules": "<2A 规则>"
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "overall-FAIL",
+     "ok": true,
+     "note": "FAIL"
+    },
+    {
+     "id": "WIDTH-CURRENT-01-+5V",
+     "ok": true,
+     "note": "+5V（2A）有 21/21 段走线宽 12mil < 规则要求 31mil（IPC-2221-W-EXT, PROC-MIN-W, PRO"
+    },
+    {
+     "id": "fix-31mil",
+     "ok": true,
+     "note": "把 +5V 走线加宽到 ≥31mil（按 2A/外层 IPC-2221 ΔT10 计算）；或换 2o"
+    }
+   ],
+   "note": "",
+   "result": {
+    "overall": "FAIL",
+    "counts": {
+     "PASS": 11,
+     "WARN": 10,
+     "FAIL": 11,
+     "UNKNOWN": 0
+    },
+    "findings": [
+     {
+      "rule_id": "ANGLE-01",
+      "status": "FAIL",
+      "message": "USB_DN 在 (2146,749.8) 锐角回折 45.0°（line:f465702d1b399f11×line:96911c4435d874d3，层 1）",
+      "fix": "锐角回折改 45° 折线；删掉该段重画（先删后画）"
+     },
+     {
+      "rule_id": "SPACING-01",
+      "status": "FAIL",
+      "message": "line-pad 间距不足：VBUS_IN 走线与 CC1 焊盘 1.7mil < 要求 6mil（line:60aea6ddd030fe7d×pad:USB1.A5）",
+      "fix": "挪线让开焊盘（间距取焊盘内切圆保守估计，精确值以原生 DRC 为准）"
+     },
+     {
+      "rule_id": "SPACING-01",
+      "status": "FAIL",
+      "message": "line-pad 间距不足：VBUS_IN 走线与 CC2 焊盘 1.7mil < 要求 6mil（line:60aea6ddd030fe7d×pad:USB1.B5）",
+      "fix": "挪线让开焊盘（间距取焊盘内切圆保守估计，精确值以原生 DRC 为准）"
+     },
+     {
+      "rule_id": "SPACING-01",
+      "status": "FAIL",
+      "message": "line-pad 间距不足：VBUS_IN 走线与 USB_DN 焊盘 1.7mil < 要求 6mil（line:60aea6ddd030fe7d×pad:USB1.A7）",
+      "fix": "挪线让开焊盘（间距取焊盘内切圆保守估计，精确值以原生 DRC 为准）"
+     },
+     {
+      "rule_id": "SPACING-01",
+      "status": "FAIL",
+      "message": "line-pad 间距不足：VBUS_IN 走线与 USB_DN 焊盘 1.7mil < 要求 6mil（line:60aea6ddd030fe7d×pad:USB1.B7）",
+      "fix": "挪线让开焊盘（间距取焊盘内切圆保守估计，精确值以原生 DRC 为准）"
+     },
+     {
+      "rule_id": "SPACING-01",
+      "status": "FAIL",
+      "message": "line-pad 间距不足：VBUS_IN 走线与 USB_DP 焊盘 1.7mil < 要求 6mil（line:60aea6ddd030fe7d×pad:USB1.A6）",
+      "fix": "挪线让开焊盘（间距取焊盘内切圆保守估计，精确值以原生 DRC 为准）"
+     },
+     {
+      "rule_id": "SPACING-01",
+      "status": "FAIL",
+      "message": "line-pad 间距不足：VBUS_IN 走线与 USB_DP 焊盘 1.7mil < 要求 6mil（line:60aea6ddd030fe7d×pad:USB1.B6）",
+      "fix": "挪线让开焊盘（间距取焊盘内切圆保守估计，精确值以原生 DRC 为准）"
+     },
+     {
+      "rule_id": "WIDTH-CURRENT-01",
+      "status": "FAIL",
+      "message": "+5V（2A）有 21/21 段走线宽 12mil < 规则要求 31mil（IPC-2221-W-EXT, PROC-MIN-W, PROC-MIN-S, PROC-VIA）",
+      "fix": "把 +5V 走线加宽到 ≥31mil（按 2A/外层 IPC-2221 ΔT10 计算）；或换 2oz 铜 / 多根并行分流后重生成规则"
+     }
+    ]
+   }
+  },
+  {
+   "step": 16,
+   "label": "route 默认（dry_run=true → 只预览）",
+   "tool": "xianling_route",
+   "arguments": {
+    "plan": "examples/555/plan.json",
+    "rules": "docs/evidence/rule-555-2026-12-30.json",
+    "paths": "examples/555/paths.json"
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "ok",
+     "ok": true,
+     "note": "None"
+    },
+    {
+     "id": "dryRun",
+     "ok": true,
+     "note": "True"
+    },
+    {
+     "id": "executed-false",
+     "ok": true,
+     "note": "False"
+    },
+    {
+     "id": "11-steps",
+     "ok": true,
+     "note": "11"
+    }
+   ],
+   "note": "",
+   "result": {
+    "dryRun": true,
+    "executed": false,
+    "stepCount": 11,
+    "stepsHead": [
+     {
+      "seq": 1,
+      "kind": "route",
+      "net": "VCC",
+      "phase": "P0",
+      "layer": 1,
+      "width": 12.0,
+      "segments": 8,
+      "pathsOverridden": true,
+      "detours": 0
+     },
+     {
+      "seq": 2,
+      "kind": "route",
+      "net": "CONT",
+      "phase": "P4",
+      "layer": 1,
+      "width": 10.0,
+      "segments": 2,
+      "pathsOverridden": true,
+      "detours": 0
+     },
+     {
+      "seq": 3,
+      "kind": "route",
+      "net": "DIS",
+      "phase": "P4",
+      "layer": 1,
+      "width": 10.0,
+      "segments": 5,
+      "pathsOverridden": true,
+      "detours": 0
+     },
+     {
+      "seq": 4,
+      "kind": "route",
+      "net": "LEDA",
+      "phase": "P4",
+      "layer": 1,
+      "width": 10.0,
+      "segments": 5,
+      "pathsOverridden": true,
+      "detours": 0
+     }
+    ],
+    "note": "写操作默认演练：未落笔；真落笔需 confirm=true 且 dry_run=false 并给 project 或 session（建议先在副本上）"
+   }
+  },
+  {
+   "step": 17,
+   "label": "route confirm=true 但 dry_run=true → 仍不落笔",
+   "tool": "xianling_route",
+   "arguments": {
+    "confirm": true
+   },
+   "ok": true,
+   "asserts": [
+    {
+     "id": "dryRun",
+     "ok": true,
+     "note": "True"
+    },
+    {
+     "id": "executed-false",
+     "ok": true,
+     "note": "False"
+    }
+   ],
+   "note": "",
+   "result": {
+    "dryRun": true,
+    "executed": false,
+    "note": "dry_run=true：即使 confirm=true 也只预览不落笔；真落笔需 confirm=true 且 dry_run=false 并给 project 或 session（建议先在副本上）"
+   }
+  }
+ ]
+}

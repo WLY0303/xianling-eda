@@ -300,3 +300,14 @@
 - 用户规则：布局未定可做最优布局改正；布局固定（已给定/已确认）一器件不动、只完成布线，固有残差如实报告。
 - 落地：`AGENTS.md` 第 9 条、`docs/pcb-routing-sop.md` §0.1、`docs/cli-notes.md` §19、`xianling/preflight.py: verify_layout_unchanged()`、`tests/test_guards.py +4`（245 tests OK，13/13 samples）。提交 `3d515eb`。
 - 当前板（线灵梁山·镜像布局）按用户决定 = 布局固定：不挪 F1/R14/R15/USB1；只布 1/2 信号层（`RouterGrid` 平面层守卫已强制），GND/3V3 走平面短桩+过孔。2 层 PathFinder 连接粒度软协商从 conflict_cells 12731 一路降到 ~3400（~23 轮），继续长跑看能否清零；硬障碍定点修复几乎无效（176 里只修 3 条：现有布局把每条冲突连接的 13.5mil 硬通道都占满了）。
+
+## 2027-01-02（W5）案例 + 多模型 + 文档 + 独立 MCP 层
+
+**今天做了什么**：
+- **3 个离线可运行案例**（`examples/cases/`，只需 Python ≥3.11）：`case01_basic` 正例全流程（rule 7 网 → plan 11 步 → route sim 35 线/3 孔/1 铺铜/39 轮 → check PASS 9/0/0/0）；`case02_violation` 反例必报（真实最终板只把 VCC 8 段改成 0.2mm + VCC=3A 规则 → exit 1 / FAIL 2 条 `WIDTH-CURRENT-01`「7.874mil < 54mil」+ `WIDTH-RULE-01`；合成去耦远板 → exit 0 / 仅 `PLACE-DECAP-01` WARN + 8 PASS）；`case03_rework` 改线先删后画（旧 OUT 3 段 → 删 3 画 4，rounds 5，ledger 4↔canvas 4；反面叠画快照 → exit 1 FAIL 4 条 `OVERLAP-01` 70.0/94.5mil + `ANGLE-01` 2 条，无 SPACING 噪声）。`run_cases.py` 做两层断言（语义门禁 + 与 `examples/expected/` 9 份快照逐值比对），`--record` 可重录；**3/3 案例、40/40 断言**。
+- **独立 MCP 层**：`xianling/mcp_server.py` + `xianling-mcp` 入口 + `python -m xianling mcp --transport stdio`（`mcp` 可选依赖，2.x `MCPServer` / 1.x `FastMCP` 双兼容；不装时提示并退出 2）。7 tools：`xianling_read_board / classify_nets / rule / apply_rules / plan / check / route`；3 resources：`xianling://stackups / constraints / netclass-rules`。写门禁：默认 `dry_run=true, confirm=false`，**必须 `confirm=true` 且 `dry_run=false`** 才落笔。`scripts/mcp_e2e.py` 用官方 MCP 客户端 SDK 经 stdio 拉起真实服务端，按「配规则 → USB 90Ω → 查供电细线」调用链实测 **17/17 步、46/46 断言**（含 555 临时副本真写回回读 13/13、原生 DRC 0、route dry-run 与门禁）；`docs/MCP.md` 写配置/工具表/写门禁矩阵/实测/边界。
+- **多模型兼容**：`scripts/compat_probe.py --label`（跑 3 案例 + MCP，输出 `outputsSha256`）→ `DeepSeek-V4.1-Flash @ WorkBuddy 5.13.2` 实测 **PASS**（3/3 案例 40/40、MCP 17/17 步 46/46，摘要 `sha256:30cb5f2128a81a2abc5abc4b778f6038bdfb419af26caac6e04c85b665cb8194`，两次运行一致）；`docs/compat.md` 写矩阵 + 复现方法 + 未测厂商如实标「未测」。
+- **文档**：README 状态行/进度段/MCP 段/可运行案例/仓库结构/开发记录全部更新，验收表 A6/A7/A8/A12 填状态与证据；`validate_samples.py` 补 3 份案例 check 预期 → **16/16**；单测 **258 项**（新增 `tests/test_mcp.py` 13 项）全过。
+**证据**：`docs/evidence/w5-cases-2027-01-02.json`、`docs/evidence/mcp-chain-2027-01-02.json`、`docs/evidence/compat-deepseek-v4.1-flash-2027-01-02.json`；`docs/MCP.md`、`docs/compat.md`、`examples/cases/README.md`。
+**诚实边界**：本机未装 Claude Code / Cursor → A12 只做到协议级实测，无图形界面自然语言对话录屏；`xianling_route` 在 MCP 链里只验证 dry-run 预览与门禁（真实画布落笔走 CLI 证据 `route-555-2027-01-01.json`）；`case01` 的 sim `gates.drc` 是占位（真实判据来自 `check`）。
+**明天做什么**：W6 视频脚本 + 跑全量回归 + 仓库终检；W4.6 用户工程落盘等用户确认（本轮未碰 `四层板.eprj2`）。

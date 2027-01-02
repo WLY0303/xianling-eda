@@ -1,0 +1,763 @@
+{
+ "board": {
+  "project": "C:/Users/WLY/AppData/Local/Temp/w4probe/proj555/线灵555练习板.eprj3",
+  "pcb": "PCB1",
+  "components": [
+   {
+    "designator": "C1",
+    "name": "",
+    "footprint": "",
+    "x": 360,
+    "y": 500,
+    "rotation": 0,
+    "layer": 1,
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "THRES",
+      "primitiveId": "7696ac71543be750e16",
+      "x": 320.6,
+      "y": 500,
+      "shape": "RECT",
+      "through": false,
+      "w": 55.5,
+      "h": 53.1
+     },
+     {
+      "padNumber": "2",
+      "net": "GND",
+      "primitiveId": "7696ac71543be750e15",
+      "x": 399.4,
+      "y": 500,
+      "shape": "RECT",
+      "through": false,
+      "w": 55.5,
+      "h": 53.1
+     }
+    ],
+    "bbox": [
+     292.85,
+     472.25,
+     427.15,
+     527.75
+    ]
+   },
+   {
+    "designator": "C2",
+    "name": "",
+    "footprint": "",
+    "x": 1050,
+    "y": 700,
+    "rotation": 0,
+    "layer": 1,
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "CONT",
+      "primitiveId": "ba089f0b2b1f04f9e15",
+      "x": 1022.4,
+      "y": 700,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.5,
+      "h": 35.4
+     },
+     {
+      "padNumber": "2",
+      "net": "GND",
+      "primitiveId": "ba089f0b2b1f04f9e14",
+      "x": 1077.6,
+      "y": 700,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.5,
+      "h": 35.4
+     }
+    ],
+    "bbox": [
+     1004.7,
+     682.3,
+     1095.3,
+     717.7
+    ]
+   },
+   {
+    "designator": "LED1",
+    "name": "",
+    "footprint": "",
+    "x": 1300,
+    "y": 344.5,
+    "rotation": 0,
+    "layer": 1,
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "GND",
+      "primitiveId": "e5084a114fa10dc6e21",
+      "x": 1270.5,
+      "y": 344.4,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.5,
+      "h": 31.5
+     },
+     {
+      "padNumber": "2",
+      "net": "LEDA",
+      "primitiveId": "e5084a114fa10dc6e22",
+      "x": 1329.5,
+      "y": 344.6,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.5,
+      "h": 31.5
+     }
+    ],
+    "bbox": [
+     1254.75,
+     328.65,
+     1345.25,
+     360.35
+    ]
+   },
+   {
+    "designator": "R1",
+    "name": "",
+    "footprint": "",
+    "x": 600,
+    "y": 800,
+    "rotation": 0,
+    "layer": 1,
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "VCC",
+      "primitiveId": "3969bce4289a54bbe8",
+      "x": 570.3,
+      "y": 800,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.8,
+      "h": 34.0
+     },
+     {
+      "padNumber": "2",
+      "net": "DIS",
+      "primitiveId": "3969bce4289a54bbe7",
+      "x": 629.7,
+      "y": 800,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.8,
+      "h": 34.0
+     }
+    ],
+    "bbox": [
+     553.3,
+     783.0,
+     646.7,
+     817.0
+    ]
+   },
+   {
+    "designator": "R2",
+    "name": "",
+    "footprint": "",
+    "x": 720,
+    "y": 950,
+    "rotation": 0,
+    "layer": 1,
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "DIS",
+      "primitiveId": "eef141e4c3cf2042e8",
+      "x": 690.3,
+      "y": 950,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.8,
+      "h": 34.0
+     },
+     {
+      "padNumber": "2",
+      "net": "THRES",
+      "primitiveId": "eef141e4c3cf2042e7",
+      "x": 749.7,
+      "y": 950,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.8,
+      "h": 34.0
+     }
+    ],
+    "bbox": [
+     673.3,
+     933.0,
+     766.7,
+     967.0
+    ]
+   },
+   {
+    "designator": "R3",
+    "name": "",
+    "footprint": "",
+    "x": 1000,
+    "y": 344.5,
+    "rotation": 0,
+    "layer": 1,
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "OUT",
+      "primitiveId": "bf8ba2cf52e20b38e8",
+      "x": 970.3,
+      "y": 344.5,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.8,
+      "h": 34.0
+     },
+     {
+      "padNumber": "2",
+      "net": "LEDA",
+      "primitiveId": "bf8ba2cf52e20b38e7",
+      "x": 1029.7,
+      "y": 344.5,
+      "shape": "RECT",
+      "through": false,
+      "w": 31.8,
+      "h": 34.0
+     }
+    ],
+    "bbox": [
+     953.3,
+     327.5,
+     1046.7,
+     361.5
+    ]
+   },
+   {
+    "designator": "U1",
+    "name": "",
+    "footprint": "",
+    "x": 700,
+    "y": 500,
+    "rotation": 0,
+    "layer": 1,
+    "pads": [
+     {
+      "padNumber": "1",
+      "net": "GND",
+      "primitiveId": "ad8ba610ed9b49d6e41",
+      "x": 550,
+      "y": 344.5,
+      "shape": "RECT",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     },
+     {
+      "padNumber": "2",
+      "net": "THRES",
+      "primitiveId": "ad8ba610ed9b49d6e40",
+      "x": 650,
+      "y": 344.5,
+      "shape": "ELLIPSE",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     },
+     {
+      "padNumber": "3",
+      "net": "OUT",
+      "primitiveId": "ad8ba610ed9b49d6e39",
+      "x": 750,
+      "y": 344.5,
+      "shape": "ELLIPSE",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     },
+     {
+      "padNumber": "4",
+      "net": "VCC",
+      "primitiveId": "ad8ba610ed9b49d6e38",
+      "x": 850,
+      "y": 344.5,
+      "shape": "ELLIPSE",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     },
+     {
+      "padNumber": "5",
+      "net": "CONT",
+      "primitiveId": "ad8ba610ed9b49d6e37",
+      "x": 850,
+      "y": 655.5,
+      "shape": "ELLIPSE",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     },
+     {
+      "padNumber": "6",
+      "net": "THRES",
+      "primitiveId": "ad8ba610ed9b49d6e36",
+      "x": 750,
+      "y": 655.5,
+      "shape": "ELLIPSE",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     },
+     {
+      "padNumber": "7",
+      "net": "DIS",
+      "primitiveId": "ad8ba610ed9b49d6e35",
+      "x": 650,
+      "y": 655.5,
+      "shape": "ELLIPSE",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     },
+     {
+      "padNumber": "8",
+      "net": "VCC",
+      "primitiveId": "ad8ba610ed9b49d6e34",
+      "x": 550,
+      "y": 655.5,
+      "shape": "ELLIPSE",
+      "through": true,
+      "w": 63.0,
+      "h": 63.0
+     }
+    ],
+    "bbox": [
+     518.5,
+     313.0,
+     881.5,
+     687.0
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "id": "06903b5eb70702e1",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 850.0,
+    "y1": 344.5,
+    "x2": 850.0,
+    "y2": 219.0,
+    "width": 7.874
+   },
+   {
+    "id": "094276265961733b",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 655.5,
+    "x2": 700.0,
+    "y2": 605.5,
+    "width": 10.0
+   },
+   {
+    "id": "0a875888b2f67e31",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 850.0,
+    "y1": 219.0,
+    "x2": 825.5,
+    "y2": 194.5,
+    "width": 7.874
+   },
+   {
+    "id": "16612e52b6964ac4",
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1304.5,
+    "y1": 440.0,
+    "x2": 1329.5,
+    "y2": 415.0,
+    "width": 10.0
+   },
+   {
+    "id": "1e85e1f78d8e8299",
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1054.7,
+    "y1": 440.0,
+    "x2": 1304.5,
+    "y2": 440.0,
+    "width": 10.0
+   },
+   {
+    "id": "20f0f5123ccfca5f",
+    "net": "GND",
+    "layer": 1,
+    "x1": 1077.6,
+    "y1": 700.0,
+    "x2": 1107.6,
+    "y2": 700.0,
+    "width": 12.0
+   },
+   {
+    "id": "28711bb46acd14d1",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 320.6,
+    "y1": 500.0,
+    "x2": 300.0,
+    "y2": 520.6,
+    "width": 10.0
+   },
+   {
+    "id": "28763847aee4a996",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 700.0,
+    "y1": 394.5,
+    "x2": 650.0,
+    "y2": 344.5,
+    "width": 10.0
+   },
+   {
+    "id": "2aed0d2bb581cbab",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 700.0,
+    "y1": 605.5,
+    "x2": 700.0,
+    "y2": 394.5,
+    "width": 10.0
+   },
+   {
+    "id": "2b350ea2f6f0df96",
+    "net": "GND",
+    "layer": 1,
+    "x1": 1270.5,
+    "y1": 344.4,
+    "x2": 1240.5,
+    "y2": 344.4,
+    "width": 12.0
+   },
+   {
+    "id": "31630cc795d200ae",
+    "net": "GND",
+    "layer": 1,
+    "x1": 399.4,
+    "y1": 500.0,
+    "x2": 429.4,
+    "y2": 500.0,
+    "width": 12.0
+   },
+   {
+    "id": "3a2b3ba866b3bf7f",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 750.0,
+    "y1": 344.5,
+    "x2": 800.0,
+    "y2": 394.5,
+    "width": 10.0
+   },
+   {
+    "id": "489b3512aeb3693c",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 504.5,
+    "y1": 194.5,
+    "x2": 480.0,
+    "y2": 219.0,
+    "width": 7.874
+   },
+   {
+    "id": "5d7c5aa0b208a8ba",
+    "net": "DIS",
+    "layer": 1,
+    "x1": 629.7,
+    "y1": 928.3,
+    "x2": 651.4,
+    "y2": 950.0,
+    "width": 10.0
+   },
+   {
+    "id": "629ddb108da29dd4",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 300.0,
+    "y1": 520.6,
+    "x2": 300.0,
+    "y2": 700.0,
+    "width": 10.0
+   },
+   {
+    "id": "6befed90c9af8cef",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 300.0,
+    "y1": 700.0,
+    "x2": 600.0,
+    "y2": 1000.0,
+    "width": 10.0
+   },
+   {
+    "id": "7a11aac81f650a03",
+    "net": "DIS",
+    "layer": 1,
+    "x1": 650.0,
+    "y1": 779.7,
+    "x2": 629.7,
+    "y2": 800.0,
+    "width": 10.0
+   },
+   {
+    "id": "7e8ff6bb7270b610",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 920.3,
+    "y1": 394.5,
+    "x2": 970.3,
+    "y2": 344.5,
+    "width": 10.0
+   },
+   {
+    "id": "8029728e29d048a9",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 550.0,
+    "y1": 779.7,
+    "x2": 570.3,
+    "y2": 800.0,
+    "width": 7.874
+   },
+   {
+    "id": "81d306caf75b8a37",
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1029.7,
+    "y1": 415.0,
+    "x2": 1054.7,
+    "y2": 440.0,
+    "width": 10.0
+   },
+   {
+    "id": "82d1e8a212968792",
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1329.5,
+    "y1": 415.0,
+    "x2": 1329.5,
+    "y2": 344.6,
+    "width": 10.0
+   },
+   {
+    "id": "84fb20e1f2c98641",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 749.7,
+    "y1": 950.0,
+    "x2": 750.0,
+    "y2": 655.5,
+    "width": 10.0
+   },
+   {
+    "id": "9b083f60e254c2f9",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 600.0,
+    "y1": 1000.0,
+    "x2": 699.7,
+    "y2": 1000.0,
+    "width": 10.0
+   },
+   {
+    "id": "a31f021146149a8b",
+    "net": "CONT",
+    "layer": 1,
+    "x1": 850.0,
+    "y1": 655.5,
+    "x2": 977.9,
+    "y2": 655.5,
+    "width": 10.0
+   },
+   {
+    "id": "ac2cf19b58aa0bbf",
+    "net": "LEDA",
+    "layer": 1,
+    "x1": 1029.7,
+    "y1": 344.5,
+    "x2": 1029.7,
+    "y2": 415.0,
+    "width": 10.0
+   },
+   {
+    "id": "ae93b2f4fb13e710",
+    "net": "DIS",
+    "layer": 1,
+    "x1": 650.0,
+    "y1": 655.5,
+    "x2": 650.0,
+    "y2": 779.7,
+    "width": 10.0
+   },
+   {
+    "id": "b59263f7688513df",
+    "net": "OUT",
+    "layer": 1,
+    "x1": 800.0,
+    "y1": 394.5,
+    "x2": 920.3,
+    "y2": 394.5,
+    "width": 10.0
+   },
+   {
+    "id": "b712006124ff4fef",
+    "net": "CONT",
+    "layer": 1,
+    "x1": 977.9,
+    "y1": 655.5,
+    "x2": 1022.4,
+    "y2": 700.0,
+    "width": 10.0
+   },
+   {
+    "id": "be73283d116c6f26",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 825.5,
+    "y1": 194.5,
+    "x2": 504.5,
+    "y2": 194.5,
+    "width": 7.874
+   },
+   {
+    "id": "bed98732a0b38227",
+    "net": "DIS",
+    "layer": 1,
+    "x1": 651.4,
+    "y1": 950.0,
+    "x2": 690.3,
+    "y2": 950.0,
+    "width": 10.0
+   },
+   {
+    "id": "bee2232a44186c55",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 550.0,
+    "y1": 655.5,
+    "x2": 550.0,
+    "y2": 779.7,
+    "width": 7.874
+   },
+   {
+    "id": "d0a7e48ba5c38d8e",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 480.0,
+    "y1": 585.5,
+    "x2": 550.0,
+    "y2": 655.5,
+    "width": 7.874
+   },
+   {
+    "id": "df0276c1af9bfcb7",
+    "net": "THRES",
+    "layer": 1,
+    "x1": 699.7,
+    "y1": 1000.0,
+    "x2": 749.7,
+    "y2": 950.0,
+    "width": 10.0
+   },
+   {
+    "id": "e7b004735f179fe9",
+    "net": "DIS",
+    "layer": 1,
+    "x1": 629.7,
+    "y1": 800.0,
+    "x2": 629.7,
+    "y2": 928.3,
+    "width": 10.0
+   },
+   {
+    "id": "f96afb4d73c81e29",
+    "net": "VCC",
+    "layer": 1,
+    "x1": 480.0,
+    "y1": 219.0,
+    "x2": 480.0,
+    "y2": 585.5,
+    "width": 7.874
+   }
+  ],
+  "vias": [
+   {
+    "id": "28c3e2883b308c26",
+    "net": "GND",
+    "x": 1240.5,
+    "y": 344.4,
+    "hole": 12.0,
+    "dia": 24.0
+   },
+   {
+    "id": "3217e26c9087b2e6",
+    "net": "GND",
+    "x": 429.4,
+    "y": 500.0,
+    "hole": 12.0,
+    "dia": 24.0
+   },
+   {
+    "id": "a212f0b98126c3b8",
+    "net": "GND",
+    "x": 1107.6,
+    "y": 700.0,
+    "hole": 12.0,
+    "dia": 24.0
+   }
+  ],
+  "pours": [
+   {
+    "id": "137b4d23e474ac9d",
+    "net": "GND",
+    "layer": 2
+   }
+  ],
+  "outlines": [
+   {
+    "id": "d1d184b10f314949",
+    "layer": 11,
+    "width": 10,
+    "polygon": [
+     "R",
+     280,
+     1100,
+     1120,
+     1080,
+     0,
+     0
+    ]
+   }
+  ],
+  "nets": [
+   "CONT",
+   "DIS",
+   "GND",
+   "LEDA",
+   "OUT",
+   "THRES",
+   "VCC"
+  ],
+  "regionCount": 0
+ },
+ "source": {
+  "projectFile": "线灵555练习板.eprj3",
+  "collectedAt": "2027-01-01",
+  "note": "反例夹具（case02）：555 真实最终板上仅把 VCC 走线宽改 0.2mm=7.874mil，其余不动；由 build_fixtures.py 从 case01_basic/board_final.json 派生"
+ }
+}

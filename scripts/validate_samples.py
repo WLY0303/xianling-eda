@@ -30,6 +30,10 @@ CASES = [
     ("examples/555/playbook.json", "schemas/playbook.schema.json"),
     ("examples/555/journal.json", "schemas/journal.schema.json"),
     ("examples/555/check.json", "schemas/check.schema.json"),
+    # W5 案例预期（反例也必须是合法 check 文档）
+    ("examples/expected/case02_violation/check_thin_vcc.json", "schemas/check.schema.json"),
+    ("examples/expected/case02_violation/check_decap_far.json", "schemas/check.schema.json"),
+    ("examples/expected/case03_rework/check_overlap.json", "schemas/check.schema.json"),
 ]
 
 
